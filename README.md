@@ -77,4 +77,4 @@ Các chương trình còn lại trong `analysis/` cần bản xuất đầy đ�
 
 ## Giấy phép
 
-Mã nguồn theo giấy phép [MIT](LICENSE). Giấy phép này không áp dụng cho dữ liệu và mô hình của bên thứ ba. Một phần mã, gồm `demo/` và một số chương trình trong `analysis/`, được viết với sự hỗ trợ của Claude Code.
+Mã nguồn theo giấy phép [MIT](LICENSE). Giấy phép này không áp dụng cho dữ liệu và mô hình của bên thứ ba.

@@ -53,7 +53,6 @@ Có thể thử trước với một bộ nhỏ: `lap_chi_muc.py EduCoQA` và `t
 Khi chọn truy vấn mẫu, giao diện gửi kèm mã truy vấn. Có 40 nhóm truy vấn trùng nội dung nhưng khác nhãn; nếu nhập tay một nội dung như vậy, chương trình yêu cầu chọn mã.
 
 Dữ liệu CSConDa và EduCoQA theo giấy phép CC BY-NC 4.0. Máy chủ chỉ mở trên 127.0.0.1.
-Mã trong thư mục này được viết với sự hỗ trợ của Claude Code.
 
 ## Thực nghiệm bổ sung
 
