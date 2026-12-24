@@ -44,7 +44,7 @@ Cần [uv](https://docs.astral.sh/uv/), git và khoảng 4 GB đĩa. Không cầ
 cd demo
 uv sync
 sh tai_nguon.sh                    # tải dữ liệu ViRE
-uv run python lap_chi_muc.py       # mã hóa mười kho bằng E5
+uv run python build_index.py       # mã hóa mười kho bằng E5
 uv run python tao_doan_cat.py      # tạo đoạn cắt cho phương pháp R+C
 uv run python may_chu.py           # mở http://127.0.0.1:8017
 ```

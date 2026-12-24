@@ -103,8 +103,8 @@ class DichVu:
     def ma_hoa(self, q):
         with self.khoa:
             if self.mo_hinh is None:
-                import lap_chi_muc
-                self.mo_hinh = lap_chi_muc.nap_e5()
+                import build_index
+                self.mo_hinh = build_index.load_e5()
             return self.mo_hinh.encode(["query: " + q], normalize_embeddings=True,
                                        convert_to_numpy=True, show_progress_bar=False)[0]
 

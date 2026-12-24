@@ -18,14 +18,14 @@ Cần [uv](https://docs.astral.sh/uv/), git, mạng và khoảng 4 GB đĩa cho 
 ```sh
 uv sync                               # cài thư viện theo uv.lock
 sh tai_nguon.sh                       # tải dữ liệu ViRE, commit dfd092cf
-uv run python lap_chi_muc.py          # mã hóa mười kho bằng E5, ghi cache/*.npz
+uv run python build_index.py          # mã hóa mười kho bằng E5, ghi cache/*.npz
 uv run python tao_doan_cat.py         # tạo đoạn cắt cho R+C, ghi cache/chia_doan/
 uv run python may_chu.py              # mở http://127.0.0.1:8017
 uv run python kiem_tra.py --nhanh     # kiểm thử chức năng, dưới một phút
 uv run python kiem_tra.py             # thêm đối chiếu 9041 truy vấn qua API và đo thời gian
 ```
 
-Có thể thử trước với một bộ nhỏ: `lap_chi_muc.py EduCoQA` và `tao_doan_cat.py EduCoQA`. Riêng `kiem_tra.py` cần đủ mười bộ. Trên Apple M4, mã hóa đoạn cắt của VlogQA mất khoảng 21 phút, các bộ khác dưới 4 phút mỗi bộ.
+Có thể thử trước với một bộ nhỏ: `build_index.py EduCoQA` và `tao_doan_cat.py EduCoQA`. Riêng `kiem_tra.py` cần đủ mười bộ. Trên Apple M4, mã hóa đoạn cắt của VlogQA mất khoảng 21 phút, các bộ khác dưới 4 phút mỗi bộ.
 
 **R+E cần `cache/doan_trich/`**, không có trong kho vì đoạn trích dẫn xuất từ dữ liệu của bên thứ ba. Thiếu thư mục này, phương pháp R+E báo chưa có dữ liệu và `kiem_tra.py` bỏ qua các phép thử của nó. Muốn có đủ phải sinh lại đoạn trích bằng `viet-rag`, có tính phí.
 
@@ -44,7 +44,7 @@ Có thể thử trước với một bộ nhỏ: `lap_chi_muc.py EduCoQA` và `t
 |---|---|
 | `loi.py` | Dựng kho q1000, tách từ, gom điểm đoạn trích, chuẩn hóa và kết hợp điểm |
 | `bm25.py` | BM25 chính xác, IDF `ln(1 + (N-n+0.5)/(n+0.5))` |
-| `lap_chi_muc.py` | Mã hóa bằng `intfloat/multilingual-e5-large`, đã ghim phiên bản |
+| `build_index.py` | Mã hóa bằng `intfloat/multilingual-e5-large`, đã ghim phiên bản |
 | `may_chu.py`, `static/index.html` | Máy chủ API và giao diện |
 | `tao_doan_cat.py` | Cắt văn bản gốc thành đoạn ngắn và mã hóa, dùng cho R+C |
 | `xuat_xep_hang.py` | Tạo `xep_hang/` từ bản xuất đầy đủ |

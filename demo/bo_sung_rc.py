@@ -13,7 +13,7 @@ import numpy as np
 import loi
 from bm25 import BM25
 from bo_sung import chia_doan
-from lap_chi_muc import ma_hoa, nap_e5
+from build_index import encode, load_e5
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DICH = os.path.join(loi.CACHE, "chia_doan")
@@ -33,7 +33,7 @@ def run_khong_dau():
 def main():
     os.makedirs(DICH, exist_ok=True)
     goc, kd = loi.danh_sach_run(), run_khong_dau()
-    m = nap_e5()
+    m = load_e5()
     kq = {}
     for bo in loi.TEP:
         z = np.load(os.path.join(loi.CACHE, bo + ".npz"), allow_pickle=True)
@@ -49,7 +49,7 @@ def main():
             doan += d
             cha += [i] * len(d)
         t0 = time.time()
-        V = ma_hoa(m, doan, "passage: ", 64)
+        V = encode(m, doan, "passage: ", 64)
         giay_ma_hoa = time.time() - t0
         np.save(os.path.join(DICH, bo + ".npy"), V)
         with open(os.path.join(DICH, bo + ".json"), "w", encoding="utf-8") as f:
@@ -65,7 +65,7 @@ def main():
             return loi.xep_hang(loi.ket_hop(x, b), 10)
 
         tv = loi.du_doan(kd[bo, "p1-e5-bm25"])
-        Q = ma_hoa(m, [p["input"] for p in tv.values()], "query: ")
+        Q = encode(m, [p["input"] for p in tv.values()], "query: ")
         ra = []
         for (k, p), q in zip(tv.items(), Q):
             g = {vt[x] for x in p["gold"] if x in vt}
@@ -77,7 +77,7 @@ def main():
             do = []
             for h in cau[:10] + cau:
                 t = time.perf_counter()
-                diem(ma_hoa(m, [h], "query: ")[0], h, pa)
+                diem(encode(m, [h], "query: ")[0], h, pa)
                 do.append(1000 * (time.perf_counter() - t))
             ms[pa] = {"p50": float(np.median(do[10:])), "p95": float(np.percentile(do[10:], 95))}
         kq[bo] = {"so_doan": {"R": len(ma), "C": len(doan), "E": len(E.vb)},

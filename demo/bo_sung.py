@@ -69,8 +69,8 @@ def main():
     dem = "--dem" in sys.argv
     runs = loi.danh_sach_run()
     if not dem:
-        from lap_chi_muc import ma_hoa, nap_e5
-        m = nap_e5()
+        from build_index import encode, load_e5
+        m = load_e5()
     kq = {}
     for bo in loi.TEP:
         t0 = time.time()
@@ -92,14 +92,14 @@ def main():
             doan += d
             cha += [i] * len(d)
         C = loi.DoanTrich.__new__(loi.DoanTrich)
-        C.V, C.cha, C.vb, C.n = ma_hoa(m, doan, "passage: ", 64), np.array(cha), doan, len(ma)
+        C.V, C.cha, C.vb, C.n = encode(m, doan, "passage: ", 64), np.array(cha), doan, len(ma)
         bm = BM25([loi.tach_tu(t) for t in vb])
         vt = {x: i for i, x in enumerate(ma)}
         tap = {"cu": ([(k, p["input"], {vt[g] for g in p["gold"] if g in vt}) for k, p in tv.items()],
                       z["Q"][[list(z["qid"]).index(k) for k in tv]])}
         if len(moi) >= 100:
             tap["moi"] = ([(f"moi-{j}", h, g) for j, (h, g) in enumerate(moi)],
-                          ma_hoa(m, [h for h, _ in moi], "query: "))
+                          encode(m, [h for h, _ in moi], "query: "))
         kq[bo] = {"so_doan_C": len(doan), "so_doan_E": len(E.vb), "tong_moi": tong,
                   "dai_C": float(np.mean([len(x.split()) for x in doan])), "dai_E": float(tb), "tap": {}}
         for ten, (ds, Q) in tap.items():

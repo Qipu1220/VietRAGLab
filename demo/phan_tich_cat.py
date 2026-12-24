@@ -9,10 +9,10 @@ import numpy as np
 from transformers import AutoTokenizer
 
 import loi
-from lap_chi_muc import MO_HINH, PHIEN_BAN
+from build_index import MODEL_NAME, MODEL_REVISION
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-tok = AutoTokenizer.from_pretrained(MO_HINH, revision=PHIEN_BAN, local_files_only=True)
+tok = AutoTokenizer.from_pretrained(MODEL_NAME, revision=MODEL_REVISION, local_files_only=True)
 KQ = json.load(open(os.path.join(HERE, "ket_qua_bo_sung.json"), encoding="utf-8"))
 ra = {}
 for bo in loi.TEP:
