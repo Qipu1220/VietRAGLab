@@ -1,68 +1,70 @@
-# Chương trình minh họa so sánh truy xuất tiếng Việt
+# Vietnamese retrieval comparison demo
 
-Ba chức năng theo đề cương: nhập truy vấn (F1), xem danh sách đã xếp hạng (F2), so sánh hai phương pháp (F3).
+Three functions: enter a query (F1), view the ranked list (F2), compare two methods (F3).
 
-| Phương pháp | Nguồn kết quả | Truy vấn dùng được |
+| Method | Source of the results | Supported queries |
 |---|---|---|
-| BM25, E5, E5+BM25 | tính trực tiếp | bất kỳ |
-| E5+BM25 với R+E (văn bản gốc và đoạn trích) | tính trực tiếp trên đoạn trích đã sinh ở đợt chính | bất kỳ |
-| E5+BM25 với R+C (văn bản gốc và đoạn cắt) | tính trực tiếp trên đoạn cắt do `bo_sung_rc.py` tạo | bất kỳ |
-| E5+BM25+Q, cấu hình đề xuất Q+R+E+A+M | bảng xếp hạng đã lưu | 9041 truy vấn của mẫu đánh giá |
+| BM25, E5, E5+BM25 | computed live | any |
+| E5+BM25 with R+E (original text and extractions) | computed live on the extractions of the main campaign | any |
+| E5+BM25 with R+C (original text and chunks) | computed live on the chunks from `build_chunks.py` | any |
+| E5+BM25+Q, proposed configuration Q+R+E+A+M | saved rankings | the 9041 evaluation queries |
 
-Hai cấu hình cuối cần Qwen3-4B và dịch vụ véc-tơ của OpenAI nên chưa chạy trực tiếp được với truy vấn mới.
+The last two need Qwen3-4B, and the proposed configuration also needs OpenAI embeddings, so they are not run live on new queries.
 
-## Chạy
+## Usage
 
-Cần [uv](https://docs.astral.sh/uv/), git, mạng và khoảng 4 GB đĩa cho lần đầu. Không cần khóa API.
+Requires [uv](https://docs.astral.sh/uv/), git, a network connection and about 4 GB of disk space for the first run. No API key is needed.
 
 ```sh
-uv sync                               # cài thư viện theo uv.lock
-sh tai_nguon.sh                       # tải dữ liệu ViRE, commit dfd092cf
-uv run python build_index.py          # mã hóa mười kho bằng E5, ghi cache/*.npz
-uv run python tao_doan_cat.py         # tạo đoạn cắt cho R+C, ghi cache/chia_doan/
-uv run python may_chu.py              # mở http://127.0.0.1:8017
-uv run python kiem_tra.py --nhanh     # kiểm thử chức năng, dưới một phút
-uv run python kiem_tra.py             # thêm đối chiếu 9041 truy vấn qua API và đo thời gian
+uv sync                               # install the libraries from uv.lock
+sh download_data.sh                   # download the ViRE data, commit dfd092cf
+uv run python build_index.py          # encode the ten corpora with E5, writes cache/*.npz
+uv run python build_chunks.py         # build the chunks for R+C, writes cache/chunks/
+uv run python server.py               # open http://127.0.0.1:8017
+uv run python check_demo.py --quick   # functional tests, under a minute
+uv run python check_demo.py           # also compares 9041 queries through the API and measures time
 ```
 
-Có thể thử trước với một bộ nhỏ: `build_index.py EduCoQA` và `tao_doan_cat.py EduCoQA`. Riêng `kiem_tra.py` cần đủ mười bộ. Trên Apple M4, mã hóa đoạn cắt của VlogQA mất khoảng 21 phút, các bộ khác dưới 4 phút mỗi bộ.
+To try a small dataset first: `build_index.py EduCoQA` and `build_chunks.py EduCoQA`. `check_demo.py` needs all ten datasets. On an Apple M4, encoding the VlogQA chunks takes about 21 minutes; the other datasets take under 4 minutes each.
 
-**R+E cần `cache/doan_trich/`**, không có trong kho vì đoạn trích dẫn xuất từ dữ liệu của bên thứ ba. Thiếu thư mục này, phương pháp R+E báo chưa có dữ liệu và `kiem_tra.py` bỏ qua các phép thử của nó. Muốn có đủ phải sinh lại đoạn trích bằng `viet-rag`, có tính phí.
+**R+E needs `cache/extractions/`**, which is not in this repository because the extractions derive from third-party data. Without it, R+E reports missing data and `check_demo.py` skips its tests. To get them, regenerate the extractions with `viet-rag`, which costs money.
 
-`xep_hang/*.json.gz` chứa mã truy vấn, số dòng trong tệp ViRE, nhãn và 100 mã tài liệu đầu của sáu cấu hình trong đợt chính, không kèm văn bản. Vì vậy hai cấu hình đã lưu chỉ hiện thứ hạng, không hiện nội dung truy vấn sau viết lại.
+`rankings/*.json.gz` holds query IDs, row numbers in the ViRE files, relevant documents and the top 100 document IDs of six configurations of the main campaign, without text. The two saved configurations therefore show ranks but not the rewritten query.
 
-## Kịch bản trình diễn
+The page is in Vietnamese. Its texts are in `static/strings.vi.json`.
 
-1. Bộ CSConDa, nhập `1595` ở ô truy vấn mẫu, so E5+BM25 với R+E (cần `cache/doan_trich/`). Tài liệu đúng từ hạng 9 lên hạng 1, cả hai cột tính trực tiếp. Dòng "Đoạn trích khớp nhất" cho biết đoạn trích nào của tài liệu gần truy vấn nhất.
-2. Đổi phương pháp B sang cấu hình đề xuất. Tài liệu đúng cũng ở hạng 1, đọc từ bảng đã lưu.
-3. Nhập một câu hỏi tự nghĩ ra và so sánh BM25 với R+C.
-4. Bộ ViRHE4QA, mẫu `818`, so E5+BM25 với E5+BM25+Q. Viết lại truy vấn đưa tài liệu đúng từ hạng 1 xuống hạng 40, là trường hợp phương pháp gây hại.
+## Demo script
 
-## Tệp
+1. Dataset CSConDa, type `1595` in the sample box, compare E5+BM25 with R+E (needs `cache/extractions/`). The relevant document moves from rank 9 to rank 1, both columns computed live. The best-matching extraction of each document is shown below it.
+2. Change method B to the proposed configuration. The relevant document is also at rank 1, read from the saved rankings.
+3. Type a question of your own and compare BM25 with R+C.
+4. Dataset ViRHE4QA, sample `818`, compare E5+BM25 with E5+BM25+Q. Rewriting the query drops the relevant document from rank 1 to rank 40, a case where the method hurts.
 
-| Tệp | Vai trò |
+## Files
+
+| File | Role |
 |---|---|
-| `loi.py` | Dựng kho q1000, tách từ, gom điểm đoạn trích, chuẩn hóa và kết hợp điểm |
-| `bm25.py` | BM25 chính xác, IDF `ln(1 + (N-n+0.5)/(n+0.5))` |
-| `build_index.py` | Mã hóa bằng `intfloat/multilingual-e5-large`, đã ghim phiên bản |
-| `may_chu.py`, `static/index.html` | Máy chủ API và giao diện |
-| `tao_doan_cat.py` | Cắt văn bản gốc thành đoạn ngắn và mã hóa, dùng cho R+C |
-| `xuat_xep_hang.py` | Tạo `xep_hang/` từ bản xuất đầy đủ |
-| `kiem_tra.py` | Kiểm thử qua API, sinh `ket_qua_kiem_tra.json` |
+| `core.py` | Rebuilds the q1000 corpora, tokenization, unit score pooling, normalization and fusion |
+| `bm25.py` | Exact BM25, IDF `ln(1 + (N-n+0.5)/(n+0.5))` |
+| `build_index.py` | Encodes with `intfloat/multilingual-e5-large`, pinned revision |
+| `build_chunks.py` | Cuts the original text into short chunks and encodes them, used by R+C |
+| `server.py`, `static/` | API server and web page |
+| `export_rankings.py` | Creates `rankings/` from the full export |
+| `check_demo.py` | Tests through the API, writes `results_check.json` |
 
-Khi chọn truy vấn mẫu, giao diện gửi kèm mã truy vấn. Có 40 nhóm truy vấn trùng nội dung nhưng khác nhãn; nếu nhập tay một nội dung như vậy, chương trình yêu cầu chọn mã.
+When a sample is selected, the page sends its query ID. There are 40 groups of queries with identical text but different relevant documents; if such a text is typed by hand, the program asks for an ID.
 
-Dữ liệu CSConDa và EduCoQA theo giấy phép CC BY-NC 4.0. Máy chủ chỉ mở trên 127.0.0.1.
+CSConDa and EduCoQA are licensed under CC BY-NC 4.0. The server only listens on 127.0.0.1.
 
-## Thực nghiệm bổ sung
+## Supplementary experiments
 
-`GIAO_THUC_BO_SUNG.md` ghi thiết kế trước khi chạy. Các chương trình dưới đây cần `cache/doan_trich/`; `bo_sung.py` và `bo_sung_rc.py` còn cần bản xuất đầy đủ của từng lượt chạy (biến `VIETRAGLAB_EXPORT`). Kho kèm sẵn kết quả của chúng.
+`SUPPLEMENTARY_PROTOCOL.md` records the design written before the runs. The scripts below need `cache/extractions/`. `supplementary.py` and `supplementary_chunks.py` also need the full run export (`VIETRAGLAB_EXPORT`) and `analysis/Tables/used_runs.tsv` from `gen_tables.py`. Their results are included.
 
-| Chương trình | Kết quả |
+| Script | Result |
 |---|---|
-| `bo_sung.py`: so R+C với R+E, truy vấn chưa quan sát | `ket_qua_bo_sung.json` |
-| `bo_sung_rc.py`: truy vấn bỏ dấu, thời gian và dung lượng | `ket_qua_rc.json` |
-| `phan_tich_cat.py`: tách theo giới hạn 512 token của E5 | `ket_qua_cat.json` |
-| `phan_tich_ngon_ngu.py`: đếm gần đúng đoạn trích tiếng Anh | `ket_qua_ngon_ngu.json` |
+| `supplementary.py`: R+C versus R+E, unseen queries | `results_supplementary.json` |
+| `supplementary_chunks.py`: unaccented queries, time and storage | `results_chunks.json` |
+| `analyze_truncation.py`: split by the 512-token limit of E5 | `results_truncation.json` |
+| `analyze_language.py`: approximate count of English extractions | `results_language.json` |
 
-Trong hai tệp đầu, trường `q` là mã băm của câu hỏi đã chuẩn hóa. `python3 -I ../analysis/gen_bosung.py` sinh lại các bảng từ hai tệp này.
+In the first two files, `q` is a hash of the normalized question. `analyze_truncation.py` compares words, so it needs the file with question texts that `supplementary.py` writes. `python3 -I ../analysis/gen_supplementary.py` regenerates the tables from them.

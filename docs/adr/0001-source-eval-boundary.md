@@ -1,28 +1,25 @@
-# ADR 0001: Tách source code và evaluation workspace
+# ADR 0001: Separate the source code from the evaluation workspace
 
-- Trạng thái: Accepted
-- Ngày: 2026-09-10
+- Status: Accepted
+- Date: 2026-09-10
 
-## Bối cảnh
+## Context
 
-Runner, benchmark config, dataset và output trước đây nằm ở nhiều thư mục root.
-Điều này làm đường dẫn Docker/Make khó theo dõi và dễ nhầm code runtime với dữ
-liệu thí nghiệm.
+Runners, benchmark configs, datasets and outputs used to live in several root folders. This made Docker/Make
+paths hard to follow and made it easy to confuse runtime code with experiment data.
 
-## Quyết định
+## Decision
 
-Toàn bộ logic có thể import và CLI nằm trong `src/vietraglab`. Tài sản dành riêng
-cho thí nghiệm nằm trong `eval`: dataset, config, runner và output. Test package
-vẫn ở `tests`; tài liệu ở `docs`; secrets giữ riêng tại root và không commit.
+All importable logic and the CLI live in `src/vietraglab`. Experiment-only assets live in `eval`: datasets,
+configs, runners and outputs. The test package stays in `tests`; documents in `docs`; secrets stay separate at
+the root and are not committed.
 
-Dependency được quản lý bằng `pyproject.toml` + `uv.lock`. Local dùng `uv sync`
-và `uv run`; Docker dùng `uv sync --frozen` trên cùng lockfile.
+Dependencies are managed with `pyproject.toml` + `uv.lock`. Local work uses `uv sync` and `uv run`; Docker uses
+`uv sync --frozen` on the same lockfile.
 
-## Hệ quả
+## Consequences
 
-- Có một nơi duy nhất để tìm code chạy chính và một nơi duy nhất để tìm eval.
-- Dataset không được đóng vào Docker image; Compose mount read-only.
-- Output eval được mount writable và bị Git bỏ qua.
-- Mọi lệnh cũ dùng `data/`, `scripts/`, `configs/` hoặc `outputs/` phải đổi sang
-  đường dẫn dưới `eval/`.
-
+- There is one place to look for runtime code and one place to look for evaluation.
+- Datasets are not baked into the Docker image; Compose mounts them read-only.
+- Evaluation outputs are mounted writable and ignored by Git.
+- Every old command that used `data/`, `scripts/`, `configs/` or `outputs/` must switch to the paths under `eval/`.

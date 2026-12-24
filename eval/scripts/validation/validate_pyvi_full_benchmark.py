@@ -62,11 +62,11 @@ def validate(root):
             if (sa["query_mode"], sb["query_mode"]) != ("original", "reformulated"):
                 raise ValueError("wrong query pair")
             fields = ("models", "representations", "lexical", "fusion")
-        elif p["family"] == "Thêm BM25":
+        elif p["family"] == "Add BM25":
             if sa["lexical"] is not None or sb["lexical"] != "bm25":
                 raise ValueError("wrong BM25 pair")
             fields = ("models", "representations", "query_mode")
-        elif p["family"] == "Thêm model thứ tư":
+        elif p["family"] == "Add fourth model":
             if len(sa["models"]) != 3 or len(sb["models"]) != 4 or not set(sa["models"]) < set(sb["models"]):
                 raise ValueError("wrong model-subset pair")
             fields = ("representations", "query_mode", "lexical", "fusion")

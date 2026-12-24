@@ -1,20 +1,19 @@
-# Pipeline transformation corpus
+# Corpus transformation pipeline
 
-Tài liệu này chỉ định nghĩa **stage transformation**. Hoàn tất transform/index
-không đồng nghĩa hoàn tất Full Solution. Query reformulation, bốn dense model,
-BM25, rerank và verification bắt buộc nằm trong protocol ở
+This document only defines the **transformation stage**. Completing transform/index does not mean the Full Solution is
+complete. Query reformulation, the four dense models, BM25, reranking and verification are required by the protocol in
 [`evaluation-pipeline.md`](evaluation-pipeline.md).
 
-Đây là implementation của đúng hai kỹ thuật:
+It implements exactly two techniques:
 
-1. trích xuất thông tin grounded từ corpus;
-2. sinh câu hỏi neo grounded để mở rộng đường truy xuất.
+1. grounded information extraction from the corpus;
+2. grounded anchor question generation, which widens the retrieval path.
 
-`src/vietraglab/transformations/` dùng chung runner, schema/provenance validator, tokenizer adapter, cache, SQLite checkpoint, retry có giới hạn, failure registry, serializer và parent-aware retrieval. Phạm vi chạy hiện tại chỉ gồm [10 dataset — Table 10/11](dataset-scope.md): `CSConDa`, `EduCoQA`, `VlogQA`, `ViRe4MRC`, `ViRHE4QA`, `ALQAC`, `ZaloLegalQA`, `ViNewsQA`, `ViMedAQA`, `UIT-ViQuAD` (file/profile `UIT-ViQuAD2`). Profile ngoài phạm vi vẫn được giữ để đọc artifact cũ; thông tin riêng nằm trong [archive](archive-datasets.md).
+`src/vietraglab/transformations/` shares the runner, schema/provenance validator, tokenizer adapter, cache, SQLite checkpoint, bounded retry, failure registry, serializer and parent-aware retrieval. The current scope only covers the [10 datasets of Tables 10/11](dataset-scope.md): `CSConDa`, `EduCoQA`, `VlogQA`, `ViRe4MRC`, `ViRHE4QA`, `ALQAC`, `ZaloLegalQA`, `ViNewsQA`, `ViMedAQA`, `UIT-ViQuAD` (file/profile `UIT-ViQuAD2`). Profiles outside this scope are kept to read old artifacts; their notes are in the [archive](archive-datasets.md).
 
-Schema production là canonical và provider-strict: `source_id`, `units`, `unit.text`, `unit.context`, `unit.evidence`, `unit.context_evidence`, `unit.anchors`; mỗi anchor có câu hỏi và evidence riêng. Không có đường tương thích cho quote/string anchor/schema cũ. Offset phải khớp chính xác source bất biến; không có fuzzy/high-overlap recovery. Request kèm một `source.spans` catalog được tính deterministic từ raw text để model chọn offset thay vì tự đếm. Extraction được phép paraphrase: validator cấm đưa vào số/đơn vị không có trong evidence và yêu cầu giữ nguyên các nhóm nghĩa phủ định/cấm đoán, điều kiện, ngoại lệ, nghĩa vụ và ngưỡng. Context không rỗng vẫn phải là bản sao source chỉ khác whitespace.
+The production schema is canonical and provider-strict: `source_id`, `units`, `unit.text`, `unit.context`, `unit.evidence`, `unit.context_evidence`, `unit.anchors`; each anchor has its own question and evidence. There is no compatibility path for quotes, string anchors or old schemas. Offsets must match the immutable source exactly; there is no fuzzy/high-overlap recovery. The request includes a `source.spans` catalog computed deterministically from the raw text, so the model selects offsets instead of counting. Extractions may paraphrase: the validator forbids numbers/units that are absent from the evidence and requires the meaning groups of negation/prohibition, condition, exception, obligation and threshold to be preserved. A non-empty context must still be a copy of the source that differs only in whitespace.
 
-## Luồng và hợp đồng dữ liệu
+## Flow and data contract
 
 Sampled-campaign exception authorized by the user, 2026-10-13:
 `model-output-observational-v1` retains generated text with quality warnings and
@@ -51,38 +50,38 @@ certification. See fixes and evidence.
 
 ```text
 raw source catalog
-  -> LLM extraction (chỉ source + metadata allowlist)
+  -> LLM extraction (source + allowlisted metadata only)
   -> evidence/source-span validation
   -> serialize embedding text
-  -> tokenizer của encoder, gồm prefix/context/special tokens
-       <= 512: giữ nguyên extraction unit
-       >  512: chia extraction theo nhóm câu/từ, không truncate
-  -> extraction records và anchor records riêng
+  -> encoder tokenizer, including prefix/context/special tokens
+       <= 512: keep the extraction unit
+       >  512: split the extraction by groups of sentences/words, no truncation
+  -> separate extraction records and anchor records
   -> embed/index
-  -> max-pool về parent_doc_id
-  -> trả evidence span từ raw source
+  -> max-pool into parent_doc_id
+  -> return the evidence span from the raw source
 ```
 
-`SourceReference` dùng offset Unicode `[start_char, end_char)`, `quote_hash` và `source_hash`. Mọi index record đều truy được theo chuỗi:
+`SourceReference` uses Unicode offsets `[start_char, end_char)`, `quote_hash` and `source_hash`. Every index record can be traced along this chain:
 
 ```text
 index record -> extraction/anchor -> source span -> parent source document -> dataset
 ```
 
-Anchor là record độc lập; câu hỏi không được nối vào extraction record. Retrieval gom score về `parent_doc_id` trước top-k và fusion. Điểm âm được khởi tạo bằng `-inf`, không dùng zero. Reranker/generation nên nhận `ParentResult.evidence`, không nhận synthetic text làm bằng chứng.
+An anchor is an independent record; its question is never appended to the extraction record. Retrieval pools scores into `parent_doc_id` before top-k and fusion. Missing scores start at `-inf`, not zero. Rerankers/generation should receive `ParentResult.evidence` and never synthetic text as evidence.
 
-Qrels và evaluation IDs không đi qua transformation. `parent_doc_id` phải giữ nguyên evaluation parent ID của prepared dataset; không thay bằng source-family ID.
+Qrels and evaluation IDs do not go through the transformation. `parent_doc_id` must keep the evaluation parent ID of the prepared dataset and is never replaced by a source-family ID.
 
-## Bốn arm kiểm chứng
+## Four verification arms
 
-`transform --arm` hỗ trợ:
+`transform --arm` supports:
 
-- `raw`: baseline raw, không gọi LLM;
-- `extraction`: chỉ index extraction;
-- `anchors`: chỉ index anchors (LLM vẫn phải tạo extraction grounded để làm nguồn cho anchors);
-- `extraction-anchors`: hai nhánh.
+- `raw`: raw baseline, no LLM call;
+- `extraction`: indexes extractions only;
+- `anchors`: indexes anchors only (the LLM still has to create grounded extractions as the source of the anchors);
+- `extraction-anchors`: both branches.
 
-Smoke test offline dùng mock LLM và whitespace tokenizer:
+Offline smoke test with a mock LLM and a whitespace tokenizer:
 
 ```bash
 PYTHONPATH=src python -m vietraglab.cli transform \
@@ -91,7 +90,7 @@ PYTHONPATH=src python -m vietraglab.cli transform \
   --llm-backend mock --output-dir eval/outputs/corpus-transformations/ALQAC/smoke
 ```
 
-Trước một full paid run, chạy một paid smoke có giới hạn với `--max-sources 5` và output riêng. Có thể dùng chung cache production vì prompt/schema/model nằm trong cache key; chỉ response đã validation pass mới được tái sử dụng:
+Before a full paid run, do a limited paid smoke run with `--max-sources 5` and a separate output. The production cache can be shared because prompt/schema/model are part of the cache key; only responses that passed validation are reused:
 
 ```bash
 docker compose run --rm --no-deps app \
@@ -107,17 +106,15 @@ docker compose run --rm --no-deps app \
   --checkpoint /app/eval/outputs/docker/ZaloLegalQA/smoke-v2-checkpoint.sqlite
 ```
 
-## Chạy thật bằng Docker
+## Real runs with Docker
 
-`compose.yaml` truyền `.env` vào service `app`, nên `OPENAI_API_KEY`,
-`OPENAI_LLM_MODEL` và `OPENAI_EMBEDDING_MODEL` được dùng tự động. Build image
-một lần:
+`compose.yaml` passes `.env` to the `app` service, so `OPENAI_API_KEY`, `OPENAI_LLM_MODEL` and `OPENAI_EMBEDDING_MODEL` are used automatically. Build the image once:
 
 ```bash
 docker compose build app
 ```
 
-Chạy Zalo extraction + anchors thật:
+Run extraction + anchors for Zalo:
 
 ```bash
 docker compose run --rm --no-deps app \
@@ -132,7 +129,7 @@ docker compose run --rm --no-deps app \
   --checkpoint /app/eval/outputs/docker/ZaloLegalQA/checkpoints/transform.sqlite
 ```
 
-Embed hai nhánh bằng `OPENAI_EMBEDDING_MODEL` trong `.env`:
+Embed both branches with `OPENAI_EMBEDDING_MODEL` from `.env`:
 
 ```bash
 docker compose run --rm --no-deps app \
@@ -148,7 +145,7 @@ docker compose run --rm --no-deps app \
   --output-dir /app/eval/outputs/docker/ZaloLegalQA/index-anchors
 ```
 
-Đánh giá bằng qrels gốc:
+Evaluate with the original qrels:
 
 ```bash
 docker compose run --rm --no-deps app \
@@ -163,29 +160,25 @@ docker compose run --rm --no-deps app \
   --output /app/eval/outputs/docker/ZaloLegalQA/metrics-extraction-anchors.json
 ```
 
-Hoặc chạy toàn bộ chuỗi trên trong một phiên `tmux` bằng một lệnh Make:
+Or run the whole chain in one `tmux` session with one Make command:
 
 ```bash
 make zalo-transform-eval-tmux
 ```
 
-Lệnh này chạy nền, tự build image, chạy transform → hai index → eval và lưu log
-tại `eval/outputs/docker/ZaloLegalQA/pipeline.log`. Phiên chạy giữ lại sau khi
-hoàn tất; xem tiến trình/kết quả bằng:
+This command runs in the background, builds the image, runs transform → two indexes → eval and writes the log to `eval/outputs/docker/ZaloLegalQA/pipeline.log`. The session stays open after completion; view progress/results with:
 
 ```bash
 make zalo-transform-eval-attach
 ```
 
-Metrics cuối cùng nằm ở
-`eval/outputs/docker/ZaloLegalQA/metrics-extraction-anchors.json`. Nếu chạy
-dở dang hoặc muốn ghi đè artifact cũ, dùng `FORCE=1 make zalo-transform-eval-tmux`.
+The final metrics are in `eval/outputs/docker/ZaloLegalQA/metrics-extraction-anchors.json`. If a run stopped halfway or you want to overwrite old artifacts, use `FORCE=1 make zalo-transform-eval-tmux`.
 
-Production phải truyền tokenizer đúng encoder bằng `--tokenizer-model`; fallback whitespace chỉ dành cho offline smoke test, không dùng để tuyên bố giới hạn 512 của encoder thật.
+Production must pass the tokenizer of the encoder with `--tokenizer-model`; the whitespace fallback is only for offline smoke tests and must not be used to claim the 512 limit of a real encoder.
 
-Với OpenAI embeddings, dùng `--tokenizer-backend tiktoken`; tokenizer này đếm đúng encoding của `--tokenizer-model`.
+For OpenAI embeddings use `--tokenizer-backend tiktoken`; it counts with the exact encoding of `--tokenizer-model`.
 
-Embed từng arm bằng một encoder cố định:
+Embed each arm with a fixed encoder:
 
 ```bash
 PYTHONPATH=src python -m vietraglab.cli transform-index \
@@ -194,7 +187,7 @@ PYTHONPATH=src python -m vietraglab.cli transform-index \
   --output-dir eval/outputs/corpus-transformations/ALQAC/smoke/index-extraction
 ```
 
-Tạo index `anchors` tương tự. Retrieval cả hai nhánh và trả raw evidence:
+Create the `anchors` index the same way. Retrieve from both branches and return the raw evidence:
 
 ```bash
 PYTHONPATH=src python -m vietraglab.cli transform-rag \
@@ -203,7 +196,7 @@ PYTHONPATH=src python -m vietraglab.cli transform-rag \
   --query-file queries.txt --candidate-k 10
 ```
 
-Đánh giá trên benchmark chỉ đọc question/qrels ở bước evaluation:
+Benchmark evaluation only reads questions/qrels in the evaluation step:
 
 ```bash
 PYTHONPATH=src python -m vietraglab.cli transform-eval \
@@ -217,24 +210,20 @@ PYTHONPATH=src python -m vietraglab.cli transform-eval \
   --output eval/outputs/corpus-transformations/ZaloLegalQA/metrics.json
 ```
 
-Mặc định output được version theo source fingerprint và transformation version dưới `eval/outputs/corpus-transformations/<dataset>/...`. Checkpoint mặc định nằm tại `.cache/vietraglab/transformations/checkpoints/...`, ngoài artifact output. Writer vẫn cho phép checkpoint/cache transient đặt cạnh output trong lúc chạy, nhưng một artifact đã có `manifest.json` hoặc file artifact khác luôn cần `--force`. Cache chỉ nhận response sau parse, schema, source ID và provenance validation; checkpoint chỉ `succeeded` sau canonical merge. Response validation fail được yêu cầu sửa lại tối đa một lần (`--max-validation-retries`); response bị loại được lưu audit-only dưới `cache/rejected/` với `cacheable: false`, không bao giờ được resume như cache. Mặc định pipeline dừng sau 20 source fail liên tiếp (`--max-consecutive-failures`) để bảo vệ chi phí API. Progress được in cả cho source thất bại.
+By default outputs are versioned by source fingerprint and transformation version under `eval/outputs/corpus-transformations/<dataset>/...`. The default checkpoint is in `.cache/vietraglab/transformations/checkpoints/...`, outside the output artifact. The writer still allows a transient checkpoint/cache next to the output during a run, but an artifact that already has `manifest.json` or another artifact file always needs `--force`. The cache only accepts responses after parsing and schema, source ID and provenance validation; a checkpoint is `succeeded` only after the canonical merge. A response that fails validation gets at most one correction request (`--max-validation-retries`); rejected responses are kept for audit only under `cache/rejected/` with `cacheable: false` and are never resumed as cache. By default the pipeline stops after 20 consecutive failed sources (`--max-consecutive-failures`) to protect API cost. Progress is also printed for failed sources.
 
-## Realtime workers và OpenAI Batch API
+## Realtime workers and the OpenAI Batch API
 
-Chế độ realtime có thể xử lý nhiều source độc lập đồng thời. Số worker chỉ thay
-đổi wall-clock time, không thay đổi nội dung request hoặc số token cơ sở:
+Realtime mode can process several independent sources at once. The number of workers only changes wall-clock time, not request content or the base token count:
 
 ```bash
 python -m vietraglab.cli transform ... \
   --llm-mode realtime --workers 4
 ```
 
-Runner chỉ giữ tối đa `workers` source đang chạy, giữ thứ tự artifact theo source
-catalog, ghi SQLite checkpoint ở main thread và dùng usage counters riêng theo
-thread. Cache key không chứa `workers` hoặc `llm-mode`, vì vậy response đã
-validation pass được dùng chung giữa realtime và Batch.
+The runner keeps at most `workers` sources in flight, keeps the artifact order of the source catalog, writes the SQLite checkpoint on the main thread and uses separate usage counters per thread. The cache key does not contain `workers` or `llm-mode`, so validated responses are shared between realtime and Batch.
 
-Với workload offline, dùng Batch API:
+For offline workloads, use the Batch API:
 
 ```bash
 python -m vietraglab.cli transform ... \
@@ -243,48 +232,30 @@ python -m vietraglab.cli transform ... \
   --batch-state /app/eval/outputs/docker/ZaloLegalQA/cache/batch-state.json
 ```
 
-Mỗi source window là một dòng JSONL `/v1/responses` với `custom_id` duy nhất.
-Output được ghép bằng `custom_id`, không dựa vào thứ tự dòng. `batch-state.json`
-lưu batch ID trước khi bắt đầu polling: nếu terminal/tmux bị dừng, chạy lại đúng
-lệnh sẽ retrieve batch cũ thay vì submit trùng. Response chỉ vào cache sau schema,
-offset, provenance và factual validation. Response sai được quarantine rồi gom vào
-một correction batch có giới hạn. Batch API failure ở cấp request cũng được retry
-có giới hạn; batch terminal `failed`/`expired`/`cancelled` được lưu vào
-`failed_batches`. Khi resume một batch terminal, runner tự submit batch thay thế.
+Each source window is one `/v1/responses` JSONL line with a unique `custom_id`. Outputs are joined by `custom_id`, not by line order. `batch-state.json` stores the batch ID before polling starts: if the terminal/tmux stops, rerunning the same command retrieves the old batch instead of submitting a duplicate. Responses only enter the cache after schema, offset, provenance and factual validation. Wrong responses are quarantined and collected into one bounded correction batch. Request-level Batch API failures also have bounded retries; terminal `failed`/`expired`/`cancelled` batches are stored in `failed_batches`. When resuming a terminal batch, the runner submits a replacement batch itself.
 
-OpenAI Batch có completion window `24h`. Trong batch mode, `--workers 4` chia
-mỗi lượt thành tối đa bốn JSONL shard cân bằng và submit/poll chúng đồng thời.
-Mỗi request chỉ nằm trong đúng một shard nên không nhân token cơ sở; file state
-chung được khóa khi cập nhật để cả bốn batch đều resume an toàn. Việc chia shard
-có thể giảm wall-clock time nhưng OpenAI vẫn quản lý lịch xử lý và chỉ cam kết
-trong cửa sổ 24 giờ.
+OpenAI Batch has a completion window of `24h`. In batch mode, `--workers 4` splits each round into at most four balanced JSONL shards and submits/polls them concurrently. Each request belongs to exactly one shard, so base tokens are not multiplied; the shared state file is locked during updates so that all four batches can resume safely. Sharding may reduce wall-clock time, but OpenAI still manages scheduling and only commits to the 24-hour window.
 
-Hai lệnh tmux production:
+Two production tmux commands:
 
 ```bash
-# Nhanh trong ngày, mặc định 4 workers
+# Same day, 4 workers by default
 make zalo-transform-eval-tmux
 
-# Rẻ hơn, 4 Batch API shard bất đồng bộ (vẫn có cửa sổ tối đa 24 giờ)
+# Cheaper, 4 asynchronous Batch API shards (still a window of up to 24 hours)
 make zalo-transform-eval-batch-tmux
 make zalo-transform-eval-batch-attach
 ```
 
-Có thể chỉnh realtime worker hoặc số Batch shard bằng `ZALO_WORKERS=2` hay
-`ZALO_WORKERS=8`. Không chạy realtime và Batch đồng thời trên cùng corpus/cache;
-chọn một chế độ cho một full run.
+Set the number of realtime workers or Batch shards with `ZALO_WORKERS=2` or `ZALO_WORKERS=8`. Do not run realtime and Batch at the same time on one corpus/cache; choose one mode per full run.
 
-Production target dùng `ZALO_MAX_VALIDATION_RETRIES=2`: nếu một run cũ đã dừng
-sau correction đầu tiên, chạy lại cùng target sẽ giữ response hợp lệ trong cache,
-dựng lại correction request từ `cache/rejected/` và chỉ submit các window còn lỗi.
-Có thể ghi đè biến này khi cần audit nghiêm ngặt hơn; không dùng `FORCE=1` cho
-resume.
+The production target uses `ZALO_MAX_VALIDATION_RETRIES=2`: if an old run stopped after the first correction, rerunning the same target keeps the valid cached responses, rebuilds the correction requests from `cache/rejected/` and only submits the windows that still fail. Override this variable for a stricter audit; do not use `FORCE=1` to resume.
 
-Khi corpus đã đi qua `prepare`, dùng `transform --prepared-dataset <dataset.json.gz>` thay cho CSV thô để tái sử dụng đúng deduplication và `doc_ids` của `RetrievalDataset`. Đây là bắt buộc cho paired QA/corpus datasets; ZaloLegalQA giữ `doc_id`. Quy tắc native ID cho các dataset ngoài phạm vi được ghi trong [archive](archive-datasets.md). Transformation request chỉ chứa `source_id`, source text và metadata allowlist, không chứa trường QA/qrels.
+Once a corpus has gone through `prepare`, use `transform --prepared-dataset <dataset.json.gz>` instead of the raw CSV to reuse the deduplication and `doc_ids` of `RetrievalDataset`. This is mandatory for paired QA/corpus datasets; ZaloLegalQA keeps `doc_id`. The native ID rules of out-of-scope datasets are in the [archive](archive-datasets.md). Transformation requests only contain `source_id`, source text and allowlisted metadata, never QA/qrels fields.
 
-Index manifest lưu source/transform fingerprint, embedding model/backend/dimension, embedding contract, embedding/LLM tokenizer + revision, LLM context limit, embedding limit/prefix, query prefix, normalization và serialization version. Cùng một serialization artifact có thể được index bởi nhiều embedding model; mỗi model vẫn áp dụng và lưu contract/prefix/giới hạn riêng. Fusion từ chối extraction và anchor không cùng vector space, hoặc các model branch không cùng source/serialization contract. Mặc định fusion extraction/anchor là 0.5/0.5. Mỗi parent result chỉ trả argmax record/evidence thực sự tạo score cho query, không trả mọi evidence cùng parent.
+The index manifest stores the source/transform fingerprint, embedding model/backend/dimension, embedding contract, embedding/LLM tokenizer + revision, LLM context limit, embedding limit/prefix, query prefix, normalization and serialization version. One serialization artifact can be indexed by several embedding models; each model still applies and stores its own contract/prefix/limits. Fusion rejects extractions and anchors that are not in the same vector space, and model branches that do not share the source/serialization contract. The default extraction/anchor fusion is 0.5/0.5. Each parent result only returns the argmax record/evidence that produced its score for the query, not all evidence of the parent.
 
-Với encoder E5, CLI tự lưu và áp dụng `passage: ` cho document/extraction/anchor và `query: ` khi truy vấn (có thể ghi đè rõ bằng `--embedding-prefix`/`--query-prefix`). OpenAI embeddings không tự nhận E5 prefix.
+For the E5 encoder, the CLI stores and applies `passage: ` for documents/extractions/anchors and `query: ` at query time (override explicitly with `--embedding-prefix`/`--query-prefix`). OpenAI embeddings do not receive the E5 prefixes.
 
 ## Offline verification
 
@@ -292,34 +263,22 @@ Với encoder E5, CLI tự lưu và áp dụng `passage: ` cho document/extracti
 PYTHONPATH=/tmp/vietraglab-audit-deps:src python -m unittest discover -s tests/unit -q
 ```
 
-Các test transformation kiểm tra ranh giới 511/512/513 token với context/special tokens, bảo toàn facts khi chia, provenance/hash/offset, anchor record độc lập, cache/resume, parent aggregation khi score âm, qrels/parent ID bất biến và end-to-end retrieval bằng mock index.
+The transformation tests check the 511/512/513-token boundaries with context/special tokens, preservation of facts when splitting, provenance/hash/offsets, independent anchor records, cache/resume, parent aggregation with negative scores, unchanged qrels/parent IDs and end-to-end retrieval with a mock index.
 
-Paid smoke chỉ chứng minh contract của transformation, không tự chứng minh gain
-retrieval. Xem danh mục báo cáo để tìm snapshot theo
-ngày; phân loại từng run theo [protocol](evaluation-pipeline.md) và artifact thực tế.
+A paid smoke run only proves the transformation contract, not a retrieval gain. Classify each run by the [protocol](evaluation-pipeline.md) and its actual artifacts.
 
-## Zalo transformed multi-vector và Cohere
+## Transformed multi-vector Zalo and Cohere
 
-Khi `eval/outputs/docker/ZaloLegalQA/transform` và hai OpenAI index hiện có đã
-hoàn tất, chạy toàn bộ phần còn lại trong `tmux`:
+When `eval/outputs/docker/ZaloLegalQA/transform` and the two existing OpenAI indexes are complete, run everything that remains in `tmux`:
 
 ```bash
 make zalo-transform-multi-cohere-tmux
 make zalo-transform-multi-cohere-attach
 ```
 
-Target này không gọi lại LLM transformation và không dựng lại OpenAI index. Nó
-dựng extraction + anchor index cho E5, `AITeamVN/Vietnamese_Embedding_v2` và
-`jinaai/jina-embeddings-v3`, sau đó tạo đúng hai retrieval artifact:
+This target does not call the LLM transformation again and does not rebuild the OpenAI indexes. It builds the extraction + anchor indexes for E5, `AITeamVN/Vietnamese_Embedding_v2` and `jinaai/jina-embeddings-v3`, then creates exactly two retrieval artifacts:
 
-- `aiteamvn-jina-multi-dense`: AITeamVN + Jina, trọng số `0.5/0.5`.
-- `all-models-multi-dense`: E5 + OpenAI + AITeamVN + Jina, mỗi model `0.25`.
+- `aiteamvn-jina-multi-dense`: AITeamVN + Jina, weights `0.5/0.5`.
+- `all-models-multi-dense`: E5 + OpenAI + AITeamVN + Jina, `0.25` each.
 
-Cohere chỉ rerank hai artifact này. Output nằm dưới
-`eval/outputs/docker/ZaloLegalQA/transformed-multi/`; log đầy đủ nằm ở
-`transformed-multi/pipeline-cohere.log`. Mặc định chạy embedding local trên CPU
-với batch 8; có thể giảm bằng `ZALO_LOCAL_EMBED_BATCH_SIZE=4`. Nếu bị ngắt ở bước
-index/retrieval, chạy lại pipeline với `FORCE=1` để dùng embedding cache. Nếu đã
-tới Cohere, resume checkpoint mà không viết lại source artifact bằng
-`make zalo-transform-multi-rerank-only FORCE=1`. Việc index toàn bộ corpus bằng
-Jina trên CPU có thể kéo dài nhiều giờ, nên target `tmux` là lựa chọn mặc định.
+Cohere only reranks these two artifacts. Outputs are under `eval/outputs/docker/ZaloLegalQA/transformed-multi/`; the full log is `transformed-multi/pipeline-cohere.log`. Local embedding runs on CPU with batch 8 by default; reduce it with `ZALO_LOCAL_EMBED_BATCH_SIZE=4`. If interrupted during indexing/retrieval, rerun the pipeline with `FORCE=1` to use the embedding cache. If it already reached Cohere, resume the checkpoint without rewriting the source artifacts with `make zalo-transform-multi-rerank-only FORCE=1`. Indexing the whole corpus with Jina on CPU can take many hours, so the `tmux` target is the default choice.

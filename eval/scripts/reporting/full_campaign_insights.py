@@ -232,128 +232,128 @@ def render_report(s):
     best={x['dataset']:x for x in s['plan_winners'] if x['plan']=='combinations'}
     short_models=lambda value:' + '.join({'e5':'E5','openai':'O','aiteamvn':'T','jina':'J'}[x] for x in value.split('+'))
     short_reps=lambda value:'+'.join({'raw':'R','extraction':'E','anchors':'A'}[x] for x in value.split('+'))
-    r.heading('Báo cáo insight từ toàn bộ ma trận thực nghiệm VietRAGLab',1)
-    r.p('Ngày lập: 28/10/2026, múi giờ Việt Nam. Phạm vi: 4.231 case đã thành công, 430 method templates, 10 dataset, gồm 101 case Plan 1, 410 case Plan 2 và 3.720 case Plan 3. Đây là báo cáo phân tích kết quả đã chạy; không chạy lại model hoặc thay đổi manuscript.')
-    r.link('Mở bảng metrics đầy đủ của cả 3 plan','../campaign-metrics-2026-10-28-v15-complete/paper-style.html')
-    r.p('Kết luận chính: cấu hình phù hợp phụ thuộc dataset và tương tác giữa query, representation, encoder và lexical fusion. Plan 3 mở rộng mức MRR quan sát được trên cả 10 dataset, nhưng bật toàn bộ thành phần không cho cấu hình tốt nhất. Phần dưới trình bày cả cấu hình thắng và các cặp chỉ thay một yếu tố để kiểm tra kết luận này.')
-    r.p('Quy ước: các score là phần trăm; chênh lệch là điểm phần trăm (pp), không phải phần trăm cải thiện tương đối. MRR@10 là tiêu chí chọn dòng minh hoạ. Những metric khác trên cùng dòng luôn thuộc cùng một cấu hình. R = raw, E = extraction, A = anchors; O = OpenAI, T = AITeamVN, J = Jina.')
-    r.heading('1. Phạm vi và thông số chạy')
-    r.table(['Thành phần','Giá trị đã chạy'],[
-      ['Dữ liệu','Tối đa 1.000 cặp query–document/dataset; seed 42; deduplicate corpus; 9.041 query tổng cộng'],
-      ['Plan 1','101 case: các baseline đã chọn của paper, có baseline phụ theo từng dataset'],
-      ['Plan 2','41 case/dataset: một encoder, một representation, original/reformulated, dense-only/BM25; thêm BM25-only rewrite'],
-      ['Plan 3','372 case/dataset: nhiều encoder và/hoặc nhiều representation; đủ hai query modes và hai lexical settings'],
-      ['Ma trận dense chung','15 tập encoder không rỗng × 7 tập representation không rỗng × 2 query modes × 2 lexical modes = 420 cấu hình/dataset'],
-      ['Các case còn lại','Hai BM25-only modes/dataset và 11 baseline bổ sung áp dụng theo dataset; tổng 4.231 case'],
-      ['Dense models','E5, OpenAI, AITeamVN, Jina; embedding spaces độc lập, fusion bằng score'],
-      ['Query rewrite','Qwen/Qwen3-4B-Instruct-2507; CPU float32; 8 threads; input ≤4.096 tokens; output ≤256 tokens; do_sample=False; một artifact dùng chung'],
-      ['Corpus generation','Offline riêng biệt; output được giữ nguyên theo chính sách observational, với diagnostics; không dùng Qwen để thay corpus generator'],
-      ['Weights','Các model và representation được chọn có trọng số bằng nhau; hybrid = dense 0,7 + BM25 0,3'],
-      ['BM25','Chỉ index raw parents; k1=1,5; b=0,75; tokenization regex, không word segmentation tiếng Việt'],
-      ['Dense scoring','Cosine → max-pool child về parent → normalize/fuse representation → normalize/fuse model'],
-      ['Search','Exact NumPy; candidate_k=100; không rerank; báo cáo P@1, R@10, MRR@10, nDCG@10, R@20'],
-      ['Cache','Tái sử dụng corpus transforms, indexes, embedding/query artifacts; quality fusion dùng score cache, không dùng thời gian này làm online latency']])
-    r.table(['Encoder preset','Checkpoint trong artifact','Dimension','Contract cần lưu ý'],[
-      ['E5','intfloat/multilingual-e5-large','1.024','Prefix query: / passage:; raw limit field null, dùng model-native behavior'],
-      ['OpenAI','text-embedding-3-large','3.072','Không query/document prefix; raw limit ghi nhận 8.192 tokens'],
-      ['AITeamVN','AITeamVN/Vietnamese_Embedding_v2','1.024','Raw limit 2.048; native limit được lưu riêng là 8.192'],
+    r.heading('Insight report on the full VietRAGLab experiment matrix',1)
+    r.p('Written: 28/10/2026, Vietnam time. Scope: 4,231 successful cases, 430 method templates, 10 datasets, made up of 101 Plan 1 cases, 410 Plan 2 cases and 3,720 Plan 3 cases. This report analyzes completed runs; it does not rerun models or change the manuscript.')
+    r.link('Open the full metrics table of the three plans','../campaign-metrics-2026-10-28-v15-complete/paper-style.html')
+    r.p('Main conclusion: the suitable configuration depends on the dataset and on interactions between query, representation, encoder and lexical fusion. Plan 3 raises the best observed MRR on all 10 datasets, but turning every component on does not give the best configuration. The sections below show both the winning configurations and the pairs that change a single factor, to check this conclusion.')
+    r.p('Conventions: scores are percentages; differences are percentage points (pp), not relative improvements. MRR@10 selects the illustrative rows. The other metrics on a row always belong to the same configuration. R = raw, E = extraction, A = anchors; O = OpenAI, T = AITeamVN, J = Jina.')
+    r.heading('1. Scope and run settings')
+    r.table(['Component','Value used'],[
+      ['Data','At most 1,000 query–document pairs/dataset; seed 42; deduplicated corpus; 9,041 queries in total'],
+      ['Plan 1','101 cases: the selected baselines of the paper, with extra baselines per dataset'],
+      ['Plan 2','41 cases/dataset: one encoder, one representation, original/reformulated, dense-only/BM25; plus BM25-only rewrite'],
+      ['Plan 3','372 cases/dataset: several encoders and/or several representations; both query modes and both lexical settings'],
+      ['Shared dense matrix','15 non-empty encoder sets × 7 non-empty representation sets × 2 query modes × 2 lexical modes = 420 configurations/dataset'],
+      ['Remaining cases','Two BM25-only modes/dataset and 11 extra baselines applied per dataset; 4,231 cases in total'],
+      ['Dense models','E5, OpenAI, AITeamVN, Jina; independent embedding spaces, fused by score'],
+      ['Query rewrite','Qwen/Qwen3-4B-Instruct-2507; CPU float32; 8 threads; input ≤4,096 tokens; output ≤256 tokens; do_sample=False; one shared artifact'],
+      ['Corpus generation','Separate offline step; output kept as is under the observational policy, with diagnostics; Qwen does not replace the corpus generator'],
+      ['Weights','Selected models and representations have equal weights; hybrid = 0.7 dense + 0.3 BM25'],
+      ['BM25','Indexes raw parents only; k1=1.5; b=0.75; regex tokenization, no Vietnamese word segmentation'],
+      ['Dense scoring','Cosine → max-pool children into parents → normalize/fuse representations → normalize/fuse models'],
+      ['Search','Exact NumPy; candidate_k=100; no reranking; reports P@1, R@10, MRR@10, nDCG@10, R@20'],
+      ['Cache','Reuses corpus transforms, indexes and embedding/query artifacts; quality fusion uses a score cache, whose time is not used as online latency']])
+    r.table(['Encoder preset','Checkpoint in the artifact','Dimension','Contract notes'],[
+      ['E5','intfloat/multilingual-e5-large','1,024','Prefix query: / passage:; raw limit field null, model-native behavior'],
+      ['OpenAI','text-embedding-3-large','3,072','No query/document prefix; recorded raw limit 8,192 tokens'],
+      ['AITeamVN','AITeamVN/Vietnamese_Embedding_v2','1,024','Raw limit 2,048; the native limit is stored separately as 8,192'],
       ['Jina','jinaai/jina-embeddings-v3','1.024','retrieval.query / retrieval.passage; raw limit 8.192']])
-    r.p('Đây là contract trong các artifact được đánh giá, không phải mô tả cập nhật của dịch vụ/model bên ngoài. Transformed records có budget chung 512 tokens. Parent thiếu anchors được ghi nhận và nhận dense evidence −inf, không tự thêm raw fallback. Vì vậy, số piece, coverage và giới hạn input cũng là một phần của cấu hình đang so sánh.')
-    r.p('Plan 2 là nhóm single-encoder/single-view của ma trận; một số case đồng thời dùng transformed view và reformulated query. Vì vậy, số thứ tự plan không tự tạo ra ablation một yếu tố. Các nhận xét về thành phần dưới đây dùng cặp được ghép theo cấu hình, không lấy hiệu hai plan một cách tuỳ ý.')
-    r.table(['Dataset','Query','Raw parents','Plan 1','Plan 2','Plan 3','Tổng'],[[d,s['dataset_sizes'][d]['queries'],s['dataset_sizes'][d]['parents'],s['grid_counts'][d]['paper'],41,372,sum(s['grid_counts'][d].values())] for d in DS])
-    r.p('Đã kiểm tra đủ 4.200 cấu hình dense trong tích chéo chung và tạo 8.920 đối chiếu cấu hình. Trong từng dataset, dataset/corpus/qrels/query identity đồng nhất; hai query modes dùng đúng text artifact tương ứng. Không tính score trung bình gộp các dataset.')
-    r.heading('2. Plan 3 tăng trần điểm quan sát được, nhưng mức tăng rất khác nhau')
-    r.table(['Dataset','Plan 1 tốt nhất','Plan 2 tốt nhất','Plan 3 tốt nhất','Δ P3−P1','Δ P3−P2'],[[x['dataset'],f(x['plan1_best_mrr']),f(x['plan2_best_mrr']),f(x['plan3_best_mrr']),signed(x['plan3_minus_plan1_pp']),signed(x['plan3_minus_plan2_pp'])] for x in s['plans']])
-    r.p('ViNewsQA tăng mạnh nhất: 75,17 → 84,46 MRR@10, +9,29 pp so với baseline Plan 1 tốt nhất. VlogQA tăng +5,89 pp và ViRHE4QA +5,92 pp. EduCoQA chỉ tăng +0,45 pp; ViMedAQA +0,81 pp; ALQAC +0,91 pp. Mức tăng nhỏ ở các tập này không nên bị che bởi nhận xét “Plan 3 tốt hơn trên mọi tập”.')
-    r.p('Plan 2 có điểm cực đại thấp hơn Plan 1 ở ZaloLegalQA (91,37 so với 91,50) và ViMedAQA (88,87 so với 89,08). Điều này không có nghĩa mọi cải tiến đều thất bại: Plan 2 không chứa lại control raw/original không đổi, còn các kết hợp trong Plan 3 vẫn cải thiện. Kết quả chỉ ra rằng thay một hướng biểu diễn hoặc query riêng lẻ chưa đủ cho hai tập này.')
-    r.p('Các cực đại được chọn sau khi xem kết quả trên cùng tập đánh giá; Plan 3 có nhiều cấu hình hơn. Bảng thể hiện mức tốt nhất đã quan sát, không phải bằng chứng độc lập rằng mọi giải pháp Plan 3 đều tốt hơn hoặc các chênh lệch đều có ý nghĩa thống kê.')
-    r.heading('3. Cấu hình tốt nhất và đủ năm metrics của cùng một run')
-    r.table(['Dataset','Models','Views','Query','BM25','P@1','R@10','MRR@10','nDCG@10','R@20'],[[d,short_models(best[d]['models']),short_reps(best[d]['representations']),'Qwen' if best[d]['query_mode']=='reformulated' else 'Original','Có' if best[d]['lexical']=='bm25' else 'Không',*[f(best[d][m]) for m in METRICS]] for d in DS])
-    r.p('Cả 10 cấu hình thắng đều có extraction; 8/10 vẫn giữ raw; chỉ 2/10 dùng anchors. Có 6 cấu hình dùng 3 encoder, 2 dùng 2 encoder và 2 dùng cả 4. Có 7/10 dùng original query và 7/10 dùng BM25. Đây là đặc điểm của những dòng được chọn, chưa phải kiểm định tác dụng của từng module.')
-    r.link('Method ID đầy đủ, weights, artifact hashes và timing nguồn của 30 dòng thắng theo plan','plan-winners.csv')
-    r.heading('4. Rewrite: tín hiệu rất nhất quán trên CSConDa, nhưng không thể bật mặc định')
-    r.p('Giữ nguyên encoder set, representation set và lexical setting; chỉ đổi original → Qwen. Mỗi dataset có 210 cặp dense phù hợp. Trung vị dưới đây tính giữa các chênh lệch cấu hình trong cùng dataset, không phải bootstrap trên query.')
-    r.table(['Dataset','Tăng MRR / 210','Giảm MRR / 210','Trung vị Δ MRR','Khoảng Δ'],[[d,lookup[d,'rewrite']['improved'],lookup[d,'rewrite']['harmed'],signed(lookup[d,'rewrite']['median_delta_pp']),f"{signed(lookup[d,'rewrite']['min_delta_pp'])} đến {signed(lookup[d,'rewrite']['max_delta_pp'])}"] for d in DS])
-    r.p('CSConDa tăng ở 210/210 cặp, trung vị +1,70 pp; ViRHE4QA giảm ở 210/210 cặp, trung vị −1,43 pp. VlogQA giảm 207/210 và ViRe4MRC giảm 197/210. Đây là sự khác biệt theo collection xuyên suốt ma trận, mạnh hơn một quan sát chỉ từ E5.')
-    r.p('ZaloLegalQA và UIT-ViQuAD vẫn có cấu hình thắng dùng Qwen dù trung vị rewrite âm: chỉ 29/210 cấu hình ZaloLegalQA được lợi, còn UIT-ViQuAD có 97/210. Rewrite do đó có thể hữu ích trong một số tương tác cụ thể, nhưng việc một dòng thắng dùng Qwen không chứng minh rewrite cải thiện phần lớn cấu hình của dataset đó.')
-    r.heading('5. Extraction có lợi theo collection; raw + extraction là hướng bền hơn so với raw')
-    r.p('Mỗi cột dùng 60 cặp/dataset: 15 encoder subsets × 2 query modes × 2 lexical modes. Các ô ghi số cặp tăng / 60 và trung vị thay đổi MRR. So sánh R→E thay raw; R→R+E thêm extraction nhưng giữ raw; E→R+E kiểm tra riêng việc giữ raw.')
+    r.p('These are the contracts in the evaluated artifacts, not an up-to-date description of external services/models. Transformed records share a 512-token budget. Parents without anchors are recorded and receive −inf dense evidence, with no automatic raw fallback. The number of pieces, coverage and input limits are therefore also part of the compared configuration.')
+    r.p('Plan 2 is the single-encoder/single-view group of the matrix; some cases use a transformed view and a reformulated query at the same time. The plan number therefore does not by itself define a one-factor ablation. The component remarks below use pairs matched by configuration, not an arbitrary difference between two plans.')
+    r.table(['Dataset','Query','Raw parents','Plan 1','Plan 2','Plan 3','Total'],[[d,s['dataset_sizes'][d]['queries'],s['dataset_sizes'][d]['parents'],s['grid_counts'][d]['paper'],41,372,sum(s['grid_counts'][d].values())] for d in DS])
+    r.p('All 4,200 dense configurations of the shared cross product were checked and 8,920 configuration comparisons were created. Within each dataset, the dataset/corpus/qrels/query identity is uniform; the two query modes use the correct text artifacts. No score is averaged across datasets.')
+    r.heading('2. Plan 3 raises the observed ceiling, but by very different amounts')
+    r.table(['Dataset','Best Plan 1','Best Plan 2','Best Plan 3','Δ P3−P1','Δ P3−P2'],[[x['dataset'],f(x['plan1_best_mrr']),f(x['plan2_best_mrr']),f(x['plan3_best_mrr']),signed(x['plan3_minus_plan1_pp']),signed(x['plan3_minus_plan2_pp'])] for x in s['plans']])
+    r.p('ViNewsQA gains the most: 75.17 → 84.46 MRR@10, +9.29 pp over the best Plan 1 baseline. VlogQA gains +5.89 pp and ViRHE4QA +5.92 pp. EduCoQA gains only +0.45 pp; ViMedAQA +0.81 pp; ALQAC +0.91 pp. The small gains on these sets should not be hidden by the remark “Plan 3 is better on every set”.')
+    r.p('The Plan 2 maximum is below Plan 1 on ZaloLegalQA (91.37 versus 91.50) and ViMedAQA (88.87 versus 89.08). This does not mean every improvement fails: Plan 2 does not repeat the unchanged raw/original control, and the Plan 3 combinations still improve. It shows that changing a single representation or the query alone is not enough for these two sets.')
+    r.p('The maxima were chosen after seeing results on the same evaluation set; Plan 3 has more configurations. The table shows the best observed level, not independent evidence that every Plan 3 solution is better or that every difference is statistically significant.')
+    r.heading('3. Best configurations with all five metrics of the same run')
+    r.table(['Dataset','Models','Views','Query','BM25','P@1','R@10','MRR@10','nDCG@10','R@20'],[[d,short_models(best[d]['models']),short_reps(best[d]['representations']),'Qwen' if best[d]['query_mode']=='reformulated' else 'Original','Yes' if best[d]['lexical']=='bm25' else 'No',*[f(best[d][m]) for m in METRICS]] for d in DS])
+    r.p('All 10 winning configurations include extraction; 8/10 keep raw; only 2/10 use anchors. 6 configurations use 3 encoders, 2 use 2 encoders and 2 use all 4. 7/10 use the original query and 7/10 use BM25. These are properties of the selected rows, not a test of the effect of each module.')
+    r.link('Full method IDs, weights, artifact hashes and source timing of the 30 winning rows per plan','plan-winners.csv')
+    r.heading('4. Rewriting: a very consistent signal on CSConDa, but not a safe default')
+    r.p('Keep the encoder set, representation set and lexical setting; change only original → Qwen. Each dataset has 210 matching dense pairs. The medians below are over configuration differences within a dataset, not a bootstrap over queries.')
+    r.table(['Dataset','MRR up / 210','MRR down / 210','Median Δ MRR','Δ range'],[[d,lookup[d,'rewrite']['improved'],lookup[d,'rewrite']['harmed'],signed(lookup[d,'rewrite']['median_delta_pp']),f"{signed(lookup[d,'rewrite']['min_delta_pp'])} to {signed(lookup[d,'rewrite']['max_delta_pp'])}"] for d in DS])
+    r.p('CSConDa improves on 210/210 pairs, median +1.70 pp; ViRHE4QA drops on 210/210 pairs, median −1.43 pp. VlogQA drops on 207/210 and ViRe4MRC on 197/210. This collection-level difference holds across the matrix and is stronger than an observation from E5 alone.')
+    r.p('ZaloLegalQA and UIT-ViQuAD still have winning configurations that use Qwen although the median rewrite effect is negative: only 29/210 ZaloLegalQA configurations benefit, and 97/210 for UIT-ViQuAD. Rewriting can therefore help in some specific interactions, but a winning row that uses Qwen does not prove that rewriting improves most configurations of that dataset.')
+    r.heading('5. Extraction helps depending on the collection; raw + extraction is the more robust choice over raw')
+    r.p('Each column uses 60 pairs/dataset: 15 encoder subsets × 2 query modes × 2 lexical modes. Cells show the number of improved pairs / 60 and the median MRR change. R→E replaces raw; R→R+E adds extraction but keeps raw; E→R+E isolates the effect of keeping raw.')
     def cell(ds,family):
         a=lookup[ds,family];return f"{a['improved']}/{a['pairs']}; {signed(a['median_delta_pp'])} pp"
     r.table(['Dataset','R → E','R → R+E','E → R+E'],[[d,cell(d,'extraction_vs_raw'),cell(d,'raw_extraction_vs_raw'),cell(d,'retain_raw')] for d in DS])
-    r.p('Thay raw bằng extraction tăng ở 60/60 cặp trên VlogQA, ViRHE4QA, ViNewsQA và UIT-ViQuAD, nhưng giảm ở 60/60 EduCoQA; CSConDa giảm 51/60 và ViMedAQA giảm 59/60. Vì vậy, extraction-only không phải một bước thay thế an toàn cho mọi corpus.')
-    r.p('Thêm extraction mà giữ raw có trung vị dương ở cả 10 dataset và tăng ở toàn bộ 60/60 cặp trên 7 dataset. Tuy nhiên, so với extraction-only, giữ raw làm ViNewsQA giảm 60/60 cặp (trung vị −1,50 pp), và ViRHE4QA giảm 52/60. Raw là nguồn bổ sung hữu ích ở nhiều tập nhưng cũng có thể làm yếu một transformed channel đã phù hợp.')
-    r.p('Diễn giải cơ chế cần giữ mức giả thuyết: extraction thay đổi nội dung, số indexed pieces, parent max pooling và đôi khi cả ngôn ngữ. Ma trận hiện tại chưa tách riêng những yếu tố này để kết luận chắc chắn rằng chỉ “loại nhiễu” tạo ra mức tăng.')
-    r.heading('6. Anchors là module có ích chọn lọc, không phải thành phần luôn cộng thêm điểm')
-    r.table(['Dataset','R → A: tăng / 60; median','R+E → R+E+A: tăng / 60; median'],[[d,cell(d,'anchors_vs_raw'),cell(d,'add_anchors_to_raw_extraction')] for d in DS])
-    r.p('Anchors-only kém raw ở toàn bộ 60/60 cặp trên CSConDa, EduCoQA, ALQAC, ZaloLegalQA và ViMedAQA. Ngược lại, trên ViNewsQA cả 60/60 cặp đều tăng, trung vị +7,50 pp. Khi thêm anchors vào R+E, ViNewsQA vẫn tăng 60/60 cặp (+2,40 pp), ViRe4MRC tăng 58/60 (+0,54 pp); VlogQA giảm 58/60 (−2,92 pp), EduCoQA và ZaloLegalQA giảm 60/60.')
-    r.p('Kết luận vận hành: không nên đánh giá anchors chỉ bằng một “full combination”. Cần nhìn riêng vai trò thay representation và vai trò bổ sung vào R+E. Kết quả ViRe4MRC cho thấy một module có thể không mạnh khi đứng riêng, nhưng bổ sung hữu ích khi các nguồn khác đã có mặt.')
-    r.heading('7. BM25 thường giúp, nhưng không phải lúc nào cũng nằm trong cấu hình thắng')
-    r.table(['Dataset','Dense → hybrid: tăng / 210','Trung vị Δ MRR'],[[d,lookup[d,'add_bm25']['improved'],signed(lookup[d,'add_bm25']['median_delta_pp'])] for d in DS])
-    r.p('BM25 tăng điểm ở 210/210 cặp trên VlogQA, ViRHE4QA, ALQAC, ViNewsQA và UIT-ViQuAD; VlogQA có trung vị +7,99 pp. Trên ZaloLegalQA, tín hiệu yếu và phụ thuộc cấu hình hơn: 119/210 cặp tăng, trung vị chỉ +0,13 pp.')
+    r.p('Replacing raw with extraction improves 60/60 pairs on VlogQA, ViRHE4QA, ViNewsQA and UIT-ViQuAD, but drops on 60/60 for EduCoQA; CSConDa drops on 51/60 and ViMedAQA on 59/60. Extraction-only is therefore not a safe replacement for every corpus.')
+    r.p('Adding extraction while keeping raw has a positive median on all 10 datasets and improves all 60/60 pairs on 7 datasets. Compared with extraction-only, however, keeping raw lowers ViNewsQA on 60/60 pairs (median −1.50 pp) and ViRHE4QA on 52/60. Raw is a useful extra source on many sets but can also weaken a transformed channel that already fits.')
+    r.p('The mechanism should remain a hypothesis: extraction changes the content, the number of indexed pieces, parent max pooling and sometimes the language. The current matrix does not separate these factors, so it cannot establish that “noise removal” alone produces the gains.')
+    r.heading('6. Anchors help selectively; they do not always add points')
+    r.table(['Dataset','R → A: up / 60; median','R+E → R+E+A: up / 60; median'],[[d,cell(d,'anchors_vs_raw'),cell(d,'add_anchors_to_raw_extraction')] for d in DS])
+    r.p('Anchors-only is worse than raw on all 60/60 pairs for CSConDa, EduCoQA, ALQAC, ZaloLegalQA and ViMedAQA. On ViNewsQA, by contrast, all 60/60 pairs improve, median +7.50 pp. Adding anchors to R+E still improves 60/60 pairs on ViNewsQA (+2.40 pp) and 58/60 on ViRe4MRC (+0.54 pp); VlogQA drops on 58/60 (−2.92 pp), EduCoQA and ZaloLegalQA on 60/60.')
+    r.p('Practical conclusion: anchors should not be judged by a single “full combination”. Their role as a replacement representation and as an addition to R+E must be examined separately. The ViRe4MRC result shows that a module can be weak alone but a useful addition when other sources are present.')
+    r.heading('7. BM25 usually helps, but is not always part of the winning configuration')
+    r.table(['Dataset','Dense → hybrid: up / 210','Median Δ MRR'],[[d,lookup[d,'add_bm25']['improved'],signed(lookup[d,'add_bm25']['median_delta_pp'])] for d in DS])
+    r.p('BM25 improves 210/210 pairs on VlogQA, ViRHE4QA, ALQAC, ViNewsQA and UIT-ViQuAD; VlogQA has a median of +7.99 pp. On ZaloLegalQA the signal is weaker and depends more on the configuration: 119/210 pairs improve, median only +0.13 pp.')
     neighbors={(x['dataset'],x['change']):x for x in s['winner_neighbors']}
-    r.table(['Dòng minh hoạ','MRR dense','MRR sau thêm BM25','Δ'],[[d,f(neighbors[d,'switch_lexical']['selected_mrr']),f(neighbors[d,'switch_lexical']['alternate_mrr']),signed(neighbors[d,'switch_lexical']['delta_pp'])] for d in ['CSConDa','ViRe4MRC','ZaloLegalQA']])
-    r.p('Cả ba dòng trên là cấu hình dense-only thắng của dataset tương ứng, rồi bật BM25 trong đúng cấu hình đó. Tần suất được lợi của BM25 trong ma trận không đồng nghĩa cực đại của ma trận nhất thiết cần BM25. Cột lexical luôn cần được giữ như một yếu tố ablation riêng.')
-    r.heading('8. Fusion nhiều encoder có ích, nhưng encoder thứ tư không đảm bảo tăng điểm')
-    r.p('Giữ nguyên views, query mode và lexical setting; so từng tập 3 encoder với tập 4 encoder. Mỗi dataset có 112 cặp (4 tập ba encoder × 7 views × 2 query modes × 2 lexical modes). Trọng số được chia đều lại sau khi thêm model, nên đây là tác động của việc mở rộng equal-weight fusion, không phải thêm một score với trọng số giữ nguyên.')
-    r.table(['Dataset','Thêm model thứ tư: tăng / 112','Giảm / 112','Trung vị Δ MRR'],[[d,lookup[d,'fourth_model']['improved'],lookup[d,'fourth_model']['harmed'],signed(lookup[d,'fourth_model']['median_delta_pp'])] for d in DS])
-    r.p('Model thứ tư giúp đa số cặp nhưng mức trung vị chỉ khoảng +0,15 đến +0,62 pp; mỗi dataset vẫn có 27–39 cặp bị giảm. Trong các cực đại, VlogQA chỉ cần E5+AITeamVN và UIT-ViQuAD cũng dùng hai encoder; chỉ ViRHE4QA và ZaloLegalQA chọn đủ bốn. Nên trình bày fusion như lựa chọn tập model theo chi phí/hiệu quả, không mặc định “càng nhiều càng tốt”.')
-    r.heading('9. Đặc điểm query: những gì dữ liệu hiện tại thực sự hỗ trợ')
-    r.p('Phần này dùng phân tích query-level đã lưu cho 220 run cố định, không phải kiểm định mới trên tất cả 4.231 cực đại. Short ≤5 và long ≥13 là số whitespace tokens. Các hiệu ứng dưới đây có marginal 95% cluster-bootstrap CI; số cặp cấu hình ở các mục trên không phải số mẫu thống kê độc lập.')
+    r.table(['Illustrative row','MRR dense','MRR with BM25 added','Δ'],[[d,f(neighbors[d,'switch_lexical']['selected_mrr']),f(neighbors[d,'switch_lexical']['alternate_mrr']),signed(neighbors[d,'switch_lexical']['delta_pp'])] for d in ['CSConDa','ViRe4MRC','ZaloLegalQA']])
+    r.p('The three rows above are the winning dense-only configurations of their datasets, with BM25 then switched on in exactly that configuration. How often BM25 helps in the matrix does not imply that the maximum of the matrix needs BM25. The lexical column should always be kept as a separate ablation factor.')
+    r.heading('8. Multi-encoder fusion helps, but a fourth encoder does not guarantee a gain')
+    r.p('Keep the views, query mode and lexical setting; compare each set of 3 encoders with the set of 4. Each dataset has 112 pairs (4 three-encoder sets × 7 views × 2 query modes × 2 lexical modes). Weights are redistributed equally after adding a model, so this is the effect of extending equal-weight fusion, not of adding a score with the other weights unchanged.')
+    r.table(['Dataset','Fourth model added: up / 112','Down / 112','Median Δ MRR'],[[d,lookup[d,'fourth_model']['improved'],lookup[d,'fourth_model']['harmed'],signed(lookup[d,'fourth_model']['median_delta_pp'])] for d in DS])
+    r.p('The fourth model helps most pairs, but the median is only about +0.15 to +0.62 pp; each dataset still has 27–39 pairs that drop. Among the maxima, VlogQA needs only E5+AITeamVN and UIT-ViQuAD also uses two encoders; only ViRHE4QA and ZaloLegalQA select all four. Fusion should be presented as choosing a model set by cost and benefit, not as “the more the better”.')
+    r.heading('9. Query features: what the current data really supports')
+    r.p('This section uses the saved query-level analysis of 220 fixed runs, not a new test over all 4,231 cases. Short ≤5 and long ≥13 are counts of whitespace tokens. The effects below have marginal 95% cluster-bootstrap CIs; the numbers of configuration pairs in the sections above are not independent statistical samples.')
     sub=read(PAPER/'analysis/subgroup-effects.csv')
     chosen=[]
     for model,contrast,feature in [('e5','retain_raw','short'),('jina','anchors','short'),('jina','anchors','long')]:
         for group in ['present','absent']:
             row=next(x for x in sub if (x['dataset'],x['model'],x['contrast'],x['feature'],x['group'])==('CSConDa',model,contrast,feature,group))
             label=('≤5' if group=='present' else '>5') if feature=='short' else ('≥13' if group=='present' else '<13')
-            chosen.append([model.upper(),'R+E so với E' if contrast=='retain_raw' else 'A so với R',label+' tokens',row['n'],signed(row['delta_pp']),f"[{signed(row['ci_low'])}, {signed(row['ci_high'])}]"])
-    r.table(['Dataset: CSConDa','Contrast','Nhóm query','n','Δ MRR','95% CI'],chosen)
-    r.p('Trong CSConDa, giữ raw giúp E5 extraction với query >5 tokens: +5,51 pp, CI [+4,10; +6,93], nhưng chưa thấy lợi ích ở nhóm ≤5 tokens. Jina anchors gây mất điểm rõ ở query dài ≥13 tokens: −11,64 pp, CI [−15,06; −8,24]. Nhóm ≤5 tokens có +0,96 pp nhưng CI [−1,21; +3,33] chứa 0: không thể kết luận query ngắn nên dùng anchors.')
-    r.p('CSConDa có 442/1.000 query khớp lexicon viết tắt/informal, còn ViRHE4QA có 765/1.000 query dài ≥13 tokens. Kết quả nhất quán với giả thuyết rewrite có thể giúp chuẩn hoá một số câu hỗ trợ ngắn, và có thể làm thay đổi thông tin trong câu hỏi vốn đầy đủ; nhưng chưa chứng minh đây là cơ chế. Không có quy tắc informal/numeric/no-diacritics được kiểm định đủ để dùng như policy tự động.')
+            chosen.append([model.upper(),'R+E vs E' if contrast=='retain_raw' else 'A vs R',label+' tokens',row['n'],signed(row['delta_pp']),f"[{signed(row['ci_low'])}, {signed(row['ci_high'])}]"])
+    r.table(['Dataset: CSConDa','Contrast','Query group','n','Δ MRR','95% CI'],chosen)
+    r.p('On CSConDa, keeping raw helps E5 extraction for queries >5 tokens: +5.51 pp, CI [+4.10; +6.93], but no benefit is seen for the ≤5-token group. Jina anchors clearly lose points on long queries ≥13 tokens: −11.64 pp, CI [−15.06; −8.24]. The ≤5-token group has +0.96 pp but its CI [−1.21; +3.33] contains 0: it cannot be concluded that short queries should use anchors.')
+    r.p('On CSConDa 442/1,000 queries match the abbreviation/informal lexicon, while on ViRHE4QA 765/1,000 queries are long (≥13 tokens). The results agree with the hypothesis that rewriting helps normalize some short support questions and may alter information in questions that are already complete; this mechanism is not proven. No informal/numeric/no-diacritics rule has been tested enough to serve as an automatic policy.')
     examples=load(PAPER/'analysis/qualitative-examples.json')
     r.table(['Dataset / qid','Original','Qwen output','RR@10 control → rewrite'],[[x['dataset']+' / '+x['qid'],x['query'],x['reformulated_query'],f(x['baseline_rr'])+' → '+f(x['treatment_rr'])] for ds,qid in [('CSConDa','2388'),('VlogQA','410')] for x in examples if x['dataset']==ds and str(x['qid'])==qid and x['contrast']=='rewrite'])
-    r.p('Hai ví dụ được chọn theo outcome để minh hoạ. “dâu” → “dấu” cho thấy chuẩn hoá bề mặt có thể đổi chủ đề; không sửa output model để làm đẹp kết quả. Với selector depth-2 dùng 7 surface features và grouped 5-fold, cả 10 dataset đều chưa có khoảng tin cậy dương hoàn toàn so với phương pháp global được chọn ở training fold. Vì vậy, report hỗ trợ hướng phân tích điều kiện, chưa hỗ trợ tuyên bố đã tìm được bộ luật routing ổn định.')
-    r.heading('10. Hiệu năng online: chi phí nằm ở representation hay query/model?')
-    r.p('Bảng đầy đủ 4.231 case giữ timing component-probe lịch sử. Để nhận xét chi phí trên cùng môi trường, mục này dùng riêng nghiên cứu 161 case: Xeon E5-2680 v4 CPU, 8 physical cores/8 threads, batch=1, concurrency=1, model/index resident. Mỗi dataset lấy 32 query theo 8 length strata; mỗi search lặp 3 lần. Có 2.080 fresh local encodes và 15.456 actual searches. OpenAI giữ một request đã đo, Qwen dùng mean đã lưu; total là tổng component means.')
-    r.p('Sampling timing dùng seed 42 + dataset index, 8 strata × 4 query; mean được weighted theo quy mô strata. Mỗi encoder profile có 2 warmups; mỗi search method/round có 2 warmups. Runtime đã lưu: Python 3.12, PyTorch 2.7.1+cpu, NumPy 2.2.6, Transformers 4.53.3. Request OpenAI giữ lại có thời gian round-trip 4,985 s; không có request embedding mới trong report này.')
-    r.p('T = tổng thời gian encode của model được chọn + search thực tế + mean Qwen khi bật rewrite. Search gồm vector products, parent pooling, BM25, normalization, fusion và top-100; không dùng cached score matrix. Load model/index và persistence nằm ngoài timer. Đây là composed mean, không phải p95 end-to-end hoặc throughput QPS.')
+    r.p('The two examples were chosen by outcome for illustration. “dâu” → “dấu” shows that surface normalization can change the topic; model output was not edited to improve the result. With a depth-2 selector over 7 surface features and grouped 5-fold, none of the 10 datasets has a fully positive confidence interval against the global method chosen on the training folds. The report therefore supports conditional analysis but not a claim that a stable set of routing rules was found.')
+    r.heading('10. Online cost: does it come from the representation or from the query/model?')
+    r.p('The full table of 4,231 cases keeps historical component-probe timing. To compare costs in one environment, this section only uses the 161-case study: Xeon E5-2680 v4 CPU, 8 physical cores/8 threads, batch=1, concurrency=1, resident model/index. Each dataset takes 32 queries over 8 length strata; each search is repeated 3 times. There are 2,080 fresh local encodes and 15,456 actual searches. OpenAI keeps one measured request and Qwen uses the saved mean; the total is the sum of component means.')
+    r.p('Timing samples use seed 42 + dataset index, 8 strata × 4 queries; means are weighted by stratum size. Each encoder profile has 2 warmups; each search method/round has 2 warmups. Saved runtime: Python 3.12, PyTorch 2.7.1+cpu, NumPy 2.2.6, Transformers 4.53.3. The retained OpenAI request has a round-trip time of 4.985 s; this report made no new embedding request.')
+    r.p('T = total encoding time of the selected models + actual search + mean Qwen time when rewriting is on. Search covers vector products, parent pooling, BM25, normalization, fusion and top-100; no cached score matrix is used. Model/index loading and persistence are outside the timer. This is a composed mean, not an end-to-end p95 or a QPS throughput.')
     t={(x['dataset'],x['method']):x for x in s['controlled_fixed_timing']}
     display=[('CSConDa',i) for i in [0,1,4,5,6]]+[('VlogQA',i) for i in [0,2,6]]+[('ViNewsQA',i) for i in [0,2,3,6]]
     labels=['E5 R, Original','E5 R, Qwen','E5 E, Original','E5 A, Original','E5 R+E, Original','4 models R, Original','4 models R+E+A, Qwen']
-    r.table(['Dataset','Method: tất cả +BM25','MRR@10','Δ so với E5 R','Encode (s)','Search (ms)','Qwen (s)','Total (s/query)','Lần so với E5 R'],[[d,labels[i],f(t[d,FIXED[i]]['MRR_percent']),signed(t[d,FIXED[i]]['delta_mrr_pp']),f"{t[d,FIXED[i]]['encoding_s']:.3f}",f(t[d,FIXED[i]]['search_ms']),f"{t[d,FIXED[i]]['qwen_s']:.3f}",f"{t[d,FIXED[i]]['time_s']:.3f}",f(t[d,FIXED[i]]['time_ratio'])] for d,i in display])
-    r.p('Đối chứng ở bảng timing là E5 raw + BM25 cố định, không phải baseline Plan 1 tốt nhất mỗi dataset. Trên CSConDa, Qwen đem +2,18 pp nhưng total từ 0,186 lên 45,160 s/query; phần Qwen khoảng 44,994 s. Trên VlogQA, E5 extraction tăng +4,20 pp trong khi total chỉ từ 0,147 lên 0,160 s/query. Full combination đạt +3,42 pp nhưng tốn 40,686 s/query trong cùng protocol. Vì vậy, tăng chất lượng không đồng nghĩa hiệu quả về chi phí.')
-    r.p('Đổi R/E/A không cần encode lại query cho cùng một model; khác biệt nằm ở lượng search/parent pooling. Thêm encoder cần thêm query encoding. Bật rewrite thêm thời gian Qwen. Ba loại can thiệp này vì thế có cấu trúc chi phí khác nhau dù đều có thể tham gia score fusion. Không suy diễn GPU latency hay serving throughput từ phép đo CPU này.')
-    r.link('Đủ 70 dòng timing fixed-method trên 10 dataset, có thành phần và ratio','controlled-timing.csv')
-    r.heading('11. So với score paper gốc: để đối chiếu mô tả riêng')
-    r.table(['Dataset','MRR tốt nhất paper công bố','MRR tốt nhất Plan 2/3','Chênh lệch mô tả'],[[x['dataset'],f(x['published_best_mrr']),f(x['plan3_best_mrr']),signed(x['best_minus_published_pp'])] for x in s['plans']])
-    r.p('So sánh công bố được tách khỏi Plan 1 chạy lại: cách sample là sampled pairs có dedup, nhưng chưa có bằng chứng danh sách sample giống paper; EduCoQA local có 260 parents so với 262 của phiên bản paper. Dùng bảng Plan 1 cùng frozen data cho kết luận kiểm soát chính. Không gộp hai mốc thành cùng một baseline và không gọi chênh lệch bảng trên là kiểm định thắng paper.')
-    r.heading('12. Nhận xét chính theo từng dataset và hướng kiểm chứng tiếp')
+    r.table(['Dataset','Method: all +BM25','MRR@10','Δ vs E5 R','Encode (s)','Search (ms)','Qwen (s)','Total (s/query)','Times E5 R'],[[d,labels[i],f(t[d,FIXED[i]]['MRR_percent']),signed(t[d,FIXED[i]]['delta_mrr_pp']),f"{t[d,FIXED[i]]['encoding_s']:.3f}",f(t[d,FIXED[i]]['search_ms']),f"{t[d,FIXED[i]]['qwen_s']:.3f}",f"{t[d,FIXED[i]]['time_s']:.3f}",f(t[d,FIXED[i]]['time_ratio'])] for d,i in display])
+    r.p('The control in the timing table is the fixed E5 raw + BM25, not the best Plan 1 baseline of each dataset. On CSConDa, Qwen brings +2.18 pp but the total rises from 0.186 to 45.160 s/query, about 44.994 s of it from Qwen. On VlogQA, E5 extraction gains +4.20 pp while the total only rises from 0.147 to 0.160 s/query. The full combination reaches +3.42 pp but costs 40.686 s/query in the same protocol. Higher quality therefore does not mean better cost efficiency.')
+    r.p('Changing R/E/A does not require encoding the query again for the same model; the difference is the amount of search/parent pooling. Adding an encoder requires another query encoding. Rewriting adds Qwen time. The three kinds of intervention thus have different cost structures although all can take part in score fusion. GPU latency or serving throughput cannot be inferred from this CPU measurement.')
+    r.link('All 70 fixed-method timing rows on 10 datasets, with components and ratios','controlled-timing.csv')
+    r.heading('11. Against the original paper scores: a separate descriptive comparison')
+    r.table(['Dataset','Best published paper MRR','Best Plan 2/3 MRR','Descriptive difference'],[[x['dataset'],f(x['published_best_mrr']),f(x['plan3_best_mrr']),signed(x['best_minus_published_pp'])] for x in s['plans']])
+    r.p('The published comparison is kept apart from the rerun Plan 1: the sample consists of deduplicated sampled pairs, but there is no evidence that the sample list matches the paper; local EduCoQA has 260 parents versus 262 in the paper version. Use the Plan 1 table on the same frozen data for the main controlled conclusion. The two references must not be merged into one baseline, and the differences above are not a test of beating the paper.')
+    r.heading('12. Main remarks per dataset and next checks')
     comments={
-      'CSConDa':'Rewrite có lợi xuyên ma trận; R+E hợp hơn thay raw hoàn toàn. Winner dùng O+T+J, R+E, Qwen, dense-only. Cần ưu tiên kiểm chứng chuẩn hoá query và lexical weight thay vì mặc định thêm model thứ tư/anchors.',
-      'EduCoQA':'Extraction thay raw giảm 60/60; R+E phục hồi so với E nhưng lợi ích cuối cùng nhỏ. Winner +0,45 pp so với Plan 1 tốt nhất; cần giữ mức diễn giải tương ứng.',
-      'VlogQA':'Extraction và giữ raw có lợi; rewrite và anchors thường làm giảm. Winner E5+T, R+E, original, BM25 đạt 51,64 MRR.',
-      'ViRe4MRC':'Phối hợp views có ích dù E/A đứng riêng không ổn định; thêm A vào R+E tăng 58/60. Winner dùng E5+T+J, R+E+A, original, dense-only.',
-      'ViRHE4QA':'Extraction có lợi 60/60; rewrite giảm 210/210. Winner dùng 4 models nhưng chỉ E, original và BM25; giữ raw không phải ưu tiên tự động.',
-      'ALQAC':'Baseline đã cao; mức tăng tối đa +0,91 pp. R+E hợp lý hơn anchors-only, nhưng cần nhìn chi phí để không phóng đại lợi ích nhỏ.',
-      'ZaloLegalQA':'Plan 2 không vượt baseline tốt nhất, còn kết hợp R+E+fusion giúp rõ hơn. BM25/rewrite phụ thuộc mạnh cấu hình; winner dense-only, 4 models, Qwen.',
-      'ViNewsQA':'Lợi ích lớn nhất trong benchmark; E/A phù hợp hơn raw. Raw thêm vào E giảm 60/60, A thêm vào R+E tăng 60/60. Winner E+A, 3 models, original, BM25.',
-      'ViMedAQA':'E/A thay raw chủ yếu làm giảm; giữ raw khi thêm E tốt hơn. Gain cuối cùng +0,81 pp, cho thấy cần thận trọng với thay thế representation.',
-      'UIT-ViQuAD':'Winner chỉ dùng E5+T và R+E; Qwen hữu ích ở cấu hình đó nhưng rewrite toàn ma trận gần trung tính/âm nhẹ. Không khái quát từ riêng dòng thắng.'}
-    r.table(['Dataset','Nhận xét có số liệu hỗ trợ'],[[d,comments[d]] for d in DS])
-    r.p('Báo cáo gợi ý kiểm chứng tiếp theo: so các cấu hình gọn trên dữ liệu held-out; kiểm tra điều kiện query bằng nhãn/ngữ nghĩa tốt hơn surface flags; tách tác động content selection, indexed-unit granularity và output language; đánh giá lexical weight thay vì chỉ một alpha. Đây là hướng tiếp theo, chưa phải thí nghiệm đã thực hiện.')
-    r.heading('13. Nguồn dữ liệu và tự kiểm tra report')
-    r.p('Không có model inference, paid API call, corpus/query regeneration hay quality rerun trong tác vụ này. Các trạng thái hoàn thành dựa vào snapshot và completion artifacts, không dựa vào dòng boilerplate timing pending còn trong README cũ. Các cặp cấu hình dùng chung query nên không xem 60/210/112 cặp là số lần lặp độc lập hoặc là p-value.')
-    r.table(['Câu hỏi tự kiểm tra','Kết luận'],[
-      ['Đóng góp quan sát có cụ thể không?','Có: tách Q/E/A/raw retention/BM25/model-count với số cặp và mức chênh lệch từng dataset.'],
-      ['Tên metric và baseline rõ không?','Có: score %, delta pp; Plan 1 best riêng với E5 fixed control; năm metrics cùng một winner run.'],
-      ['Có nhầm cực đại với significance không?','Không: max được gắn post-hoc; CI chỉ dùng từ phân tích query-level đã có, không tạo kiểm định mới.'],
-      ['Phạm vi dữ liệu và timing có được ghi không?','Có: 4.231 case sampled retrieval-only; 161-case controlled component timing tách riêng full-table probes.'],
-      ['Có khẳng định cơ chế hoặc routing quá dữ liệu không?','Không: nhận xét cơ chế là giả thuyết; giữ kết quả routing chưa vượt global và CI ngắn-anchor chứa zero.']])
-    r.link('Tóm tắt máy đọc được và source hashes','summary.json')
-    r.link('8.920 cặp cấu hình với method IDs, artifact hashes và đủ năm metric deltas','matched-effects.csv')
-    r.link('Thống kê tăng/giảm/trung vị của các cặp','matched-summary.csv')
-    r.link('Trần điểm theo từng representation set','representation-ceilings.csv')
-    r.link('Các cấu hình lân cận winner dùng cho ví dụ BM25 và tương tác','winner-neighbors.csv')
+      'CSConDa':'Rewriting helps across the matrix; R+E fits better than replacing raw entirely. The winner uses O+T+J, R+E, Qwen, dense-only. Query normalization and the lexical weight should be checked before adding a fourth model or anchors by default.',
+      'EduCoQA':'Replacing raw with extraction drops on 60/60; R+E recovers relative to E but the final gain is small. The winner is +0.45 pp over the best Plan 1; interpretation should stay at that level.',
+      'VlogQA':'Extraction and keeping raw help; rewriting and anchors usually hurt. The winner E5+T, R+E, original, BM25 reaches 51.64 MRR.',
+      'ViRe4MRC':'Combining views helps although E/A alone are unstable; adding A to R+E improves 58/60. The winner uses E5+T+J, R+E+A, original, dense-only.',
+      'ViRHE4QA':'Extraction helps on 60/60; rewriting drops on 210/210. The winner uses 4 models but only E, original and BM25; keeping raw is not an automatic priority.',
+      'ALQAC':'The baseline is already high; the largest gain is +0.91 pp. R+E is more reasonable than anchors-only, but cost must be considered so that a small gain is not overstated.',
+      'ZaloLegalQA':'Plan 2 does not beat the best baseline, while combining R+E+fusion helps more clearly. BM25/rewriting depend strongly on the configuration; the winner is dense-only, 4 models, Qwen.',
+      'ViNewsQA':'Largest gain in the benchmark; E/A fit better than raw. Adding raw to E drops on 60/60, adding A to R+E improves 60/60. The winner is E+A, 3 models, original, BM25.',
+      'ViMedAQA':'Replacing raw with E/A mostly hurts; keeping raw when adding E is better. The final gain of +0.81 pp calls for care when replacing representations.',
+      'UIT-ViQuAD':'The winner only uses E5+T and R+E; Qwen helps in that configuration but rewriting is close to neutral or slightly negative over the matrix. Do not generalize from the winning row alone.'}
+    r.table(['Dataset','Remark supported by data'],[[d,comments[d]] for d in DS])
+    r.p('Suggested next checks: compare compact configurations on held-out data; test query conditions with labels/semantics better than surface flags; separate the effects of content selection, indexed-unit granularity and output language; evaluate the lexical weight instead of a single alpha. These are next steps, not completed experiments.')
+    r.heading('13. Data sources and self-check of the report')
+    r.p('This task involved no model inference, paid API call, corpus/query regeneration or quality rerun. Completion states rely on the snapshot and completion artifacts, not on the leftover “timing pending” boilerplate in the old README. Configuration pairs share queries, so the 60/210/112 pairs are not independent repetitions or p-values.')
+    r.table(['Self-check question','Conclusion'],[
+      ['Is the observed contribution concrete?','Yes: Q/E/A/raw retention/BM25/model count are separated, with pair counts and differences per dataset.'],
+      ['Are metric names and baselines clear?','Yes: score in %, delta in pp; best Plan 1 kept apart from the fixed E5 control; five metrics from the same winning run.'],
+      ['Is a maximum confused with significance?','No: maxima are marked post hoc; CIs only come from the existing query-level analysis, no new test is created.'],
+      ['Are data scope and timing stated?','Yes: 4,231 sampled retrieval-only cases; the 161-case controlled component timing is separate from the full-table probes.'],
+      ['Are mechanism or routing claims stronger than the data?','No: mechanism remarks are hypotheses; the routing result that does not beat the global method and the short-anchor CI containing zero are kept.']])
+    r.link('Machine-readable summary and source hashes','summary.json')
+    r.link('8,920 configuration pairs with method IDs, artifact hashes and all five metric deltas','matched-effects.csv')
+    r.link('Improved/dropped/median statistics of the pairs','matched-summary.csv')
+    r.link('Score ceilings per representation set','representation-ceilings.csv')
+    r.link('Neighbors of the winning configurations, used for the BM25 and interaction examples','winner-neighbors.csv')
     for label,path in [('Source snapshot',SOURCE/'snapshot.json'),('Quality metrics CSV',SOURCE/'metrics.csv'),('Timing completion',LATENCY/'completion.json'),('Timing protocol',ROOT/'eval/outputs/jobs/paper-common-environment-2026-10-28/preflight.json')]:
         r.link(label,os.path.relpath(path,OUT))
     (OUT/'report.md').write_text('\n'.join(r.md),encoding='utf-8')

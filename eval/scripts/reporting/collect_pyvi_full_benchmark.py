@@ -73,15 +73,15 @@ def core_pairs(rows):
         if mode == "original":
             add("Qwen rewrite", row, core[ds, models, reps, "reformulated", lexical])
         if lexical is None:
-            add("Thêm BM25", row, core[ds, models, reps, mode, "bm25"])
+            add("Add BM25", row, core[ds, models, reps, mode, "bm25"])
         if len(models) == 3:
-            add("Thêm model thứ tư", row, core[ds, MODELS, reps, mode, lexical])
+            add("Add fourth model", row, core[ds, MODELS, reps, mode, lexical])
         target = {("raw",): [("Extraction thay raw", ("extraction",)),
                               ("Anchors thay raw", ("anchors",)),
                               ("Raw + extraction thay raw", ("raw", "extraction"))],
-                  ("extraction",): [("Giữ thêm raw", ("raw", "extraction"))],
-                  ("raw", "extraction"): [("Thêm anchors vào raw + extraction", REPS)],
-                  ("extraction", "anchors"): [("Thêm raw vào extraction + anchors", REPS)]}
+                  ("extraction",): [("Keep raw as well", ("raw", "extraction"))],
+                  ("raw", "extraction"): [("Add anchors to raw + extraction", REPS)],
+                  ("extraction", "anchors"): [("Add raw to extraction + anchors", REPS)]}
         for family, new_reps in target.get(reps, []):
             add(family, row, core[ds, models, new_reps, mode, lexical])
     summaries = []

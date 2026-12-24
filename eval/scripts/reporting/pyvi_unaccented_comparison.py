@@ -132,23 +132,23 @@ def export(output, datasets=("CSConDa", "EduCoQA")):
                              "selected_table_rows": "metrics recomputed; corpus/qrels/query identities; current source file hashes; validated Qwen queries",
                              "audited_artifacts": audit, "input_hashes": checked}, "rows": rows}
     (output / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    body = [f"<h1>Benchmark query không dấu: {html.escape(', '.join(datasets))}</h1>",
-            "<p>Đã đủ mọi case của từng dataset được chọn. PyVi bỏ dấu đầu vào trước Qwen; giữ nguyên corpus, qrels, mẫu và cấu hình. "
-            "Sampled, observational, retrieval-only; không rerank. Điểm theo %, delta theo điểm phần trăm. "
-            "So với lượt có dấu chạy lại tại local, không phải số công bố của paper. Không gộp timing giữa hai kernel.</p>",
-            f'<p><a href="paired-metrics.csv">Tải đủ {len(rows)} cặp cấu hình (CSV)</a> · <a href="report.json">Provenance và kiểm tra</a></p>']
+    body = [f"<h1>Unaccented query benchmark: {html.escape(', '.join(datasets))}</h1>",
+            "<p>Every case of each selected dataset is complete. PyVi removes accents from the input before Qwen; corpus, qrels, sample and configurations are unchanged. "
+            "Sampled, observational, retrieval-only; no reranking. Scores in %, deltas in percentage points. "
+            "Compared with the local accented rerun, not the published numbers of the paper. Timing is not merged across the two kernels.</p>",
+            f'<p><a href="paired-metrics.csv">Download all {len(rows)} configuration pairs (CSV)</a> · <a href="report.json">Provenance and checks</a></p>']
     for dataset in summaries:
         rr = [r for r in rows if r["dataset"] == dataset]
         body.append(f"<h2>{dataset}: {summaries[dataset]['queries']} query, {summaries[dataset]['parents']} parent</h2>")
-        body.append("<h3>Baseline: MRR@10, cùng cấu hình trước/sau bỏ dấu</h3>")
-        body.append(table(["Method", "Có dấu", "Không dấu", "Delta (pp)"],
+        body.append("<h3>Baseline: MRR@10, same configuration with and without accents</h3>")
+        body.append(table(["Method", "Accented", "Unaccented", "Delta (pp)"],
                           [[r["method"], *[f"{r[k]:.2f}" for k in ("accented_MRR@10_percent", "unaccented_MRR@10_percent", "delta_MRR@10_pp")]]
                            for r in rr if r["plan"] == "paper"]))
         chosen = {PRIMARY} | set(summaries[dataset]["winners"]["system_accented"]["methods"]) | set(summaries[dataset]["winners"]["system_unaccented"]["methods"])
-        body.append("<h3>Hệ thống: cấu hình cố định và các MRR winner (winner là exploratory)</h3>")
-        body.append(table(["Method", "MRR có dấu", "MRR không dấu", "Delta (pp)", "P@1 không dấu", "R@10 không dấu", "nDCG@10 không dấu", "R@20 không dấu"],
+        body.append("<h3>System: fixed configuration and MRR winners (winners are exploratory)</h3>")
+        body.append(table(["Method", "MRR accented", "MRR unaccented", "Delta (pp)", "P@1 unaccented", "R@10 unaccented", "nDCG@10 unaccented", "R@20 unaccented"],
             [[r["method"], *[f"{r[k]:.2f}" for k in ("accented_MRR@10_percent", "unaccented_MRR@10_percent", "delta_MRR@10_pp", "unaccented_P@1_percent", "unaccented_R@10_percent", "unaccented_nDCG@10_percent", "unaccented_R@20_percent")]] for r in rr if r["method"] in chosen]))
-        body.append(f'<details><summary>Đủ {len(rr)} case — sắp theo MRR@10 không dấu</summary>')
+        body.append(f'<details><summary>All {len(rr)} cases, sorted by unaccented MRR@10</summary>')
         body.append(table(["Method", "P@1", "R@10", "MRR@10", "nDCG@10", "R@20", "Delta MRR (pp)"],
             [[r["method"], *[f"{r[f'unaccented_{m}_percent']:.2f}" for m in ("P@1", "R@10", "MRR@10", "nDCG@10", "R@20")], f"{r['delta_MRR@10_pp']:.2f}"] for r in sorted(rr, key=lambda r: -r["unaccented_MRR@10_percent"])]))
         body.append("</details>")

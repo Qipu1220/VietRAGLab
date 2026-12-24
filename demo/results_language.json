@@ -1,0 +1,72 @@
+{
+ "CSConDa": {
+  "n_records": 3755,
+  "no_vietnamese_chars": 12,
+  "pct_no_vietnamese_chars": 0.3195739014647137,
+  "english_function_words": 12,
+  "pct_english_function_words": 0.3195739014647137
+ },
+ "EduCoQA": {
+  "n_records": 1350,
+  "no_vietnamese_chars": 3,
+  "pct_no_vietnamese_chars": 0.2222222222222222,
+  "english_function_words": 11,
+  "pct_english_function_words": 0.8148148148148148
+ },
+ "VlogQA": {
+  "n_records": 6515,
+  "no_vietnamese_chars": 386,
+  "pct_no_vietnamese_chars": 5.9247889485802,
+  "english_function_words": 959,
+  "pct_english_function_words": 14.719877206446661
+ },
+ "ViRe4MRC": {
+  "n_records": 4364,
+  "no_vietnamese_chars": 67,
+  "pct_no_vietnamese_chars": 1.535288725939505,
+  "english_function_words": 68,
+  "pct_english_function_words": 1.5582034830430798
+ },
+ "ViRHE4QA": {
+  "n_records": 1360,
+  "no_vietnamese_chars": 1,
+  "pct_no_vietnamese_chars": 0.07352941176470588,
+  "english_function_words": 3,
+  "pct_english_function_words": 0.22058823529411764
+ },
+ "ALQAC": {
+  "n_records": 947,
+  "no_vietnamese_chars": 10,
+  "pct_no_vietnamese_chars": 1.0559662090813093,
+  "english_function_words": 11,
+  "pct_english_function_words": 1.1615628299894403
+ },
+ "ZaloLegalQA": {
+  "n_records": 5181,
+  "no_vietnamese_chars": 21,
+  "pct_no_vietnamese_chars": 0.4053271569195136,
+  "english_function_words": 30,
+  "pct_english_function_words": 0.5790387955993052
+ },
+ "ViNewsQA": {
+  "n_records": 11576,
+  "no_vietnamese_chars": 136,
+  "pct_no_vietnamese_chars": 1.1748445058742225,
+  "english_function_words": 169,
+  "pct_english_function_words": 1.4599170697995854
+ },
+ "ViMedAQA": {
+  "n_records": 4188,
+  "no_vietnamese_chars": 2,
+  "pct_no_vietnamese_chars": 0.04775549188156638,
+  "english_function_words": 2,
+  "pct_english_function_words": 0.04775549188156638
+ },
+ "UIT-ViQuAD": {
+  "n_records": 5492,
+  "no_vietnamese_chars": 45,
+  "pct_no_vietnamese_chars": 0.8193736343772761,
+  "english_function_words": 48,
+  "pct_english_function_words": 0.8739985433357611
+ }
+}

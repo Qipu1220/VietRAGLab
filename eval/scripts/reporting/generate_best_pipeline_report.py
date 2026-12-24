@@ -265,7 +265,7 @@ def render_matrix(dataset: str, rows: list[Experiment]) -> str:
     scope_note = ", ".join(f"{value:,}" for value in scopes)
     return f"""
 <section id="{dataset.lower()}"><h2>{dataset}</h2>
-<p class="section-note"><strong>{len(rows)} cấu hình duy nhất</strong> · query scopes: {scope_note or 'n/a'}. Mọi run hoàn tất được liệt kê; artifact trùng cấu hình/kết quả được gộp trên cùng một hàng.</p>
+<p class="section-note"><strong>{len(rows)} unique configurations</strong> · query scopes: {scope_note or 'n/a'}. Every completed run is listed; artifacts with the same configuration/results are merged into one row.</p>
 <div class="table-wrap"><table><thead><tr><th>Method / run</th><th>Query</th><th>Corpus</th><th>Stage</th><th>Scope</th>{''.join(f'<th>{name}</th>' for name in METRICS)}<th>Artifact</th></tr></thead>
 <tbody>{''.join(body)}</tbody></table></div></section>"""
 
@@ -294,9 +294,9 @@ def render_best(all_rows: list[Experiment]) -> str:
             + "".join(cells) + "</tr>"
         )
     return f"""
-<section id="best"><h2>Best của từng dataset theo metric</h2>
-<p class="section-note">Mỗi ô chọn độc lập method cao nhất trong <strong>scope có nhiều query nhất</strong> của dataset. Vì vậy P@1 và R@50 có thể thuộc hai method khác nhau; không lấy sample nhỏ để ghi đè full benchmark.</p>
-<div class="table-wrap"><table class="best-table"><thead><tr><th>Dataset / phạm vi</th>{''.join(f'<th>{name}</th>' for name in METRICS)}</tr></thead><tbody>{''.join(body)}</tbody></table></div></section>"""
+<section id="best"><h2>Best of each dataset by metric</h2>
+<p class="section-note">Each cell independently takes the best method within the <strong>scope with the most queries</strong> of the dataset. P@1 and R@50 may therefore belong to different methods; a small sample never overrides the full benchmark.</p>
+<div class="table-wrap"><table class="best-table"><thead><tr><th>Dataset / scope</th>{''.join(f'<th>{name}</th>' for name in METRICS)}</tr></thead><tbody>{''.join(body)}</tbody></table></div></section>"""
 
 
 def render(all_rows: list[Experiment], raw_count: int) -> str:
@@ -321,9 +321,9 @@ h1{{margin:0 0 7px;font:700 29px/1.2 Georgia,serif}}h2{{margin:34px 0 8px;paddin
 .method{{min-width:270px}}.method strong,.method small,.best small{{display:block}}small{{color:var(--muted)}}td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5){{text-align:left;min-width:120px}}.source{{text-align:left;white-space:nowrap}}a{{color:var(--blue)}}tbody tr:hover td{{background:#f8fafb}}.best{{background:#eef4ff}}.best strong{{font-size:15px}}.missing{{color:#98a2b3}}.best-table{{min-width:1150px}}.best-table td:not(:first-child){{text-align:right}}
 @media(max-width:900px){{main{{width:100%;margin:0;padding:20px 14px}}.cards{{grid-template-columns:repeat(2,1fr)}}}}@media print{{body{{background:#fff;font-size:8px}}main{{width:100%;margin:0;padding:0;box-shadow:none}}nav{{display:none}}thead th{{position:static}}}}
 </style></head><body><main><header><h1>Complete experiment matrices</h1>
-<p class="subtitle">Mọi lượt chạy có metrics trong workspace, chia theo dataset. Report không chỉ giữ best; raw/transformed, original/query formula và retrieval/rerank được ghi thành cột riêng.</p></header>
+<p class="subtitle">Every run with metrics in the workspace, grouped by dataset. The report does not only keep the best; raw/transformed, original/query formula and retrieval/rerank have their own columns.</p></header>
 <div class="cards"><div class="card"><strong>{len(grouped)}</strong><span>datasets</span></div><div class="card"><strong>{len(all_rows)}</strong><span>unique experiment configurations</span></div><div class="card"><strong>{raw_count}</strong><span>completed metric artifacts audited</span></div><div class="card"><strong>{duplicates}</strong><span>duplicate artifacts collapsed</span></div></div>
-<div class="callout"><strong>Quy tắc đọc:</strong> bảng từng dataset chứa toàn bộ cấu hình hoàn tất. Bảng best ở cuối chỉ xét scope lớn nhất trong dataset và chọn best riêng cho từng metric; không trung bình chéo dataset.</div>
+<div class="callout"><strong>How to read:</strong> each dataset table contains every completed configuration. The final best table only considers the largest scope of the dataset and picks the best per metric; nothing is averaged across datasets.</div>
 <nav>{toc}<a href="#best">Best by metric</a></nav>{matrices}{render_best(all_rows)}</main></body></html>"""
 
 

@@ -1,12 +1,11 @@
 # Docker + Make
 
-Image dùng Python 3.11 và môi trường khóa bởi `uv.lock`. Dockerfile lấy `uv`
-0.12.12, cài Torch CPU bằng `uv pip` từ wheel cache Linux rồi đồng bộ phần còn
-lại bằng `uv sync --frozen`. Torch được khóa từ CPU index trong
-`pyproject.toml`; image không có CUDA. Cache chỉ bind trong build step và không
-nằm trong image cuối.
+The image uses Python 3.11 and the environment locked by `uv.lock`. The Dockerfile takes `uv` 0.12.12, installs
+CPU Torch with `uv pip` from the Linux wheel cache, then syncs the rest with `uv sync --frozen`. Torch is locked
+from the CPU index in `pyproject.toml`; the image has no CUDA. The cache is only bound during the build step and
+is not part of the final image.
 
-## Chạy nhanh
+## Quick start
 
 ```powershell
 make build
@@ -15,30 +14,30 @@ make smoke
 make pipeline FORMULA_MODE=reformulated RERANK_MODE=none
 ```
 
-- `build`: tạo image `vietraglab:cpu`.
-- `test`: import toàn bộ integration dependency và chạy test trong image.
-- `smoke`: dùng Elasticsearch thật để kiểm tra create/reuse index, từ chối
-  corpus sai, BM25, metric và artifact; không tải model hoặc gọi API.
-- `pipeline`: prepare, hai index, query formula, đủ 7 retrieval, rerank tùy chọn,
-  verify và summary. Lần đầu sẽ tải E5.
+- `build`: creates the image `vietraglab:cpu`.
+- `test`: imports every integration dependency and runs the tests in the image.
+- `smoke`: uses a real Elasticsearch to check index creation/reuse, rejection of a wrong corpus, BM25, metrics
+  and artifacts; it downloads no model and calls no API.
+- `pipeline`: prepare, two indexes, query formula, all 7 retrieval runs, optional rerank, verify and summary. The
+  first run downloads E5.
 
-## Mount và dữ liệu
+## Mounts and data
 
-| Host | Container | Chế độ |
+| Host | Container | Mode |
 |---|---|---|
 | `eval/datasets/` | `/app/eval/datasets` | read-only |
 | `eval/configs/` | `/app/eval/configs` | read-only |
 | `eval/outputs/` | `/app/eval/outputs` | writable |
 | `secrets/` | `/app/secrets` | read-only |
 
-`.env`, secrets, dataset và output không đi vào build context. Hugging Face cache
-và Elasticsearch data dùng named volumes; `make down` giữ lại cả hai.
+`.env`, secrets, datasets and outputs never enter the build context. The Hugging Face cache and Elasticsearch
+data use named volumes; `make down` keeps both.
 
-Elasticsearch chạy local, tắt auth, bind host tại `127.0.0.1:19200`; app gọi
-`http://elasticsearch:9200`. Cấu hình này dùng cho benchmark trên máy cá nhân,
-không dùng để public service ra Internet.
+Elasticsearch runs locally without authentication and binds to `127.0.0.1:19200` on the host; the app calls
+`http://elasticsearch:9200`. This setup is for benchmarks on a personal machine, not for a public service on
+the Internet.
 
-## Lệnh vận hành
+## Operating commands
 
 ```powershell
 make up
@@ -48,8 +47,8 @@ make config
 make down
 ```
 
-`make config` chỉ validate Compose và không in giá trị từ `.env`. Nếu registry
-Elastic chậm, đặt dòng sau trong `.env` rồi chạy `make up` lại:
+`make config` only validates Compose and does not print values from `.env`. If the Elastic registry is slow, add
+this line to `.env` and run `make up` again:
 
 ```dotenv
 ELASTICSEARCH_IMAGE=docker.io/library/elasticsearch:8.19.21
@@ -57,17 +56,16 @@ ELASTICSEARCH_IMAGE=docker.io/library/elasticsearch:8.19.21
 
 ## API keys
 
-OpenAI key nằm trong `.env`:
+The OpenAI key goes in `.env`:
 
 ```dotenv
 OPENAI_API_KEY=...
 ```
 
-Cohere keys nằm trong `secrets/cohere.txt`, mỗi dòng chỉ có một key. Compose
-nạp `.env` vào environment và mount `secrets/` read-only; không dùng build args
-cho credentials.
+Cohere keys go in `secrets/cohere.txt`, one key per line. Compose loads `.env` into the environment and mounts
+`secrets/` read-only; build args are never used for credentials.
 
-## Eval bằng Make
+## Evaluation with Make
 
 ```powershell
 make pipeline FORMULA_MODE=reformulated RERANK_MODE=none
@@ -76,36 +74,34 @@ make pipeline-rerank FORMULA_MODE=reformulated RERANK_MODE=all
 make benchmark MULTI_CONFIG=eval/configs/benchmark.multi-vector.example.json
 ```
 
-Các override chính: `DATASET`, `CSV`, `EXPERIMENT`, `MAX_QUERIES`, `MODEL`,
-`BACKEND`, `FORMULA_MODE`, `RERANK_MODE`, `CANDIDATE_K`, `KS`, `ALPHA` và
-`FORCE=1`. Xem protocol chuẩn tại
+Main overrides: `DATASET`, `CSV`, `EXPERIMENT`, `MAX_QUERIES`, `MODEL`, `BACKEND`, `FORMULA_MODE`, `RERANK_MODE`,
+`CANDIDATE_K`, `KS`, `ALPHA` and `FORCE=1`. The standard protocol is in
 [`docs/evaluation-pipeline.md`](../docs/evaluation-pipeline.md).
 
-## Docker Desktop lỗi socket trên Windows
+## Docker Desktop socket errors on Windows
 
-Lỗi `initializing Inference manager ... dockerInference` hoặc `initializing
-Secrets Engine ... engine.sock` xảy ra trước Compose. Trên máy này Docker đã
-chạy lại sau khi dừng đúng tiến trình Docker bị treo và đổi tên hai thư mục
-runtime chứa socket cũ để Desktop tạo lại:
+The errors `initializing Inference manager ... dockerInference` and `initializing Secrets Engine ... engine.sock`
+occur before Compose. On the development machine, Docker recovered after stopping the exact hung Docker processes
+and renaming the two runtime folders that held stale sockets, so that Desktop could recreate them:
 
 ```text
 %LOCALAPPDATA%\Docker\run
 %LOCALAPPDATA%\docker-secrets-engine
 ```
 
-Các bản `*-stale-*` được giữ lại; không factory reset, không xóa image, volume
-hay WSL disk. Không áp dụng máy khác trước khi kiểm tra nội dung hai thư mục.
+The `*-stale-*` copies are kept; do not factory reset, and do not delete images, volumes or the WSL disk. Check the
+content of both folders before applying this on another machine.
 
-Repo có lệnh Windows thực hiện đúng quy trình có giới hạn đường dẫn này:
+The repository has a Windows command that performs exactly this path-limited procedure:
 
 ```powershell
 make docker-repair
 ```
 
-Script chỉ dừng executable nằm dưới `C:\Program Files\Docker`, chỉ backup runtime
-directory khi thấy đúng socket `dockerInference` hoặc `engine.sock`, kiểm tra
-parent không phải reparse point, rồi mở Desktop lại. Nó không xóa bản backup.
+The script only stops executables under `C:\Program Files\Docker`, only backs up a runtime directory when it finds
+the exact socket `dockerInference` or `engine.sock`, checks that the parent is not a reparse point, then reopens
+Desktop. It does not delete the backups.
 
-Tham khảo: [Docker Compose services](https://docs.docker.com/reference/compose-file/services/),
+References: [Docker Compose services](https://docs.docker.com/reference/compose-file/services/),
 [Elasticsearch Docker 8.19](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/docker.html),
 [Docker Desktop issue #448](https://github.com/docker/desktop-feedback/issues/448).

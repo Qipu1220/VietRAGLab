@@ -121,10 +121,10 @@ thead th{{border-top:2px solid var(--rule);border-bottom:1px solid var(--rule);f
 .source{{text-align:left;white-space:nowrap}} a{{color:var(--blue);text-decoration:none}} .note{{padding:12px 14px;border-left:4px solid var(--blue);background:#eef4ff;color:var(--ink)}}
 @media(max-width:800px){{main{{width:100%;margin:0;padding:20px 14px}}.cards{{grid-template-columns:repeat(2,1fr)}}}}
 </style></head><body><main>
-<h1>VlogQA · benchmark đầy đủ mọi experimental method</h1>
-<p>Query formula dùng chung cho dense và BM25; corpus retrieval dùng extraction + anchors. Metric hiển thị theo phần trăm, best được tô riêng trong từng stage.</p>
+<h1>VlogQA · full benchmark of every experimental method</h1>
+<p>Dense and BM25 share the query formula; corpus retrieval uses extraction + anchors. Metrics are percentages; the best is highlighted within each stage.</p>
 <div class="cards"><div class="card"><strong>{coverage['retrieval_methods']}</strong><span>retrieval methods</span></div><div class="card"><strong>{coverage['reranked_methods']}</strong><span>reranked hybrid methods</span></div><div class="card"><strong>1,230</strong><span>queries / documents</span></div><div class="card"><strong>100 → 50</strong><span>retrieval candidates → rerank top-k</span></div></div>
-<p class="note"><strong>Protocol:</strong> 1 BM25 + 15 dense subsets + 15 dense/BM25 hybrids. Báo cáo này là benchmark retrieval-only, chưa tính rerank. Dense/BM25 = 0.7/0.3, extraction/anchors = 0.5/0.5, Qdrant prefetch 500, HNSW ef 192.</p>
+<p class="note"><strong>Protocol:</strong> 1 BM25 + 15 dense subsets + 15 dense/BM25 hybrids. This is a retrieval-only benchmark without reranking. Dense/BM25 = 0.7/0.3, extraction/anchors = 0.5/0.5, Qdrant prefetch 500, HNSW ef 192.</p>
 <div class="table-wrap"><table><thead><tr><th>Method</th><th>Stage</th><th>P@1</th><th>R@10</th><th>MRR@10</th><th>nDCG@10</th><th>R@20</th><th>R@50</th><th>Artifact</th></tr></thead><tbody>
 {''.join(body_rows)}
 </tbody></table></div></main></body></html>"""

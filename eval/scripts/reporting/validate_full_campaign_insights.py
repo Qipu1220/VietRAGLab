@@ -5,7 +5,6 @@ import csv
 import hashlib
 import json
 import math
-from collections import Counter
 from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path

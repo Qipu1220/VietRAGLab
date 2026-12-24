@@ -20,12 +20,12 @@ They retain historical labels; they are not a fresh completion verification.
 In particular, the VixSTORY label `FULL + FALLBACK` is historical and must not be
 interpreted as strict `FULL` under the current canonical protocol.
 
-| Dataset | Scope hiện tại | Prepare / dedup | Transform corpus | Transform query | Retrieval | Rerank | Trạng thái | Còn thiếu |
+| Dataset | Current scope | Prepare / dedup | Transform corpus | Transform query | Retrieval | Rerank | Status | Missing |
 |---|---|---|---|---|---|---|---|---|
-| ViHERMES | 1.000 query / 998 documents | ✅ Đạt, dedup ưu tiên document duy nhất và giữ full corpus | ✅ 998/998 documents | ✅ Shared reformulation v2 | ✅ 31/31 retrieval; primary 4 dense + BM25, candidate 100 | ✅ 3 winner methods và primary all-model, Cohere Pro top 50 | **FULL** | Không thiếu stage primary hoặc selected-winner benchmark |
-| VixSTORY | 4.624 query / 6.796 documents | ◐ Có sample 1.000 | ◐ 1.045 documents; còn lại raw fallback | ✅ Cho 4.624 query | ◐ Mixed/fallback | ✅ Trên run fallback | **FULL + FALLBACK, sai scope** | Transform đủ corpus không fallback rồi chạy lại scope 1.000 |
+| ViHERMES | 1,000 queries / 998 documents | ✅ Passed, dedup prefers unique documents and keeps the full corpus | ✅ 998/998 documents | ✅ Shared reformulation v2 | ✅ 31/31 retrieval; primary 4 dense + BM25, candidate 100 | ✅ 3 winner methods and the primary all-model run, Cohere Pro top 50 | **FULL** | No primary or selected-winner stage is missing |
+| VixSTORY | 4,624 queries / 6,796 documents | ◐ A sample of 1,000 exists | ◐ 1,045 documents; the rest use raw fallback | ✅ For 4,624 queries | ◐ Mixed/fallback | ✅ On the fallback run | **FULL + FALLBACK, wrong scope** | Transform the whole corpus without fallback, then rerun the 1,000-query scope |
 
-## Bằng chứng ViHERMES q1000
+## ViHERMES q1000 evidence
 
 - Prepare manifest: `eval/outputs/docker/vihermes/full-reformulated/dataset/manifest.json`
 - Corpus transform: `eval/outputs/docker/vihermes/full-transformed-q1000/transform/manifest.json`

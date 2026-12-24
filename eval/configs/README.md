@@ -9,28 +9,28 @@ corpus extraction/anchors or guarantee the four-model transformed Full Solution.
 Read [`../../docs/evaluation-pipeline.md`](../../docs/evaluation-pipeline.md)
 before using them.
 
-Chỉ dùng schema benchmark multi-vector chuẩn:
+Only use the standard multi-vector benchmark schema:
 
-- `benchmark.multi-vector.example.json`: một dataset, đủ ba reranker.
-- `benchmark.multi-vector.all.json`: nhiều dataset, đủ ba reranker.
-- `benchmark.multi-vector.extended.json`: lựa chọn riêng gồm 7 run cũ và 8 run
-  AITeamVN/Jina mới; mặc định retrieval-only.
+- `benchmark.multi-vector.example.json`: one dataset, all three rerankers.
+- `benchmark.multi-vector.all.json`: several datasets, all three rerankers.
+- `benchmark.multi-vector.extended.json`: a separate option with the 7 old runs and 8 new
+  AITeamVN/Jina runs; retrieval-only by default.
 
-Config cũ phải có:
+A legacy config must have:
 
-- `query_mode`: `original` hoặc `reformulated`;
-- đúng hai index `e5` và `openai`;
-- đúng bảy retrieval run theo legacy matrix;
-- `rerankers`: mảng rỗng hoặc tối đa một cấu hình cho mỗi backend Cohere,
-  Nemotron và Qwen3.
+- `query_mode`: `original` or `reformulated`;
+- exactly two indexes, `e5` and `openai`;
+- exactly seven retrieval runs following the legacy matrix;
+- `rerankers`: an empty array, or at most one configuration for each of the Cohere, Nemotron and
+  Qwen3 backends.
 
-Khi có reranker, runner chỉ chấm lại ba run hybrid: `e5-hybrid`,
-`openai-hybrid` và `multi-hybrid`. BM25 và các run dense-only luôn chỉ là
-baseline để không tiêu quota/API cho các ablation đó.
+With rerankers, the runner only rescores the three hybrid runs: `e5-hybrid`, `openai-hybrid` and
+`multi-hybrid`. BM25 and the dense-only runs are always baselines, so no quota/API is spent on those
+ablations.
 
-Các schema cũ `models` + `methods` đã bị loại bỏ vì cho phép bỏ qua query formula
-stage, chạy thiếu bảy retrieval baseline hoặc gắn rerank vào một method riêng.
-Muốn retrieval-only, sao chép config chuẩn và đặt:
+The old `models` + `methods` schemas were removed because they allowed skipping the query formula
+stage, running fewer than seven retrieval baselines, or attaching reranking to a single method.
+For retrieval only, copy the standard config and set:
 
 ```json
 {
@@ -39,7 +39,7 @@ Muốn retrieval-only, sao chép config chuẩn và đặt:
 }
 ```
 
-Config mở rộng khai báo bốn index, multi-run dùng `indexes` + `weights`, và chọn
-nguồn rerank bằng `rerank_runs`. Weight phải ứng với từng index; runner chuyển
-chúng thành các cờ `--dense-index-dir`/`--dense-weight` và chạy index/model tuần
-tự để không giữ cả bốn model trong RAM/VRAM.
+The extended config declares four indexes, its multi runs use `indexes` + `weights`, and `rerank_runs`
+selects the sources for reranking. Weights must match the indexes one to one; the runner turns them into
+`--dense-index-dir`/`--dense-weight` flags and runs index/model pairs sequentially so that the four models
+are never all held in RAM/VRAM.

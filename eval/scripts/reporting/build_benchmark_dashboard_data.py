@@ -73,10 +73,10 @@ for m in METRICS:
 # query mode (as above); "report" = the PyVi report's baseline, i.e. the best
 # Plan 1 method by *unaccented* MRR@10, applied to both modes.
 CONFIGS = [
-    ("fixed", "Hệ thống cố định (4 model, R+E+A)", FIXED),
-    ("shared_best", "Tốt nhất dùng chung (E5+OpenAI+AITeamVN, R+E)", "p3-e5-openai-aiteamvn-raw-extraction-reformulated-bm25"),
-    ("no_loss", "Không thua lần nào (E5+AITeamVN+Jina, R+E)", "p3-e5-aiteamvn-jina-raw-extraction-reformulated-bm25"),
-    ("ea", "4 model, E+A (cố định cũ)", OLD_PRIMARY),
+    ("fixed", "Fixed system (4 models, R+E+A)", FIXED),
+    ("shared_best", "Best shared (E5+OpenAI+AITeamVN, R+E)", "p3-e5-openai-aiteamvn-raw-extraction-reformulated-bm25"),
+    ("no_loss", "Never loses (E5+AITeamVN+Jina, R+E)", "p3-e5-aiteamvn-jina-raw-extraction-reformulated-bm25"),
+    ("ea", "4 models, E+A (previous fixed)", OLD_PRIMARY),
 ]
 configs = []
 for cid, clabel, method in CONFIGS:
@@ -101,38 +101,38 @@ for cid, clabel, method in CONFIGS:
 v15 = json.loads(Path("eval/reports/campaign-metrics-2026-10-28-v15-complete/snapshot.json").read_text(encoding="utf-8"))
 done = report["completion"]
 status = [
-    {"key": "s1", "area": "Đã chạy", "item": "Campaign query có dấu (v15)", "state": "done",
+    {"key": "s1", "area": "Completed", "item": "Accented query campaign (v15)", "state": "done",
      "done": v15["reported_successes"], "total": v15["target"], "date": v15["finished_at"][:10],
-     "note": "10 dataset, 422–424 phương pháp mỗi dataset, mẫu q1000 seed 42.",
+     "note": "10 datasets, 422–424 methods per dataset, q1000 sample, seed 42.",
      "evidence": "eval/reports/campaign-metrics-2026-10-28-v15-complete/snapshot.json"},
-    {"key": "s2", "area": "Đã chạy", "item": "Campaign query không dấu (PyVi)", "state": "done",
+    {"key": "s2", "area": "Completed", "item": "Unaccented query campaign (PyVi)", "state": "done",
      "done": done["unique_quality_cases"], "total": done["unique_quality_cases"], "date": done["completed_at"][:10],
-     "note": f"Ghép cặp với campaign có dấu: {done['preserved_cases']} lượt giữ lại, {done['new_cases']} lượt mới. UIT-ViQuAD có 1 câu rewrite được khôi phục (đã khai báo).",
+     "note": f"Paired with the accented campaign: {done['preserved_cases']} retained runs, {done['new_cases']} new runs. One UIT-ViQuAD rewrite was recovered (declared).",
      "evidence": "eval/reports/pyvi-full-benchmark-2026-11-24/report.json"},
-    {"key": "s3", "area": "Đã chạy", "item": "EduCoQA ghép tiêu đề vào extraction và anchors", "state": "done",
+    {"key": "s3", "area": "Completed", "item": "EduCoQA with titles added to extraction and anchors", "state": "done",
      "done": 4, "total": 4, "date": "2026-11-26",
-     "note": "Có dấu và không dấu × {E+A, R+E+A}. Thử nghiệm sau khi xem kết quả, không thay hệ thống chính. Không gọi LLM; chỉ embed lại bằng 4 model.",
+     "note": "Accented and unaccented × {E+A, R+E+A}. Run after seeing the results; it does not replace the main system. No LLM call; only re-embedded with 4 models.",
      "evidence": "eval/plans/educoqa-titlectx-2026-11-26/RESULTS.md"},
-    {"key": "s4", "area": "Phát hiện", "item": "Extraction/anchors v8 của EduCoQA mất chủ thể", "state": "found",
+    {"key": "s4", "area": "Finding", "item": "EduCoQA v8 extraction/anchors lose the subject", "state": "found",
      "done": None, "total": None, "date": "2026-11-26",
-     "note": "Trường context rỗng ở 100% unit và anchor; 404/2.002 anchor trùng nhau. Đã sửa trong bản thử nghiệm ghép tiêu đề.",
+     "note": "The context field is empty in 100% of units and anchors; 404/2,002 anchors are duplicates. Fixed in the title experiment.",
      "evidence": ".memory/knowledge/pitfalls.md"},
-    {"key": "s5", "area": "Phát hiện", "item": "Hệ thống cố định thua baseline mạnh nhất khi có dấu", "state": "found",
+    {"key": "s5", "area": "Finding", "item": "Fixed system loses to the strongest baseline on accented queries", "state": "found",
      "done": None, "total": None, "date": "2026-11-26",
-     "note": "Cố định R+E+A thua baseline Plan 1 mạnh nhất ở 2/10 dataset khi có dấu (MRR@10: EduCoQA −1,63; ViMedAQA −0,37); thắng 10/10 khi không dấu. Cố định cũ E+A thua 5/10.",
-     "evidence": "bảng Cấu hình dùng chung"},
-    {"key": "s6", "area": "Chưa làm", "item": "Kiểm tra lỗi context rỗng trên 9 dataset còn lại", "state": "todo",
+     "note": "Fixed R+E+A loses to the strongest Plan 1 baseline on 2/10 datasets with accents (MRR@10: EduCoQA −1.63; ViMedAQA −0.37) and wins on 10/10 without accents. The previous fixed E+A loses on 5/10.",
+     "evidence": "shared configuration table"},
+    {"key": "s6", "area": "To do", "item": "Check the empty context issue on the other 9 datasets", "state": "todo",
      "done": None, "total": None, "date": None,
-     "note": "Prompt transformation dặn để context rỗng, nên có thể ảnh hưởng mọi dataset. Không tốn API.", "evidence": ""},
-    {"key": "s7", "area": "Chưa làm", "item": "Chọn cấu hình dùng chung trên dữ liệu tách riêng", "state": "todo",
+     "note": "The transformation prompt asks for an empty context, so every dataset may be affected. No API cost.", "evidence": ""},
+    {"key": "s7", "area": "To do", "item": "Choose the shared configuration on separate data", "state": "todo",
      "done": None, "total": None, "date": None,
-     "note": "Ví dụ chọn trên 9 dataset, đánh giá trên dataset còn lại, để có con số không bị chọn theo tập test.", "evidence": ""},
-    {"key": "s8", "area": "Chưa làm", "item": "Tiêu đề tốt hơn cho EduCoQA", "state": "todo",
+     "note": "For example, choose on 9 datasets and evaluate on the remaining one, so that the number is not selected on the test set.", "evidence": ""},
+    {"key": "s8", "area": "To do", "item": "Better titles for EduCoQA", "state": "todo",
      "done": None, "total": None, "date": None,
-     "note": "Hiện chỉ có 171 tiêu đề khác nhau cho 260 tài liệu.", "evidence": ""},
-    {"key": "s9", "area": "Chưa xác minh", "item": "Mẫu q1000 có trùng mẫu của paper không", "state": "unverified",
+     "note": "There are currently only 171 distinct titles for 260 documents.", "evidence": ""},
+    {"key": "s9", "area": "Unverified", "item": "Whether the q1000 sample matches the paper sample", "state": "unverified",
      "done": None, "total": None, "date": None,
-     "note": "paper_sample_identity_verified = false; số của paper chỉ để tham chiếu.", "evidence": "eval/reports/pyvi-full-benchmark-2026-11-24/report.json"},
+     "note": "paper_sample_identity_verified = false; the paper numbers are for reference only.", "evidence": "eval/reports/pyvi-full-benchmark-2026-11-24/report.json"},
 ]
 
 # Paper-style table: every local Plan 1 row (same inputs as ours) plus our
@@ -142,8 +142,8 @@ MODEL_NAME = {"openai": "text-embedding-3-large", "aiteamvn": "AITeamVN/Vietname
               "embeddinggemma": "google/EmbeddingGemma-300m", "snowflake": "Snowflake/snowflake-arctic-embed-l-v2.0"}
 MODEL_ORDER = ["openai", "aiteamvn", "e5", "jina", "bge-m3", "snowflake", "embeddinggemma"]
 VARIANT_ORDER = ["Dense", "+ BM25 (α)", "+ TF-IDF (α)", "+ BM25 (RRF)"]
-OURS = [("fixed", "Cố định: 4 model, R+E+A", FIXED),
-        ("ea", "4 model, E+A (cố định cũ)", OLD_PRIMARY),
+OURS = [("fixed", "Fixed: 4 models, R+E+A", FIXED),
+        ("ea", "4 models, E+A (previous fixed)", OLD_PRIMARY),
         ("shared", "E5 + OpenAI + AITeamVN, R+E", "p3-e5-openai-aiteamvn-raw-extraction-reformulated-bm25"),
         ("noloss", "E5 + AITeamVN + Jina, R+E", "p3-e5-aiteamvn-jina-raw-extraction-reformulated-bm25")]
 M_FIELDS = {"P@1": "p1", "R@10": "r10", "MRR@10": "mrr10", "nDCG@10": "ndcg10", "R@20": "r20"}
@@ -165,8 +165,8 @@ def describe(spec):
     """Readable composition of a method: models · views · query · lexical."""
     models = " + ".join(SHORT_MODEL.get(m, m) for m in spec["models"]) or "—"
     views = "+".join(SHORT_REP.get(v, v) for v in spec["representations"])
-    query = "rewrite" if spec["query_mode"] == "reformulated" else "query gốc"
-    lexical = {None: "chỉ dense", "bm25": "+ BM25", "tfidf": "+ TF-IDF"}.get(spec["lexical"], spec["lexical"])
+    query = "rewrite" if spec["query_mode"] == "reformulated" else "original query"
+    lexical = {None: "dense only", "bm25": "+ BM25", "tfidf": "+ TF-IDF"}.get(spec["lexical"], spec["lexical"])
     return f"{models} · {views} · {query} · {lexical}"
 
 
@@ -189,7 +189,7 @@ for ds in report["datasets"]:
             entries.append((order, "base", MODEL_NAME.get(model, model), v, m, x[mode]))
         for i, (cid, label, m) in enumerate(OURS):
             entries.append(((2, i, 0), "ours", label, describe(rows[m]["spec"]), m, ours[cid]))
-        entries.append(((2, 9, 0), "ours", "Tốt nhất ở dataset này", describe(best["spec"]), best["method"], best[mode]))
+        entries.append(((2, 9, 0), "ours", "Best on this dataset", describe(best["spec"]), best["method"], best[mode]))
         for n, (order, grp, model, v, m, vals) in enumerate(sorted(entries)):
             rec = {"key": f"{ds}|{short}|{m}|{grp}", "dataset": ds, "query": short, "group": grp, "order": n,
                    "model": model, "variant": v, "method": m}
@@ -216,8 +216,8 @@ for item in json.loads(BEST_VS_BASE.read_text(encoding="utf-8")):
     sig.append(rec)
 
 comparison = json.loads(TITLECTX.read_text(encoding="utf-8"))
-label = {OLD_PRIMARY: "E+A + BM25 (cố định cũ)",
-         FIXED: "R+E+A + BM25 (cố định)"}
+label = {OLD_PRIMARY: "E+A + BM25 (previous fixed)",
+         FIXED: "R+E+A + BM25 (fixed)"}
 titlectx = []
 for mode, methods in comparison["groups"].items():
     short = "acc" if mode == "accented" else "unacc"

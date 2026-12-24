@@ -11,7 +11,7 @@ secrets/
 docker/wheels/*
 !docker/wheels/.gitkeep
 tmp/*
-# Dữ liệu và tệp sinh ra
+# Data and generated files
 eval/datasets/**/*.csv
 eval/datasets/**/*.jsonl
 analysis/Tables/

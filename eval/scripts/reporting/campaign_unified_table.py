@@ -13,9 +13,9 @@ from campaign_paper_tables import LABELS, METRICS, PAIRS
 
 NAMES = {"e5": "E5", "openai": "OpenAI", "aiteamvn": "AITeamVN", "jina": "Jina",
          "bge-m3": "BGE-M3", "embeddinggemma": "EmbeddingGemma", "snowflake": "Snowflake"}
-PLANS = {"paper": "PHẦN 1 — Baseline của paper chạy lại",
-         "individual": "PHẦN 2 — Cải tiến độc lập",
-         "combinations": "PHẦN 3 — Kết hợp các cải tiến"}
+PLANS = {"paper": "PART 1 — Rerun paper baselines",
+         "individual": "PART 2 — Independent improvements",
+         "combinations": "PART 3 — Combined improvements"}
 LATENCY_LABELS = ['Latency (ms/query)', 'Δ ms', 'Ratio ×']
 
 
@@ -110,7 +110,7 @@ def build(root, latency_job=None):
     for method in methods.values():
         groups[(method["plan"], method["query_mode"], "+".join(method["representations"]))].append(method)
     esc = html.escape
-    header = '<thead><tr><th rowspan="3" class="method">Method</th><th rowspan="3">Variant</th><th rowspan="3">Query</th><th rowspan="3">Corpus</th><th rowspan="3">Thành phần thêm</th><th colspan="32">Table 10 — CSConDa · EduCoQA · VlogQA · ViRe4MRC</th><th colspan="48">Table 11 — ViRHE4QA · ALQAC · ZaloLegalQA · ViNewsQA · ViMedAQA · UIT-ViQuAD</th></tr><tr>'
+    header = '<thead><tr><th rowspan="3" class="method">Method</th><th rowspan="3">Variant</th><th rowspan="3">Query</th><th rowspan="3">Corpus</th><th rowspan="3">Added components</th><th colspan="32">Table 10 — CSConDa · EduCoQA · VlogQA · ViRe4MRC</th><th colspan="48">Table 11 — ViRHE4QA · ALQAC · ZaloLegalQA · ViNewsQA · ViMedAQA · UIT-ViQuAD</th></tr><tr>'
     for ds in datasets:
         counts = snapshot["datasets"][ds]
         sample = next((r["queries"] for (d, _), r in results.items() if d == ds), "—")
@@ -125,7 +125,7 @@ def build(root, latency_job=None):
             _, query, reps = key
             block = groups[key]
             block.sort(key=lambda m: (len(m["models"]), "+".join(m["models"]), bool(m["lexical"]), m["id"]))
-            body.append(f'<tr class="subsection"><th colspan="85">{esc(query)} query · {esc(reps)} · {len(block)} cấu hình</th></tr>')
+            body.append(f'<tr class="subsection"><th colspan="85">{esc(query)} query · {esc(reps)} · {len(block)} configurations</th></tr>')
             levels = {}
             for ds in datasets:
                 for metric in METRICS:
@@ -153,7 +153,7 @@ def build(root, latency_job=None):
                     for i, metric in enumerate(METRICS):
                         classes = ["split"] if i == 0 else []
                         if result is None:
-                            state = statuses.get((ds, mid), "Không thuộc target dataset này")
+                            state = statuses.get((ds, mid), "Not a target of this dataset")
                             cells.append(f'<td class="missing {" ".join(classes)}" title="{esc(state)}">—</td>')
                             continue
                         value = float(result[metric])
@@ -176,7 +176,7 @@ def build(root, latency_job=None):
                     for field in ['mean_ms', 'delta_ms', 'ratio']:
                         value = measured.get(field)
                         if value is None:
-                            cells.append('<td class="latency missing" title="Chưa có số đo latency tương ứng">—</td>')
+                            cells.append('<td class="latency missing" title="No matching latency measurement">—</td>')
                         else:
                             text = f'{value:+.2f}' if field == 'delta_ms' else f'{value:.2f}'
                             cells.append(f'<td class="latency">{text}</td>')
@@ -185,14 +185,14 @@ def build(root, latency_job=None):
     assert rendered_results == snapshot["reported_successes"] == len(results)
     document = '''<!doctype html><html lang="vi"><meta charset="utf-8"><title>VietRAGLab — All three plans</title>
 <style>body{font:14px system-ui;color:#20242b;margin:24px;background:#f8fafc}h1{font-size:24px}.note{max-width:1400px;line-height:1.7}a{color:#1555a0}.scroll{overflow:auto;max-height:79vh;background:white;border:1px solid #ccd4df}table{border-collapse:separate;border-spacing:0;font:14px Georgia,'Times New Roman',serif}th,td{padding:9px 12px;white-space:nowrap;text-align:right;border-bottom:1px solid #e5e7eb}thead th{background:#f1f4f8;position:sticky;z-index:4;border-bottom:1px solid #667}thead tr:nth-child(1) th{top:0;height:30px}thead tr:nth-child(2) th{top:48px;height:40px}thead tr:nth-child(3) th{top:106px;height:24px}.method{position:sticky;left:0;text-align:left;min-width:235px;max-width:310px;white-space:normal;background:white;z-index:2}thead .method{z-index:6}.split{border-left:2px solid #bac4d1}.section th{text-align:left;background:#142c4d;color:white;font:700 18px system-ui;padding:16px}.individual .section th{background:#155347}.combinations .section th{background:#543b76}.subsection th{text-align:left;background:#e9eef6;font:600 14px system-ui;padding:12px}.additions{text-align:left;font:12px system-ui;color:#285f8c;max-width:220px;white-space:normal}.better{background:#e3f5e8;color:#125c30}.delta{display:block;color:#167442;font:10px system-ui}.latency{background:#eef5ff;border-left:1px dashed #c6d6eb}.missing{color:#aaa}small{display:block;font:11px system-ui;font-weight:400;margin-top:3px}u{text-underline-offset:3px}tbody tr:hover td{box-shadow:inset 0 0 0 9999px #0b4b8a08}.legend{display:inline-block;background:#e3f5e8;padding:2px 8px}@media print{.scroll{overflow:visible;max-height:none}thead th,.method{position:static}body{margin:0}table{font-size:8px}td,th{padding:3px}}</style>
-<h1>Một bảng tổng hợp — Paper baselines → cải tiến độc lập → kết hợp cải tiến</h1>
-<p class="note">SNAPSHOT. <b>430 cấu hình, 10 dataset, 3 phần hiện cùng lúc</b>; không phân trang, không cần chọn plan. Cuộn ngang để xem dataset; cuộn dọc để xem toàn bộ method. Các ô điểm dùng 5 metric của paper: <b>P@1 · R@10 · MRR@10 · nDCG@10 · R@20</b>, đơn vị %.</p>
-<p class="note">Q = rewrite query bằng Qwen; E = extraction; A = anchors; M = fusion nhiều embedding model; + raw = thêm raw vào fusion representation. Cột “Thành phần thêm” cho thấy từng phần mở rộng so với baseline.</p>
-<p class="note"><span class="legend">Ô xanh, +Δ</span>: cao hơn điểm tốt nhất của các baseline <b>Plan 1 đã chạy lại</b> trên cùng dataset và metric; Δ tính bằng điểm phần trăm. Chỉ đánh dấu khi toàn bộ Plan 1 của dataset đã xong. Đây là so sánh mô tả giữa các solution, chưa phải kiểm định ý nghĩa thống kê; không dùng điểm công bố của paper làm mốc. <b>In đậm</b> / <u>gạch chân</u>: tốt nhất / mức cao thứ hai trong cùng phần, query mode và representation. Tính trên số chưa làm tròn, giữ đồng hạng.</p>
-<p class="note">“—” = chưa có kết quả hoặc không thuộc target, không phải 0. Các nhóm chưa đủ case còn tạm thời. Sampled pairs tối đa 1.000, seed 42; chưa xác minh trùng sample gốc của paper. Không rerank. Không lấy trung bình giữa dataset.</p>
-<p><a href="paper-style.csv">CSV toàn bộ bảng</a> · <a href="metrics.csv">Metrics và cấu hình gốc</a> · <a href="README.md">Tóm tắt và provenance</a></p>
+<h1>One summary table: paper baselines → independent improvements → combined improvements</h1>
+<p class="note">SNAPSHOT. <b>430 configurations, 10 datasets, 3 parts shown together</b>; no paging and no plan selection. Scroll horizontally for datasets and vertically for all methods. Score cells use the 5 metrics of the paper: <b>P@1 · R@10 · MRR@10 · nDCG@10 · R@20</b>, in %.</p>
+<p class="note">Q = query rewriting with Qwen; E = extraction; A = anchors; M = fusion of several embedding models; + raw = raw added to the representation fusion. The “Added components” column shows each extension over the baseline.</p>
+<p class="note"><span class="legend">Green cell, +Δ</span>: above the best score of the <b>rerun Plan 1</b> baselines on the same dataset and metric; Δ is in percentage points. Only marked when the whole Plan 1 of the dataset is complete. This is a descriptive comparison of solutions, not a significance test; the published scores of the paper are not used as reference. <b>Bold</b> / <u>underlined</u>: best / second-highest within the same part, query mode and representation. Computed on unrounded numbers, ties kept.</p>
+<p class="note">“—” = no result yet or not part of the target, not zero. Groups with missing cases are provisional. At most 1,000 sampled pairs, seed 42; not verified against the original sample of the paper. No reranking. No averaging across datasets.</p>
+<p><a href="paper-style.csv">CSV of the whole table</a> · <a href="metrics.csv">Source metrics and configurations</a> · <a href="README.md">Summary and provenance</a></p>
 <div class="scroll"><table>TABLE</table></div></html>'''
-    document = document.replace('SNAPSHOT', esc(f'Snapshot {snapshot["cutoff"]} · {rendered_results}/{snapshot["target"]} case thành công đã kiểm tra'))
+    document = document.replace('SNAPSHOT', esc(f'Snapshot {snapshot["cutoff"]} · {rendered_results}/{snapshot["target"]} verified successful cases'))
     document = document.replace('TABLE', header + ''.join(body))
     (root / "paper-style.html").write_text(document)
     evidence = {**prior, "layout": "one continuous table, all plans and datasets visible, no pagination or selectors",
