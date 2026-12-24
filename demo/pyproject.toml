@@ -1,0 +1,6 @@
+[project]
+name = "vietraglab-demo"
+version = "0.1.0"
+description = "Chương trình minh họa so sánh các phương pháp truy xuất văn bản tiếng Việt"
+requires-python = ">=3.12,<3.13"
+dependencies = ["numpy", "tiktoken", "torch", "sentence-transformers"]

@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ViMedAQA_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "medical_entity": {
+      "type": "string",
+      "description": "Disease, drug, or organ name"
+    },
+    "clinical_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clinical_facet": {
+            "type": "string",
+            "enum": [
+              "symptom_progression",
+              "etiology_mechanism",
+              "diagnosis",
+              "treatment_drug",
+              "complication_risk"
+            ]
+          },
+          "stage_or_condition": {
+            "type": "string",
+            "description": "e.g., giai đoạn sớm, giai đoạn trễ, cấp tính"
+          },
+          "atomic_proposition": {
+            "type": "string",
+            "description": "Fully contextualized medical fact"
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "clinical_facet",
+          "atomic_proposition",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "medical_entity",
+    "clinical_units"
+  ]
+}

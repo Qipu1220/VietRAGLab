@@ -1,0 +1,40 @@
+{
+  "source_id": "ViRe4MRC_row_77",
+  "reviewed_entity": "Quán ăn / Quán cà phê",
+  "raw_context": "Sáng nay ghé đây ăn sáng, khoảng 9 giờ quán hơi đông nhưng vẫn có chỗ ngồi. Món ăn: Bánh gạo: dai và ngọt quá mình ăn ko nổi, ăn dc vài miếng bỏ, trứng ốp thì chín quá mình thích trứng lòng đào hơn, ăn ngán mà chỉ có 3 lát cà chua. Kem choco hạt điều: cũng dc ko có gì đặc biệt. Cà phê sữa: đắng kinh khủng, sữa ít quá nên uống rất gắt cổ.",
+  "extracted_representation": {
+    "source_id": "ViRe4MRC_row_77",
+    "reviewed_entity": "Quán ăn / Quán cà phê",
+    "aspect_units": [
+      {
+        "aspect_category": "huong_vi_ca_phe",
+        "aspect_evaluation": "Cà phê sữa của quán bị khách hàng đánh giá là đắng kinh khủng, lượng sữa quá ít khiến nước uống bị gắt cổ.",
+        "sentiment_polarity": "negative",
+        "anchor_questions": [
+          "Cà phê sữa của quán ra sao?",
+          "Khách hàng nhận xét như thế nào về vị cà phê sữa tại quán?",
+          "Cà phê sữa ở đây có ngọt hay đắng gắt?"
+        ]
+      },
+      {
+        "aspect_category": "huong_vi_banh_gao_va_trung",
+        "aspect_evaluation": "Món bánh gạo bị đánh giá là quá dai và ngọt khiến khách ăn không nổi, trứng ốp la bị chín quá mức (không được lòng đào), khẩu phần chỉ kèm 3 lát cà chua gây ngán.",
+        "sentiment_polarity": "negative",
+        "anchor_questions": [
+          "Món bánh gạo của quán ăn có ngon không?",
+          "Khách hàng đánh giá món trứng ốp la và bánh gạo thế nào?",
+          "Tại sao khách hàng không ăn nổi món bánh gạo tại đây?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "Exact customer sentiment adjectives ('đắng kinh khủng', 'gắt cổ', 'dai và ngọt quá', 'chín quá'), aspect breakdown (cà phê sữa, bánh gạo, trứng).",
+    "what_was_lost": "Customer morning arrival time ('Sáng nay ghé khoảng 9 giờ').",
+    "what_was_hallucinated": "None. Polarity accurately maintained as negative.",
+    "what_became_ambiguous": "None. Coffee review is completely decoupled from food/egg review.",
+    "what_became_too_fragmented": "Optimal: isolates drink from food dish.",
+    "what_remained_unnecessarily_verbose": "Cleaned up chat contractions ('dc', 'ko').",
+    "verdict": "STABLE & PRESERVES ASPECT POLARITY"
+  }
+}

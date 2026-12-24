@@ -1,0 +1,32 @@
+{
+  "campaign_id": "retrieval-ablation-2026-10-10-v3",
+  "datasets": [
+    "CSConDa",
+    "EduCoQA",
+    "VlogQA",
+    "ViRe4MRC",
+    "ViRHE4QA",
+    "ALQAC",
+    "ZaloLegalQA",
+    "ViNewsQA",
+    "ViMedAQA",
+    "UIT-ViQuAD"
+  ],
+  "paper_champions": true,
+  "reranker": null,
+  "protocol": {
+    "candidate_k": 100,
+    "ks": [
+      1,
+      10,
+      20,
+      50,
+      100
+    ],
+    "seed": 42,
+    "repeats": 3,
+    "warmup_queries": 10,
+    "measurement_kind": "cached-query-search"
+  },
+  "matrix_version": "cross-product-v3"
+}

@@ -1,0 +1,37 @@
+{
+  "source_id": "ViNewsQA_row_412",
+  "news_headline": "Thu hồi thuốc ho có nguy cơ gây rối loạn nhịp tim",
+  "raw_context": "Thuốc Pneumorel (Fenspiride hydrochloride 80mg) do Công ty Les Laboratoires sản xuất, Công ty CP dược liệu Trung ương 2 nhập khẩu. Trước đó, cơ quan Quản lý Dược phẩm và Sản phẩm Y tế Pháp (ANSM) thông báo thuốc ho Pneumorel chứa hoạt chất fenspiride có thể gây rối loạn nhịp tim. Hiện thuốc đã bị cấm lưu hành tại Pháp và Cục Quản lý Dược Việt Nam đã phát đi thông báo khẩn cấp thu hồi toàn quốc.",
+  "extracted_representation": {
+    "source_id": "ViNewsQA_row_412",
+    "news_headline": "Thu hồi thuốc ho Pneumorel có nguy cơ gây rối loạn nhịp tim",
+    "factual_units": [
+      {
+        "fact_category": "drug_regulatory_action",
+        "entities_involved": [
+          "Pneumorel",
+          "Fenspiride hydrochloride 80mg",
+          "Công ty Les Laboratoires",
+          "Công ty CP dược liệu Trung ương 2",
+          "ANSM",
+          "Cục Quản lý Dược"
+        ],
+        "condensed_fact": "Thuốc ho Pneumorel (hoạt chất Fenspiride hydrochloride 80mg) do Công ty Les Laboratoires sản xuất và Công ty CP Dược liệu Trung ương 2 nhập khẩu vào Việt Nam bị ANSM (Pháp) và Cục Quản lý Dược Việt Nam thu hồi khẩn cấp do nguy cơ gây rối loạn nhịp tim.",
+        "anchor_questions": [
+          "Thuốc ho Pneumorel do công ty nào sản xuất và công ty nào nhập khẩu?",
+          "Hoạt chất Fenspiride hydrochloride trong thuốc Pneumorel có nguy cơ gây tác dụng phụ gì?",
+          "Tại sao thuốc ho Pneumorel bị Cục Quản lý Dược thu hồi?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "Exact drug brand, chemical compound, dosage, manufacturer, importer, regulatory bodies, and clinical hazard.",
+    "what_was_lost": "Temporal journalistic transitions ('Trước đó', 'Hiện thuốc đã bị').",
+    "what_was_hallucinated": "None.",
+    "what_became_ambiguous": "None. Producer and importer roles are cleanly demarcated.",
+    "what_became_too_fragmented": "Combined into one unified, dense regulatory action fact.",
+    "what_remained_unnecessarily_verbose": "Eliminated narrative fluff.",
+    "verdict": "STABLE & HIGH INFORMATION DENSITY"
+  }
+}

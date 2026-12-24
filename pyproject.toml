@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "viet-rag-lab"
+version = "0.1.0"
+description = "Grounded multi-representation Vietnamese retrieval and reranking laboratory"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = ["numpy==2.2.6"]
+
+[project.optional-dependencies]
+dense = ["sentence-transformers==5.0.0", "transformers==4.53.3", "torch==2.7.1", "einops==0.8.1"]
+rerank = ["cohere==5.20.0"]
+elasticsearch = ["elasticsearch==8.19.0"]
+openai = ["openai==2.26.0", "tiktoken"]
+qdrant = ["qdrant-client==1.19.1"]
+all = ["sentence-transformers==5.0.0", "transformers==4.53.3", "torch==2.7.1", "einops==0.8.1", "cohere==5.20.0", "elasticsearch==8.19.0", "openai==2.26.0", "tiktoken", "qdrant-client==1.19.1"]
+
+[project.scripts]
+viet-rag = "vietraglab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[dependency-groups]
+dev = ["ruff>=0.12.0"]
+
+[tool.uv]
+package = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

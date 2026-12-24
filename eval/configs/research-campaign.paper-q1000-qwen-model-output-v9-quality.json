@@ -1,0 +1,41 @@
+{
+  "campaign_id": "retrieval-ablation-paper-q1000-2026-10-16-v15-model-output-quality",
+  "datasets": [
+    "CSConDa",
+    "EduCoQA",
+    "VlogQA",
+    "ViRe4MRC",
+    "ViRHE4QA",
+    "ALQAC",
+    "ZaloLegalQA",
+    "ViNewsQA",
+    "ViMedAQA",
+    "UIT-ViQuAD"
+  ],
+  "paper_champions": true,
+  "reranker": null,
+  "protocol": {
+    "candidate_k": 100,
+    "ks": [
+      1,
+      10,
+      20,
+      50,
+      100
+    ],
+    "seed": 42,
+    "repeats": 1,
+    "warmup_queries": 0,
+    "measurement_kind": "cached-score-fusion"
+  },
+  "matrix_version": "cross-product-v3",
+  "sampling": {
+    "max_pairs": 1000,
+    "seed": 42,
+    "prefer_unique": true,
+    "dedup": true,
+    "corpus_scope": "sampled-pairs",
+    "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+    "paper_sample_identity_verified": false
+  }
+}

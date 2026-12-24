@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ViNewsQA_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "news_headline": {
+      "type": "string"
+    },
+    "factual_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact_category": {
+            "type": "string",
+            "enum": [
+              "drug_regulatory_action",
+              "disease_symptom_statistics",
+              "biomedical_mechanism",
+              "treatment_procedure"
+            ]
+          },
+          "entities_involved": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "condensed_fact": {
+            "type": "string",
+            "description": "High-density factual proposition with zero journalistic fluff"
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "fact_category",
+          "condensed_fact",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "news_headline",
+    "factual_units"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ZaloLegalQA_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "article_heading": {
+      "type": "string"
+    },
+    "decomposed_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clause_reference": {
+            "type": "string"
+          },
+          "provision_type": {
+            "type": "string",
+            "enum": [
+              "definition",
+              "policy_incentive",
+              "penalty_sanction",
+              "procedure_requirement",
+              "general_rule"
+            ]
+          },
+          "contextualized_text": {
+            "type": "string",
+            "description": "Article Title + Specific clause content with full context"
+          },
+          "key_entities_and_thresholds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "clause_reference",
+          "provision_type",
+          "contextualized_text",
+          "key_entities_and_thresholds",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "article_heading",
+    "decomposed_units"
+  ]
+}

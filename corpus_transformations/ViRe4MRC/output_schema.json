@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ViRe4MRC_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "reviewed_entity": {
+      "type": "string"
+    },
+    "aspect_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "aspect_category": {
+            "type": "string",
+            "description": "e.g., pin, camera, man_hinh, huong_vi_mon_an, giao_hang, phuc_vu"
+          },
+          "aspect_evaluation": {
+            "type": "string",
+            "description": "Clear proposition capturing customer sentiment on this aspect"
+          },
+          "sentiment_polarity": {
+            "type": "string",
+            "enum": [
+              "positive",
+              "neutral",
+              "negative",
+              "mixed"
+            ]
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "aspect_category",
+          "aspect_evaluation",
+          "sentiment_polarity",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "reviewed_entity",
+    "aspect_units"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "output_root": "eval/outputs/benchmark-multi-vector-extended",
+  "query_mode": "original",
+  "elasticsearch": {
+    "url": "http://elasticsearch:9200",
+    "api_key_env": "ELASTICSEARCH_API_KEY",
+    "env_file": ".env",
+    "index_prefix": "vietraglab-extended",
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "bm25_backend": "elasticsearch"
+  },
+  "embedding": {
+    "cache_dir": ".cache/vietraglab/embeddings",
+    "openai_api_key_env": "OPENAI_API_KEY",
+    "max_input_tokens": 8192,
+    "long_input_strategy": "error",
+    "max_batch_tokens": 300000,
+    "max_retries": 3
+  },
+  "retrieval": {
+    "alpha": 0.7,
+    "candidate_k": 100,
+    "ks": "1,10,20,100",
+    "batch_size": 64
+  },
+  "bootstrap": {"samples": 10000, "seed": 42},
+  "reranking": {
+    "top_k": 50,
+    "ks": "1,10,20,100",
+    "window_words": 0,
+    "window_overlap": 64,
+    "max_windows": 8,
+    "bootstrap_samples": 10000,
+    "seed": 42
+  },
+  "rerankers": [],
+  "rerank_runs": ["e5-hybrid", "openai-hybrid", "multi-hybrid"],
+  "datasets": [
+    {
+      "name": "csconda",
+      "csv": "eval/datasets/CSConDa.csv",
+      "max_queries": 1000,
+      "prefer_unique_docs": true,
+      "sample_seed": 42
+    }
+  ],
+  "indexes": {
+    "e5": {
+      "embedding_preset": "e5",
+      "model": "intfloat/multilingual-e5-large",
+      "dense_backend": "sentence-transformers",
+      "document_prefix": "passage: ",
+      "query_prefix": "query: "
+    },
+    "openai": {
+      "embedding_preset": "openai",
+      "model": "text-embedding-3-large",
+      "dense_backend": "openai",
+      "document_prefix": "",
+      "query_prefix": ""
+    },
+    "aiteamvn": {
+      "embedding_preset": "aiteamvn",
+      "model": "AITeamVN/Vietnamese_Embedding_v2",
+      "dense_backend": "sentence-transformers",
+      "document_prefix": "",
+      "query_prefix": "",
+      "max_length": 2048
+    },
+    "jina": {
+      "embedding_preset": "jina",
+      "model": "jinaai/jina-embeddings-v3",
+      "dense_backend": "sentence-transformers",
+      "document_prefix": "",
+      "query_prefix": "",
+      "max_length": 8192
+    }
+  },
+  "runs": [
+    {"name": "bm25", "method": "bm25", "index": "e5"},
+    {"name": "e5-dense", "method": "dense", "index": "e5"},
+    {"name": "e5-hybrid", "method": "hybrid", "index": "e5"},
+    {"name": "openai-dense", "method": "dense", "index": "openai"},
+    {"name": "openai-hybrid", "method": "hybrid", "index": "openai"},
+    {"name": "multi-dense", "method": "multi-dense", "index": "e5", "secondary_index": "openai"},
+    {"name": "multi-hybrid", "method": "multi-hybrid", "index": "e5", "secondary_index": "openai"},
+    {"name": "aiteamvn-dense", "method": "dense", "index": "aiteamvn"},
+    {"name": "aiteamvn-hybrid", "method": "hybrid", "index": "aiteamvn"},
+    {"name": "jina-dense", "method": "dense", "index": "jina"},
+    {"name": "jina-hybrid", "method": "hybrid", "index": "jina"},
+    {"name": "aiteamvn-jina-multi-dense", "method": "multi-dense", "indexes": ["aiteamvn", "jina"], "weights": [0.5, 0.5]},
+    {"name": "aiteamvn-jina-multi-hybrid", "method": "multi-hybrid", "indexes": ["aiteamvn", "jina"], "weights": [0.5, 0.5]},
+    {"name": "all-models-multi-dense", "method": "multi-dense", "indexes": ["e5", "openai", "aiteamvn", "jina"], "weights": [0.25, 0.25, 0.25, 0.25]},
+    {"name": "all-models-multi-hybrid", "method": "multi-hybrid", "indexes": ["e5", "openai", "aiteamvn", "jina"], "weights": [0.25, 0.25, 0.25, 0.25]}
+  ]
+}

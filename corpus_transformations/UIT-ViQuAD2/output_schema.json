@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UIT_ViQuAD2_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "wikipedia_title": {
+      "type": "string"
+    },
+    "atomic_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact_category": {
+            "type": "string",
+            "enum": [
+              "record_superlative",
+              "biography_achievement",
+              "scientific_taxonomy",
+              "historical_event",
+              "geography_infrastructure"
+            ]
+          },
+          "titled_proposition": {
+            "type": "string",
+            "description": "Title-prefixed self-contained proposition"
+          },
+          "key_entities_and_metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "fact_category",
+          "titled_proposition",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "wikipedia_title",
+    "atomic_units"
+  ]
+}

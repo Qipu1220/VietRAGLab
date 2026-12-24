@@ -1,0 +1,36 @@
+{
+  "source_id": "ZaloLegalQA_row_12",
+  "article_heading": "Điều 28. Chính sách đầu tư cho bảo tồn và sử dụng bền vững vùng đất ngập nước quan trọng",
+  "raw_context": "Điều 28. Chính sách đầu tư cho bảo tồn và sử dụng bền vững vùng đất ngập nước quan trọng\n1. Nhà nước có chính sách khuyến khích đầu tư cho bảo tồn và sử dụng bền vững các vùng đất ngập nước quan trọng, bao gồm:\na) Ưu tiên hỗ trợ, đầu tư cho các hoạt động bảo tồn và sử dụng bền vững các vùng đất ngập nước quy định tại Điều 5 Nghị định này;\nb) Hỗ trợ, đầu tư cho các hoạt động bảo tồn và sử dụng bền vững các vùng đất ngập nước trong khu bảo tồn đất ngập nước;\n2. Tổ chức, cá nhân đầu tư cho bảo tồn vùng đất ngập nước quan trọng được hưởng chính sách ưu đãi theo quy định của pháp luật về đầu tư và bảo vệ môi trường.",
+  "extracted_representation": {
+    "source_id": "ZaloLegalQA_row_12",
+    "article_heading": "Điều 28. Chính sách đầu tư cho bảo tồn và sử dụng bền vững vùng đất ngập nước quan trọng",
+    "decomposed_units": [
+      {
+        "clause_reference": "Khoản 1",
+        "provision_type": "policy_incentive",
+        "contextualized_text": "[Điều 28. Chính sách đầu tư cho bảo tồn vùng đất ngập nước quan trọng] - Nhà nước có 02 chính sách khuyến khích đầu tư gồm: (a) Ưu tiên hỗ trợ, đầu tư cho hoạt động bảo tồn và sử dụng bền vững vùng đất ngập nước quy định tại Điều 5; (b) Hỗ trợ, đầu tư cho hoạt động bảo tồn và sử dụng bền vững trong khu bảo tồn đất ngập nước.",
+        "key_entities_and_thresholds": [
+          "02 chính sách khuyến khích",
+          "Điều 5",
+          "vùng đất ngập nước quan trọng",
+          "khu bảo tồn đất ngập nước"
+        ],
+        "anchor_questions": [
+          "02 chính sách khuyến khích đầu tư cho bảo tồn và sử dụng bền vững vùng đất ngập nước quan trọng được quy định như thế nào?",
+          "Nhà nước ưu tiên hỗ trợ đầu tư cho các hoạt động bảo tồn đất ngập nước nào?",
+          "Chính sách khuyến khích của Nhà nước tại Điều 28 gồm những nội dung gì?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "Enumerated 02 policy incentives, exact Article title, cross-reference to Article 5.",
+    "what_was_lost": "None.",
+    "what_was_hallucinated": "None.",
+    "what_became_ambiguous": "None. Title and clause are unified.",
+    "what_became_too_fragmented": "Preserves policy package coherence.",
+    "what_remained_unnecessarily_verbose": "None.",
+    "verdict": "STABLE & PRECISE CITATION BINDING"
+  }
+}

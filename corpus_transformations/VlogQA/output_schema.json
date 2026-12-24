@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VlogQA_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "geographic_region": {
+      "type": "string"
+    },
+    "factual_capsules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "capsule_category": {
+            "type": "string",
+            "enum": [
+              "historical_monument",
+              "geography_landscape",
+              "food_culinary",
+              "travel_practicality"
+            ]
+          },
+          "landmark_or_topic": {
+            "type": "string"
+          },
+          "distilled_fact": {
+            "type": "string",
+            "description": "High-density proposition with all vlog fluff purged"
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "capsule_category",
+          "landmark_or_topic",
+          "distilled_fact",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "factual_capsules"
+  ]
+}

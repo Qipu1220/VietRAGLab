@@ -1,0 +1,44 @@
+{
+  "source_id": "ViRHE4QA_row_192",
+  "regulation_name": "Quy chế cập nhật chương trình đào tạo (CTĐT)",
+  "raw_context": "Điều 5. Cập nhật CTĐT được phân thành 3 loại sau đây.\nCập nhật loại I bao gồm:\nThay đổi nội dung CTĐT không ảnh hưởng đến các ngành khác và có số tín chỉ của các môn thay đổi vượt quá 10% tổng số tín chỉ của CTĐT;\nThêm mới một chuyên ngành;\nThêm mới/cập nhật một môn học mà có ảnh hưởng đến các ngành khác.\nCập nhật loại II bao gồm:\nThay đổi nội dung CTĐT không ảnh hưởng tới các ngành khác và có số tín chỉ của các môn thay đổi không vượt quá 10% tổng số tín chỉ của CTĐT;\nThêm mới/cập nhật một môn học mà không ảnh hưởng đến các ngành khác.",
+  "extracted_representation": {
+    "source_id": "ViRHE4QA_row_192",
+    "regulation_name": "Quy định phân loại cập nhật CTĐT (Điều 5)",
+    "regulatory_units": [
+      {
+        "article_clause": "Điều 5 - Cập nhật loại I",
+        "topic_or_tier": "Cập nhật CTĐT loại I",
+        "conditions_and_thresholds": "Số tín chỉ các môn thay đổi VƯỢT QUÁ 10% tổng số tín chỉ của CTĐT (không ảnh hưởng ngành khác), hoặc thêm mới một chuyên ngành, hoặc thêm mới/cập nhật môn học có ảnh hưởng đến các ngành khác.",
+        "substantive_rule": "Cập nhật CTĐT thuộc Loại I khi có một trong ba điều kiện: (1) Thay đổi số tín chỉ môn học vượt quá 10% tổng số tín chỉ (không ảnh hưởng ngành khác); (2) Thêm mới một chuyên ngành; (3) Thêm mới hoặc cập nhật môn học có ảnh hưởng tới ngành khác.",
+        "responsible_entity": "Hội đồng Khoa học / Phòng Đào tạo",
+        "anchor_questions": [
+          "Thay đổi số tín chỉ môn học vượt quá 10% tổng số tín chỉ thuộc cập nhật CTĐT loại mấy?",
+          "Những trường hợp nào được xếp vào cập nhật chương trình đào tạo loại I?",
+          "Thêm mới một chuyên ngành có phải là cập nhật CTĐT loại I không?"
+        ]
+      },
+      {
+        "article_clause": "Điều 5 - Cập nhật loại II",
+        "topic_or_tier": "Cập nhật CTĐT loại II",
+        "conditions_and_thresholds": "Số tín chỉ các môn thay đổi KHÔNG VƯỢT QUÁ 10% tổng số tín chỉ của CTĐT (không ảnh hưởng ngành khác), hoặc thêm mới/cập nhật môn học không ảnh hưởng đến các ngành khác.",
+        "substantive_rule": "Cập nhật CTĐT thuộc Loại II khi: (1) Thay đổi số tín chỉ môn học không vượt quá 10% tổng số tín chỉ của CTĐT mà không ảnh hưởng ngành khác; (2) Thêm mới hoặc cập nhật môn học không gây ảnh hưởng đến các ngành khác.",
+        "responsible_entity": "Hội đồng Khoa học / Phòng Đào tạo",
+        "anchor_questions": [
+          "Thay đổi số lượng tín chỉ của môn học không vượt quá 10% có nằm trong cập nhật CTĐT loại II không?",
+          "Cập nhật CTĐT loại II áp dụng cho trường hợp thay đổi tỷ lệ tín chỉ như thế nào?",
+          "Thêm mới môn học không ảnh hưởng ngành khác thuộc cập nhật loại mấy?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "Exact percentage threshold ('10% tổng số tín chỉ'), contrastive condition ('vượt quá 10%' vs 'không vượt quá 10%'), cross-major influence conditions.",
+    "what_was_lost": "None.",
+    "what_was_hallucinated": "None.",
+    "what_became_ambiguous": "None. Explicit separation of Tier I and Tier II prevents false positive matches on opposite percentage bounds.",
+    "what_became_too_fragmented": "Two clean regulatory units.",
+    "what_remained_unnecessarily_verbose": "None.",
+    "verdict": "STABLE & PREVENTS CONTRASTIVE RETRIEVAL ERRORS"
+  }
+}

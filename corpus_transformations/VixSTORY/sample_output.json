@@ -1,0 +1,30 @@
+{
+  "source_id": "VixSTORY_row_45",
+  "school_identity": "Trường Đại học Kinh tế TP.HCM (UEH)",
+  "raw_context": "DTX-2021-QC-1842-Quy-che-to-chuc-va-quan-ly-dao-tao-trinh-do-DH-VLVH-tai-UEH\na) Học kỳ đầu trong khoảng thời gian từ tháng 01 đến tháng 6, tương ứng với 2 đợt học: Đợt 1 từ tháng 01 đến tháng 3; Đợt 2 từ tháng 4 đến tháng 6; b) Học kỳ cuối trong khoảng thời gian từ tháng 7 đến tháng 12, tương ứng với 2 đợt học tiếp theo trong năm: Đợt 3 từ tháng 7 đến tháng 9; Đợt 4 từ tháng 10 đến tháng 12. 5. Thời khoá biểu thể hiện các môn học theo từng đợt học.",
+  "extracted_representation": {
+    "source_id": "VixSTORY_row_45",
+    "school_identity": "Trường Đại học Kinh tế TP.HCM (UEH)",
+    "policy_units": [
+      {
+        "academic_domain": "Quy chế đào tạo Vừa làm vừa học (VLVH) - Tổ chức học kỳ",
+        "anchored_proposition": "[Trường Đại học Kinh tế TP.HCM - UEH] - Theo Quy chế đào tạo đại học Vừa làm vừa học (QC-1842), một năm học được chia thành 2 học kỳ và 4 đợt học: Học kỳ đầu (tháng 1 đến tháng 6) gồm Đợt 1 (tháng 1 - tháng 3) và Đợt 2 (tháng 4 - tháng 6); Học kỳ cuối (tháng 7 đến tháng 12) gồm Đợt 3 (tháng 7 - tháng 9) và Đợt 4 (tháng 10 - tháng 12).",
+        "temporal_or_numerical_scope": "4 đợt học trong năm; Học kỳ 1 (T1-T6), Học kỳ 2 (T7-T12)",
+        "anchor_questions": [
+          "Học kỳ và các đợt học của hệ Vừa làm vừa học tại UEH được tổ chức như thế nào?",
+          "Trường Đại học Kinh tế TP.HCM (UEH) chia một năm học thành mấy đợt học cho hệ VLVH?",
+          "Thời gian Đợt 1 và Đợt 2 trong học kỳ đầu tại UEH kéo dài từ tháng mấy đến tháng mấy?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "Explicit university identity (UEH), degree mode (VLVH), regulation number (QC-1842), exact month schedules for all 4 study sessions.",
+    "what_was_lost": "None.",
+    "what_was_hallucinated": "None. UEH context was successfully bound from doc key.",
+    "what_became_ambiguous": "None. Prevents multi-hop confusion with UEL or HCMUSSH.",
+    "what_became_too_fragmented": "Complete schedule preserved in one coherent unit.",
+    "what_remained_unnecessarily_verbose": "None.",
+    "verdict": "STABLE & PREVENTS CROSS-SCHOOL RETRIEVAL CONFUSION"
+  }
+}

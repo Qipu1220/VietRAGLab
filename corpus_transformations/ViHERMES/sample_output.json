@@ -1,0 +1,38 @@
+{
+  "source_id": "ViHERMES_row_30",
+  "issuing_authority": "Bộ Y tế",
+  "document_title": "Quyết định sửa đổi, bổ sung thủ tục hành chính lĩnh vực Dược",
+  "raw_context": "Quyết định số 1145/QĐ-BYT ngày 08 tháng 02 năm 2021 của Bộ trưởng Bộ Y tế về việc công bố kèm theo Quyết định này 02 thủ tục hành chính mới ban hành lĩnh vực Dược thuộc phạm vi chức năng quản lý của Bộ Y tế, bao gồm: Thủ tục cấp giấy chứng nhận đủ điều kiện kinh doanh dược và Thủ tục công bố cơ sở bán buôn thuốc đạt Thực hành tốt phân phối thuốc (GDP).",
+  "extracted_representation": {
+    "source_id": "ViHERMES_row_30",
+    "issuing_authority": "Bộ Y tế",
+    "document_title": "Quyết định 1145/QĐ-BYT ban hành 02 thủ tục hành chính lĩnh vực Dược",
+    "administrative_units": [
+      {
+        "directive_title": "Công bố 02 thủ tục hành chính mới lĩnh vực Dược",
+        "action_or_decision": "Ban hành mới 02 thủ tục hành chính: (1) Cấp giấy chứng nhận đủ điều kiện kinh doanh dược; (2) Công bố cơ sở bán buôn thuốc đạt GDP.",
+        "identifiers_and_codes": [
+          "1145/QĐ-BYT",
+          "GDP",
+          "Bộ Y tế",
+          "08/02/2021"
+        ],
+        "contextualized_text": "Theo Quyết định 1145/QĐ-BYT ngày 08/02/2021 của Bộ trưởng Bộ Y tế, 02 thủ tục hành chính mới ban hành trong lĩnh vực Dược gồm: Thủ tục cấp giấy chứng nhận đủ điều kiện kinh doanh dược và Thủ tục công bố cơ sở bán buôn thuốc đạt chuẩn GDP.",
+        "anchor_questions": [
+          "Quyết định 1145/QĐ-BYT ban hành những thủ tục hành chính mới nào trong lĩnh vực Dược?",
+          "02 thủ tục hành chính mới lĩnh vực Dược thuộc thẩm quyền Bộ Y tế năm 2021 là gì?",
+          "Thủ tục công bố cơ sở bán buôn thuốc đạt GDP được quy định tại văn bản nào của Bộ Y tế?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "Decision number (1145/QĐ-BYT), date (08/02/2021), exact administrative procedure titles, GDP acronym.",
+    "what_was_lost": "None.",
+    "what_was_hallucinated": "None.",
+    "what_became_ambiguous": "None.",
+    "what_became_too_fragmented": "Single unified directive.",
+    "what_remained_unnecessarily_verbose": "None.",
+    "verdict": "STABLE"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VixSTORY_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "school_identity": {
+      "type": "string"
+    },
+    "policy_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "academic_domain": {
+            "type": "string"
+          },
+          "anchored_proposition": {
+            "type": "string",
+            "description": "Proposition prefixed with school name"
+          },
+          "temporal_or_numerical_scope": {
+            "type": "string"
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "academic_domain",
+          "anchored_proposition",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "school_identity",
+    "policy_units"
+  ]
+}

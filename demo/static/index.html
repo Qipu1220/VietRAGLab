@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>So sánh truy xuất văn bản tiếng Việt</title>
+<style>
+:root{--nen:#fff;--chu:#1b1f24;--mo:#59636e;--vien:#d5dae0;--nhan:#0b5cad;--dung:#e4f4e8;--dungv:#2c7a3f;--cb:#8a4b00}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:var(--chu);background:var(--nen)}
+main{max-width:1280px;margin:auto;padding:20px 24px}h1{font-size:20px;margin:0 0 14px}
+form{display:grid;grid-template-columns:190px 1fr 1fr;gap:12px}label{font-weight:600;font-size:13px;display:block}
+select,textarea,input{width:100%;font:inherit;font-weight:400;padding:8px;border:1px solid var(--vien);border-radius:4px;margin-top:4px;background:#fff;color:inherit}
+textarea{height:64px;resize:vertical}.rong{grid-column:1/-1}
+button{font:inherit;font-weight:600;padding:9px 20px;border:0;border-radius:4px;background:var(--nhan);color:#fff;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}#tt{margin:14px 0;color:var(--mo)}#tt.loi{color:#b3261e;font-weight:600}
+#kq{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+h2{font-size:16px;margin:0}.phu{color:var(--mo);font-size:13px;margin:2px 0 8px;min-height:62px}.cb{color:var(--cb)}
+ol{list-style:none;margin:0;padding:0}li{border:1px solid var(--vien);border-radius:4px;padding:8px 10px;margin-bottom:8px}
+li.dung{background:var(--dung);border-color:var(--dungv)}.dau{display:flex;gap:10px;font-size:13px}.dau b{font-size:15px}
+.dau .d{margin-left:auto;color:var(--mo);font-variant-numeric:tabular-nums}.ch{color:var(--mo)}
+details summary{cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tr{font-size:13px;margin:4px 0 0;padding-left:8px;border-left:3px solid var(--vien);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#chon{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#chon button{padding:5px 12px;font-size:13px}
+details[open] summary{color:var(--mo)}details p{white-space:pre-wrap;margin:6px 0 0;max-height:320px;overflow:auto}
+@media(max-width:760px){form{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>So sánh các phương pháp truy xuất văn bản tiếng Việt</h1>
+<form id="f">
+<label>Bộ dữ liệu<select id="bo"></select></label>
+<label>Phương pháp A<select id="a"></select></label>
+<label>Phương pháp B<select id="b"></select></label>
+<label class="rong">Truy vấn<textarea id="q" maxlength="2000" placeholder="Nhập truy vấn tiếng Việt"></textarea></label>
+<label class="rong">Hoặc tìm truy vấn mẫu theo từ khóa hay mã<input id="tim" list="mau" autocomplete="off"><datalist id="mau"></datalist></label>
+<div class="rong"><button id="nut">Tìm và so sánh</button></div></form>
+<p id="tt" role="status"></p><div id="chon"></div><section id="kq"></section></main>
+<script>
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const lay=async(u,o)=>{const r=await fetch(u,o),j=await r.json();if(!r.ok)throw Error(j.loi);return j};
+const bao=(s,l)=>{$('tt').textContent=s;$('tt').className=l?'loi':''};
+async function mau(){const m=await lay('/api/mau?'+new URLSearchParams({bo:$('bo').value,tim:$('tim').value}));
+ $('mau').replaceChildren(...m.map(x=>{const o=el('option',0,x.id);o.value=x.truy_van;return o}));return m}
+// Mã truy vấn chỉ có hiệu lực khi nội dung ô truy vấn còn đúng với mẫu đã chọn.
+let ma=null;const datMa=(i,q)=>{ma=i;if(q!=null)$('q').value=q};
+$('q').oninput=()=>datMa(null);
+$('tim').oninput=async()=>{const v=$('tim').value,m=await mau();if($('tim').value!==v)return;
+ const t=m.filter(x=>x.truy_van===v),x=m.find(x=>x.id===v)||t[0];if(x)datMa(x.id===v||t.length===1?x.id:null,x.truy_van)};
+$('bo').onchange=()=>{$('tim').value='';datMa(null);mau()};
+$('f').onsubmit=async e=>{e.preventDefault();$('nut').disabled=true;bao('Đang tìm…');$('kq').replaceChildren();$('chon').replaceChildren();
+ try{const r=await lay('/api/tim',{method:'POST',body:JSON.stringify({bo:$('bo').value,truy_van:$('q').value,phuong_phap:[$('a').value,$('b').value],...(ma!=null&&{ma_truy_van:ma})})});ve(r)}
+ catch(x){bao(x.message,true)}$('nut').disabled=false};
+function ve(r){bao(`Kho ${r.bo}: ${r.so_tai_lieu} tài liệu. `+(r.ma_truy_van?`Truy vấn mẫu ${r.ma_truy_van}, tài liệu có nhãn liên quan: ${r.nhan.join(', ')}.`:r.ma_trung.length?`Có ${r.ma_trung.length} truy vấn mẫu cùng nội dung nhưng khác nhãn. Chọn một mã để xem hạng của tài liệu có nhãn.`:'Truy vấn mới, chưa có nhãn liên quan.'));
+ $('chon').replaceChildren(...r.ma_trung.map(x=>{const b=el('button',0,`Mã ${x.id}`);b.type='button';b.onclick=()=>{datMa(x.id);$('f').requestSubmit()};return b}));
+ const h=r.ket_qua.map(k=>Object.fromEntries(k.danh_sach.map(d=>[d.ma,d.hang])));
+ r.ket_qua.forEach((k,i)=>{const c=el('div');c.append(el('h2',0,k.ten));const p=el('div','phu');
+  p.append(el('div',0,k.nguon+(k.ms!=null?` · ${k.ms} ms`:'')+(k.danh_sach.length&&r.ma_truy_van?` · hạng của tài liệu có nhãn: ${k.hang_nhan??'ngoài 100'}`:'')));
+  p.append(el('div',0,`MRR@10 của cấu hình trên cả bộ (${k.id==='rc'?'đợt bổ sung':'đợt chính'}): ${k.mrr_bo.toFixed(2)}%`));
+  if(k.truy_van_dung&&k.truy_van_dung!==r.truy_van)p.append(el('div',0,'Truy vấn sau viết lại: '+k.truy_van_dung));
+  if(k.canh_bao)p.append(el('div','cb',k.canh_bao));c.append(p);const o=el('ol');
+  k.danh_sach.forEach(d=>{const l=el('li',d.dung?'dung':''),t=el('div','dau');t.append(el('b',0,d.hang),el('span',0,d.ma));
+   if(d.dung)t.append(el('span',0,'có nhãn liên quan'));
+   if(r.ket_qua[1-i]?.danh_sach.length)t.append(el('span','ch',h[1-i][d.ma]?`bên kia: hạng ${h[1-i][d.ma]}`:'bên kia: ngoài top 10'));
+   if(d.diem!=null)t.append(el('span','d',d.diem.toFixed(4)));
+   const x=el('details');x.append(el('summary',0,d.van_ban.slice(0,220)),el('p',0,d.van_ban));l.append(t,x);if(d.doan_trich){const t=el('p','tr',(k.id==='rc'?'Đoạn cắt':'Đoạn trích')+' khớp nhất: '+d.doan_trich);t.title=d.doan_trich;l.append(t)};o.append(l)});
+  c.append(o);$('kq').append(c)})}
+(async()=>{const r=await lay('/api/bo');$('bo').replaceChildren(...r.bo.map(b=>el('option',0,b)));
+ for(const s of ['a','b'])$(s).replaceChildren(...r.phuong_phap.map(p=>{const o=el('option',0,p.ten+(p.truc_tiep?'':' (đã lưu)'));o.value=p.id;return o}));
+ $('a').value='e5-bm25';$('b').value='re';const u=new URLSearchParams(location.search);if(u.get('bo'))$('bo').value=u.get('bo');await mau();
+ if(u.get('a'))$('a').value=u.get('a');if(u.get('b'))$('b').value=u.get('b');
+ if(u.get('q')){datMa(u.get('ma'),u.get('q'));$('f').requestSubmit()}})();
+</script></body></html>

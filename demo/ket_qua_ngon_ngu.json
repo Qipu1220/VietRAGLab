@@ -1,0 +1,72 @@
+{
+ "CSConDa": {
+  "ban_ghi": 3755,
+  "khong_dau_viet": 12,
+  "ty_le": 0.3195739014647137,
+  "hu_tu_anh": 12,
+  "ty_le_anh": 0.3195739014647137
+ },
+ "EduCoQA": {
+  "ban_ghi": 1350,
+  "khong_dau_viet": 3,
+  "ty_le": 0.2222222222222222,
+  "hu_tu_anh": 11,
+  "ty_le_anh": 0.8148148148148148
+ },
+ "VlogQA": {
+  "ban_ghi": 6515,
+  "khong_dau_viet": 386,
+  "ty_le": 5.9247889485802,
+  "hu_tu_anh": 959,
+  "ty_le_anh": 14.719877206446661
+ },
+ "ViRe4MRC": {
+  "ban_ghi": 4364,
+  "khong_dau_viet": 67,
+  "ty_le": 1.535288725939505,
+  "hu_tu_anh": 68,
+  "ty_le_anh": 1.5582034830430798
+ },
+ "ViRHE4QA": {
+  "ban_ghi": 1360,
+  "khong_dau_viet": 1,
+  "ty_le": 0.07352941176470588,
+  "hu_tu_anh": 3,
+  "ty_le_anh": 0.22058823529411764
+ },
+ "ALQAC": {
+  "ban_ghi": 947,
+  "khong_dau_viet": 10,
+  "ty_le": 1.0559662090813093,
+  "hu_tu_anh": 11,
+  "ty_le_anh": 1.1615628299894403
+ },
+ "ZaloLegalQA": {
+  "ban_ghi": 5181,
+  "khong_dau_viet": 21,
+  "ty_le": 0.4053271569195136,
+  "hu_tu_anh": 30,
+  "ty_le_anh": 0.5790387955993052
+ },
+ "ViNewsQA": {
+  "ban_ghi": 11576,
+  "khong_dau_viet": 136,
+  "ty_le": 1.1748445058742225,
+  "hu_tu_anh": 169,
+  "ty_le_anh": 1.4599170697995854
+ },
+ "ViMedAQA": {
+  "ban_ghi": 4188,
+  "khong_dau_viet": 2,
+  "ty_le": 0.04775549188156638,
+  "hu_tu_anh": 2,
+  "ty_le_anh": 0.04775549188156638
+ },
+ "UIT-ViQuAD": {
+  "ban_ghi": 5492,
+  "khong_dau_viet": 45,
+  "ty_le": 0.8193736343772761,
+  "hu_tu_anh": 48,
+  "ty_le_anh": 0.8739985433357611
+ }
+}

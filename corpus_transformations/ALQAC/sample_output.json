@@ -1,0 +1,47 @@
+{
+  "source_id": "ALQAC_row_244",
+  "article_title": "Tội làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán",
+  "raw_context": "Tội làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán\n1. Người nào làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán thu lợi bất chính từ 1.000.000.000 đồng đến dưới 2.000.000.000 đồng hoặc gây thiệt hại cho nhà đầu tư từ 1.500.000.000 đồng đến dưới 3.000.000.000 đồng, thì bị phạt tiền từ 500.000.000 đồng đến 2.000.000.000 đồng hoặc phạt tù từ 06 tháng đến 03 năm.\n2. Phạm tội thuộc một trong các trường hợp sau đây, thì bị phạt tiền từ 2.000.000.000 đồng đến 5.000.000.000 đồng hoặc phạt tù từ 02 năm đến 07 năm:\na) Thu lợi bất chính 2.000.000.000 đồng trở lên;\nb) Gây thiệt hại cho nhà đầu tư 3.000.000.000 đồng trở lên;\nc) Có tổ chức;\nd) Tái phạm nguy hiểm.\n3. Người phạm tội còn có thể bị phạt tiền từ 50.000.000 đồng đến 250.000.000 đồng, cấm đảm nhiệm chức vụ, cấm hành nghề hoặc làm công việc nhất định từ 01 năm đến 05 năm.",
+  "extracted_representation": {
+    "source_id": "ALQAC_row_244",
+    "legal_domain": "Luật Hình sự / Chứng khoán",
+    "article_title": "Tội làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán",
+    "retrieval_units": [
+      {
+        "clause_id": "Khoản 1",
+        "legal_subject": "Người làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán",
+        "condition_trigger": "Thu lợi bất chính từ 1.000.000.000 đồng đến dưới 2.000.000.000 đồng hoặc gây thiệt hại cho nhà đầu tư từ 1.500.000.000 đồng đến dưới 3.000.000.000 đồng",
+        "legal_consequence": "Phạt tiền từ 500.000.000 đồng đến 2.000.000.000 đồng hoặc phạt tù từ 06 tháng đến 03 năm",
+        "normative_proposition": "Người làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán thu lợi bất chính từ 1 tỷ đến dưới 2 tỷ đồng hoặc gây thiệt hại cho nhà đầu tư từ 1,5 tỷ đến dưới 3 tỷ đồng thì bị phạt tiền từ 500 triệu đến 2 tỷ đồng hoặc phạt tù từ 06 tháng đến 03 năm.",
+        "exceptions": "",
+        "anchor_questions": [
+          "Hành vi làm giả tài liệu chào bán chứng khoán thu lợi từ 1 tỷ đến dưới 2 tỷ bị xử lý thế nào?",
+          "Mức phạt tù khi làm giả hồ sơ niêm yết chứng khoán gây thiệt hại trên 1,5 tỷ đồng là bao nhiêu?",
+          "Làm giả hồ sơ chứng khoán ở khung hình phạt thứ nhất bị phạt tiền tối đa bao nhiêu?"
+        ]
+      },
+      {
+        "clause_id": "Khoản 2",
+        "legal_subject": "Người làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán",
+        "condition_trigger": "Thu lợi bất chính từ 2.000.000.000 đồng trở lên, gây thiệt hại cho nhà đầu tư từ 3.000.000.000 đồng trở lên, có tổ chức hoặc tái phạm nguy hiểm",
+        "legal_consequence": "Phạt tiền từ 2.000.000.000 đồng đến 5.000.000.000 đồng hoặc phạt tù từ 02 năm đến 07 năm",
+        "normative_proposition": "Người làm giả tài liệu trong hồ sơ chào bán, niêm yết chứng khoán thuộc trường hợp thu lợi bất chính từ 2 tỷ đồng trở lên, gây thiệt hại từ 3 tỷ đồng trở lên, có tổ chức hoặc tái phạm nguy hiểm thì bị phạt tiền từ 2 tỷ đến 5 tỷ đồng hoặc phạt tù từ 02 năm đến 07 năm.",
+        "exceptions": "",
+        "anchor_questions": [
+          "Làm giả tài liệu chào bán chứng khoán thu lợi từ 2 tỷ đồng trở lên thì bị phạt tù từ mấy năm đến mấy năm?",
+          "Hành vi làm giả hồ sơ chứng khoán có tổ chức hoặc tái phạm nguy hiểm bị phạt tiền bao nhiêu?",
+          "Khung hình phạt tù cao nhất đối với tội làm giả tài liệu niêm yết chứng khoán tại Khoản 2 là bao lâu?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "100% exact numerical thresholds (1 tỷ, 2 tỷ, 3 tỷ, 5 tỷ), exact penalty spans (6 tháng-3 năm, 2-7 năm), aggravating circumstances (có tổ chức, tái phạm nguy hiểm).",
+    "what_was_lost": "Boilerplate clause transitional phrasing; Clause 3 administrative ban was kept separate from principal penal clauses.",
+    "what_was_hallucinated": "None. All numbers, conditions, and penalties are exact verbatim citations.",
+    "what_became_ambiguous": "None. Each clause explicitly re-binds the legal subject and offense name.",
+    "what_became_too_fragmented": "Optimal level: Clause 1 and Clause 2 have distinctly different penalties and must not be mixed.",
+    "what_remained_unnecessarily_verbose": "None.",
+    "verdict": "STABLE & HIGH-FIDELITY"
+  }
+}

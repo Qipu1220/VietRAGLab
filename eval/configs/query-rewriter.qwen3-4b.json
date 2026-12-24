@@ -1,0 +1,12 @@
+{
+  "provider": "huggingface-transformers",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "device": "cpu",
+  "dtype": "float32",
+  "threads": 8,
+  "max_input_tokens": 4096,
+  "max_new_tokens": 256,
+  "do_sample": false,
+  "batch_size": 1
+}

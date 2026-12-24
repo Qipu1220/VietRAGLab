@@ -1,0 +1,76 @@
+{
+  "EduCoQA": {
+    "prepared_dataset": "/absolute/path/to/frozen/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "REPLACE_WITH_VERIFIED_HASH",
+      "corpus_sha256": "REPLACE_WITH_VERIFIED_HASH"
+    },
+    "scope": {
+      "queries": "full",
+      "corpus": "full",
+      "sample_seed": 42,
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "/absolute/path/to/shared/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "/absolute/path/to/e5-raw",
+        "extraction": "/absolute/path/to/e5-extraction",
+        "anchors": "/absolute/path/to/e5-anchors"
+      },
+      "openai": {
+        "raw": "/absolute/path/to/openai-raw",
+        "extraction": "/absolute/path/to/openai-extraction",
+        "anchors": "/absolute/path/to/openai-anchors"
+      },
+      "aiteamvn": {
+        "raw": "/absolute/path/to/aiteamvn-raw",
+        "extraction": "/absolute/path/to/aiteamvn-extraction",
+        "anchors": "/absolute/path/to/aiteamvn-anchors"
+      },
+      "jina": {
+        "raw": "/absolute/path/to/jina-raw",
+        "extraction": "/absolute/path/to/jina-extraction",
+        "anchors": "/absolute/path/to/jina-anchors"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "/absolute/path/to/e5-original-query-cache.npy",
+          "metadata": "/absolute/path/to/e5-original-query-cache.json"
+        },
+        "openai": {
+          "vectors": "/absolute/path/to/openai-original-query-cache.npy",
+          "metadata": "/absolute/path/to/openai-original-query-cache.json"
+        },
+        "aiteamvn": {
+          "vectors": "/absolute/path/to/aiteamvn-original-query-cache.npy",
+          "metadata": "/absolute/path/to/aiteamvn-original-query-cache.json"
+        },
+        "jina": {
+          "vectors": "/absolute/path/to/jina-original-query-cache.npy",
+          "metadata": "/absolute/path/to/jina-original-query-cache.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "/absolute/path/to/e5-reformulated-query-cache.npy",
+          "metadata": "/absolute/path/to/e5-reformulated-query-cache.json"
+        },
+        "openai": {
+          "vectors": "/absolute/path/to/openai-reformulated-query-cache.npy",
+          "metadata": "/absolute/path/to/openai-reformulated-query-cache.json"
+        },
+        "aiteamvn": {
+          "vectors": "/absolute/path/to/aiteamvn-reformulated-query-cache.npy",
+          "metadata": "/absolute/path/to/aiteamvn-reformulated-query-cache.json"
+        },
+        "jina": {
+          "vectors": "/absolute/path/to/jina-reformulated-query-cache.npy",
+          "metadata": "/absolute/path/to/jina-reformulated-query-cache.json"
+        }
+      }
+    }
+  }
+}

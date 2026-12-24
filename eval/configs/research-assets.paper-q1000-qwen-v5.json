@@ -1,0 +1,2057 @@
+{
+  "CSConDa": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "a7fea70ffa0af5e8810d98e1adcf625365599d04eaf5efb2637f0810064c0230",
+      "corpus_sha256": "bc1299c6402beed40ff000e8eac2c2bc348ce9f7db6d0c760348ef01e247195c"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/indexes/jina-anchors-audited-v2"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/query-vectors/original-jina.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/CSConDa/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  },
+  "EduCoQA": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "4a629cc37a4f3412ac3aa62343c81d34a143416e4018341290d9df8abff5819e",
+      "corpus_sha256": "93b7873cc968f3c77d532a8a9865bc11a393d2d648f280068c2750b0b470e1ae"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/jina-anchors-audited-v2"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/query-vectors/original-jina.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  },
+  "VlogQA": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "189715a7a0f47f645ad098e034f9db284dd42b237cc89d70a7efdc1062a47a95",
+      "corpus_sha256": "891b227e1ebb17b17b8678df106afbae719a8f7ab8c0bdfac8fc0b087459ab35"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/jina-anchors-audited-v2"
+      },
+      "snowflake": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/indexes/snowflake-raw"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-jina.json"
+        },
+        "snowflake": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-snowflake.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/query-vectors/original-snowflake.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/VlogQA/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "snowflake": {
+        "preset": "custom",
+        "backend": "sentence-transformers",
+        "model_id": "Snowflake/snowflake-arctic-embed-l-v2.0",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  },
+  "ViRe4MRC": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "1b437c5fcc16ab1de32c978dadab0c9bf1b93868ff6986d8aa38c1ada5450c15",
+      "corpus_sha256": "90b5a07b40e92103c2d6213f0e3bfc0caa9605b1479ca83c9bf42bb72e6f764e"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/jina-anchors-audited-v2"
+      },
+      "bge-m3": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/indexes/bge-m3-raw"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-jina.json"
+        },
+        "bge-m3": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-bge-m3.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/query-vectors/original-bge-m3.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRe4MRC/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "bge-m3": {
+        "preset": "custom",
+        "backend": "sentence-transformers",
+        "model_id": "BAAI/bge-m3",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  },
+  "ViRHE4QA": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "575f65237fc4d12eb14fb32a3e84188075d224bb207c3542d171434b0e64c61a",
+      "corpus_sha256": "c67ef83c869f08557796a14814c2687a7ff1427e37ee2ae131098cf91a404b0f"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/indexes/jina-anchors-audited-v2"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/query-vectors/original-jina.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViRHE4QA/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  },
+  "ALQAC": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "569ee63ace9f7ed0617a772a0538ca1d595c6700eae7deba78d4de66aa098ec8",
+      "corpus_sha256": "962f17b9f12f0aa2efe2712a5babd62955a6e987290d0a96658cc243e9d98022"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/jina-anchors-audited-v2"
+      },
+      "bge-m3": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/bge-m3-raw"
+      },
+      "embeddinggemma": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/indexes/embeddinggemma-raw"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-jina.json"
+        },
+        "bge-m3": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-bge-m3.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-bge-m3.json"
+        },
+        "embeddinggemma": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-embeddinggemma.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/query-vectors/original-embeddinggemma.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ALQAC/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "bge-m3": {
+        "preset": "custom",
+        "backend": "sentence-transformers",
+        "model_id": "BAAI/bge-m3",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "embeddinggemma": {
+        "preset": "custom",
+        "backend": "sentence-transformers",
+        "model_id": "google/EmbeddingGemma-300m",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  },
+  "ZaloLegalQA": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "87e602dc68247d473be342f9a14ac930dd5afd6e91053d822d0941268570dfa0",
+      "corpus_sha256": "a23df392397ad2fae5e5f26f180a47e020ec50878ee5b4c96d1011b7d0580a0a"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/indexes/jina-anchors-audited-v2"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/query-vectors/original-jina.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ZaloLegalQA/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  },
+  "ViNewsQA": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "6e5c51e47ed2a35f3f9a5e6c28b1c7917b9f0f200f310fc9f53c691ab970139d",
+      "corpus_sha256": "159169065ae99d54cb96a2bbe5b2cd511ede2a1a37006495593d3953541a8d49"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/indexes/jina-anchors-audited-v2"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/query-vectors/original-jina.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViNewsQA/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  },
+  "ViMedAQA": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "f36a4416326f46c20e3a029b20347eca9e7bf456862c49fb0b05d3266be28a55",
+      "corpus_sha256": "0f66f386f3c959e9d242c65e59fb2c0e296b27888800e6c5bfe5bfcacc89a61b"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/jina-anchors-audited-v2"
+      },
+      "embeddinggemma": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/indexes/embeddinggemma-raw"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-jina.json"
+        },
+        "embeddinggemma": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-embeddinggemma.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/query-vectors/original-embeddinggemma.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/ViMedAQA/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "embeddinggemma": {
+        "preset": "custom",
+        "backend": "sentence-transformers",
+        "model_id": "google/EmbeddingGemma-300m",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  },
+  "UIT-ViQuAD": {
+    "prepared_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/dataset.json.gz",
+    "dataset_identity": {
+      "dataset_sha256": "8f49772f516c89ad18392e303dcff4e58627b1d63c94d0af404bfe004080b640",
+      "corpus_sha256": "91e7542758ae385cbcaf749de8b2465c604e1f253d24c89b940ebc2553182ae4"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/qwen-query-9b496dc549240dd8/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/e5-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/e5-anchors-audited-v2"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/openai-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/openai-anchors-audited-v2"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/aiteamvn-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/aiteamvn-anchors-audited-v2"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/jina-extraction-audited-v2",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/indexes/jina-anchors-audited-v2"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/query-vectors/original-jina.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/qwen-query-9b496dc549240dd8/e5.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/qwen-query-9b496dc549240dd8/e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/qwen-query-9b496dc549240dd8/openai.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/qwen-query-9b496dc549240dd8/openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/qwen-query-9b496dc549240dd8/aiteamvn.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/qwen-query-9b496dc549240dd8/aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/qwen-query-9b496dc549240dd8/jina.npy",
+          "metadata": "eval/outputs/paper-q1000-seed42-2026-10-10/UIT-ViQuAD/assets/qwen-query-9b496dc549240dd8/jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "factual-guards-v1",
+      "audit_version": "source-entailment-audit-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    }
+  }
+}

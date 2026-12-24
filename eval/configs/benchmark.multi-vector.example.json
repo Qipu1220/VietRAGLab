@@ -1,0 +1,104 @@
+{
+  "output_root": "eval/outputs/benchmark-multi-vector",
+  "query_mode": "original",
+  "elasticsearch": {
+    "url": "http://elasticsearch:9200",
+    "api_key_env": "ELASTICSEARCH_API_KEY",
+    "env_file": ".env",
+    "index_prefix": "vietraglab-multi",
+    "bm25_k1": 1.5,
+    "bm25_b": 0.75,
+    "bm25_backend": "elasticsearch"
+  },
+  "embedding": {
+    "cache_dir": ".cache/vietraglab/embeddings",
+    "openai_api_key_env": "OPENAI_API_KEY",
+    "max_input_tokens": 8192,
+    "long_input_strategy": "error",
+    "max_batch_tokens": 300000,
+    "max_retries": 3
+  },
+  "reformulation": {
+    "model_env": "OPENAI_LLM_MODEL",
+    "api_key_env": "OPENAI_API_KEY",
+    "env_file": ".env",
+    "cache_dir": ".cache/vietraglab/query-reformulations"
+  },
+  "retrieval": {
+    "alpha": 0.7,
+    "beta": 0.5,
+    "candidate_k": 100,
+    "ks": "1,10,20,100",
+    "batch_size": 64
+  },
+  "bootstrap": {
+    "samples": 10000,
+    "seed": 42
+  },
+  "reranking": {
+    "top_k": 50,
+    "ks": "1,10,20,100",
+    "window_words": 0,
+    "window_overlap": 64,
+    "max_windows": 8,
+    "bootstrap_samples": 10000,
+    "seed": 42
+  },
+  "rerankers": [
+    {
+      "name": "cohere",
+      "backend": "cohere",
+      "model": "rerank-v4.0-pro",
+      "api_keys_file": "secrets/cohere.txt"
+    },
+    {
+      "name": "nemotron_rerank_1b",
+      "backend": "nemotron",
+      "model": "nvidia/llama-nemotron-rerank-1b-v2",
+      "dtype": "auto",
+      "batch_size": 8,
+      "max_length": 8192
+    },
+    {
+      "name": "qwen3_reranker_0_6b",
+      "backend": "qwen3",
+      "model": "Qwen/Qwen3-Reranker-0.6B",
+      "dtype": "auto",
+      "batch_size": 8,
+      "max_length": 8192,
+      "instruction": "Given a web search query, retrieve relevant passages that answer the query"
+    }
+  ],
+  "datasets": [
+    {
+      "name": "csconda",
+      "csv": "eval/datasets/CSConDa.csv",
+      "max_queries": 1000,
+      "prefer_unique_docs": true,
+      "sample_seed": 42
+    }
+  ],
+  "indexes": {
+    "e5": {
+      "model": "intfloat/multilingual-e5-large",
+      "dense_backend": "sentence-transformers",
+      "document_prefix": "passage: ",
+      "query_prefix": "query: "
+    },
+    "openai": {
+      "model_env": "OPENAI_EMBEDDING_MODEL",
+      "dense_backend": "openai",
+      "document_prefix": "",
+      "query_prefix": ""
+    }
+  },
+  "runs": [
+    {"name": "bm25", "method": "bm25", "index": "e5"},
+    {"name": "e5-dense", "method": "dense", "index": "e5"},
+    {"name": "e5-hybrid", "method": "hybrid", "index": "e5"},
+    {"name": "openai-dense", "method": "dense", "index": "openai"},
+    {"name": "openai-hybrid", "method": "hybrid", "index": "openai"},
+    {"name": "multi-dense", "method": "multi-dense", "index": "e5", "secondary_index": "openai"},
+    {"name": "multi-hybrid", "method": "multi-hybrid", "index": "e5", "secondary_index": "openai"}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "source_id": "ViMedAQA_row_50",
+  "medical_entity": "Bệnh Parkinson",
+  "raw_context": "Là những triệu chứng ảnh hưởng đến chức năng vận động của cơ thể. Đây là những triệu chứng rõ ràng nhất của bệnh Parkinson. Các triệu chứng vận động chính của bệnh là run, chậm vận động, cứng khớp và cân bằng kém (mất ổn định tư thế). Ở giai đoạn đầu, những triệu chứng này thường nhẹ. Trong giai đoạn trễ của bệnh Parkinson, người bệnh mất đi khả năng giữ thăng bằng, cứng khớp nghiêm trọng và rất dễ dàng té ngã khi đi lại.",
+  "extracted_representation": {
+    "source_id": "ViMedAQA_row_50",
+    "medical_entity": "Bệnh Parkinson",
+    "clinical_units": [
+      {
+        "clinical_facet": "symptom_progression",
+        "stage_or_condition": "giai đoạn trễ (tiến triển nặng)",
+        "atomic_proposition": "Trong giai đoạn trễ của bệnh Parkinson, người bệnh bị mất hoàn toàn khả năng giữ thăng bằng (mất ổn định tư thế), cứng khớp nghiêm trọng và rất dễ dàng bị té ngã khi đi lại.",
+        "anchor_questions": [
+          "Cùng cứng khớp điển hình, người bệnh có thể gặp những khó khăn thế nào về đi lại trong giai đoạn trễ của bệnh Parkinson?",
+          "Người mắc bệnh Parkinson giai đoạn muộn có nguy cơ té ngã ra sao?",
+          "Biểu hiện rối loạn vận động và thăng bằng ở giai đoạn trễ của Parkinson là gì?"
+        ]
+      },
+      {
+        "clinical_facet": "symptom_progression",
+        "stage_or_condition": "giai đoạn đầu (khởi phát)",
+        "atomic_proposition": "Ở giai đoạn đầu của bệnh Parkinson, các triệu chứng vận động thường nhẹ, bao gồm run nhẹ, cử động chậm dần và cứng khớp mức độ nhẹ.",
+        "anchor_questions": [
+          "Dấu hiệu vận động giai đoạn đầu của bệnh Parkinson biểu hiện thế nào?",
+          "Các triệu chứng sớm của bệnh Parkinson có nghiêm trọng không?",
+          "Bệnh Parkinson khởi phát với những dấu hiệu vận động nào?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "Decoupled early vs late stages, retained symptom qualifiers (mất thăng bằng, cứng khớp, té ngã).",
+    "what_was_lost": "Conversational framing ('Là những triệu chứng ảnh hưởng đến...').",
+    "what_was_hallucinated": "None.",
+    "what_became_ambiguous": "None. Stage isolation eliminates cross-stage retrieval interference.",
+    "what_became_too_fragmented": "Two distinct clinical stage units.",
+    "what_remained_unnecessarily_verbose": "None.",
+    "verdict": "STABLE & PREVENTS STAGE CONFUSION"
+  }
+}

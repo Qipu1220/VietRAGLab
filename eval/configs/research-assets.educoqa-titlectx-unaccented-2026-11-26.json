@@ -1,0 +1,217 @@
+{
+  "EduCoQA": {
+    "prepared_dataset": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/dataset.json.gz",
+    "dataset_identity": {
+      "corpus_sha256": "93b7873cc968f3c77d532a8a9865bc11a393d2d648f280068c2750b0b470e1ae",
+      "dataset_sha256": "9a5f69c3b37fb20beec0e9ebf5f66083a1ac5bc8321a49dbc7a2e1551939e6a9"
+    },
+    "scope": {
+      "queries": "sampled-pairs",
+      "corpus": "sampled-pairs",
+      "max_pairs": 1000,
+      "sample_seed": 42,
+      "prefer_unique": true,
+      "dedup": true,
+      "upstream_commit": "3b2b81b9ebf70556d432c4e48a92c49f0afaace8",
+      "paper_sample_identity_verified": false
+    },
+    "reformulations": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query_reformulations.json",
+    "indexes": {
+      "e5": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/e5-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/e5-extraction-model-output-v8-titlectx-v1",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/e5-anchors-model-output-v8-titlectx-v1"
+      },
+      "openai": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/openai-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/openai-extraction-model-output-v8-titlectx-v1",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/openai-anchors-model-output-v8-titlectx-v1"
+      },
+      "aiteamvn": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/aiteamvn-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/aiteamvn-extraction-model-output-v8-titlectx-v1",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/aiteamvn-anchors-model-output-v8-titlectx-v1"
+      },
+      "jina": {
+        "raw": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/indexes/jina-raw",
+        "extraction": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/jina-extraction-model-output-v8-titlectx-v1",
+        "anchors": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/jina-anchors-model-output-v8-titlectx-v1"
+      }
+    },
+    "query_vectors": {
+      "original": {
+        "e5": {
+          "vectors": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/original-e5.npy",
+          "metadata": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/original-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/original-openai.npy",
+          "metadata": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/original-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/original-aiteamvn.npy",
+          "metadata": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/original-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/original-jina.npy",
+          "metadata": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/original-jina.json"
+        }
+      },
+      "reformulated": {
+        "e5": {
+          "vectors": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/reformulated-e5.npy",
+          "metadata": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/reformulated-e5.json"
+        },
+        "openai": {
+          "vectors": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/reformulated-openai.npy",
+          "metadata": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/reformulated-openai.json"
+        },
+        "aiteamvn": {
+          "vectors": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/reformulated-aiteamvn.npy",
+          "metadata": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/reformulated-aiteamvn.json"
+        },
+        "jina": {
+          "vectors": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/reformulated-jina.npy",
+          "metadata": "eval/outputs/pyvi-unaccented-q1000-seed42-2026-11-12/EduCoQA/query-vectors/reformulated-jina.json"
+        }
+      }
+    },
+    "required_transform_validation": {
+      "factual_validation_version": "model-output-observational-v1",
+      "audit_version": "model-output-observational-v1",
+      "corpus_output_policy": "model-output-observational-v1"
+    },
+    "query_encoding_contracts": {
+      "e5": {
+        "preset": "e5",
+        "backend": "sentence-transformers",
+        "model_id": "intfloat/multilingual-e5-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": null,
+        "normalize": true,
+        "query_prefix": "query: ",
+        "document_prefix": "passage: ",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": null,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "openai": {
+        "preset": "openai",
+        "backend": "openai",
+        "model_id": "text-embedding-3-large",
+        "revision": null,
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 3072,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 8192,
+        "model_max_length": null,
+        "long_input_strategy": "right_truncate"
+      },
+      "aiteamvn": {
+        "preset": "aiteamvn",
+        "backend": "sentence-transformers",
+        "model_id": "AITeamVN/Vietnamese_Embedding_v2",
+        "revision": "18b44161e041bf1d3a333ab5144b5b7b93f914d2",
+        "code_repository": null,
+        "code_revision": null,
+        "trust_remote_code": false,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": null,
+        "document_task": null,
+        "query_prompt_name": null,
+        "document_prompt_name": null,
+        "max_length": 2048,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      },
+      "jina": {
+        "preset": "jina",
+        "backend": "sentence-transformers",
+        "model_id": "jinaai/jina-embeddings-v3",
+        "revision": "ab036b023d30b4d1138c4c3bfa9f0c445ab455d6",
+        "code_repository": "jinaai/xlm-roberta-flash-implementation",
+        "code_revision": "bd55a5ec8e6c0fb1d6c26efb4b6a4a74ce8a88d3",
+        "trust_remote_code": true,
+        "dimension": 1024,
+        "normalize": true,
+        "query_prefix": "",
+        "document_prefix": "",
+        "query_task": "retrieval.query",
+        "document_task": "retrieval.passage",
+        "query_prompt_name": "retrieval.query",
+        "document_prompt_name": "retrieval.passage",
+        "max_length": 8192,
+        "model_max_length": 8192,
+        "long_input_strategy": "right_truncate"
+      }
+    },
+    "query_rewriter_contract": {
+      "provider": "huggingface-transformers",
+      "model": "Qwen/Qwen3-4B-Instruct-2507",
+      "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "max_input_tokens": 4096,
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "batch_size": 1,
+      "prompt_version": "vietnamese-query-qwen-digits-v1",
+      "prompt_sha256": "7d6144acffa3d3807f0c8cd54696d2a2505b819c981954e163a1d77230a092db",
+      "implementation_sha256": "a35f46a944b53d05d709648f4372a1747210a9acd08954842853686a98ae4d4e",
+      "numeric_postprocessing": {
+        "version": "source-aligned-cardinals-ordinals-v2",
+        "source_sha256": "7110fb048ca51c1dd5d7c20e75dbca84fe9aa8bbff83715312848218a4649469",
+        "scope": "equivalent 1-10 cardinal/ordinal in source-aligned contexts; preserve original spelling; no partial compound repair"
+      },
+      "torch_version": "2.7.1+cpu",
+      "transformers_version": "4.53.3",
+      "timer_boundary": "all query attempts, correction feedback, tokenization, CPU generate, decode, source-aligned numeric formatting and validation; excludes model load and persistence",
+      "warmup_requests": 1,
+      "concurrency": 1,
+      "retry_policy": "at most two Qwen corrections with validation feedback; no GPT or original-query fallback",
+      "quality_failure_policy": "accept-last-schema-valid-candidate-after-three-attempts-v1",
+      "failure_policy": "quality disagreements become warnings after three attempts; only absence of usable query text blocks the dataset"
+    },
+    "corpus_output_policy": "model-output-observational-v1",
+    "transformation_directory": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/assets/transform-model-output-v8-titlectx-v1",
+    "query_perturbation": {
+      "package": "pyvi",
+      "version": "0.1.1",
+      "function": "pyvi.ViUtils.remove_accents",
+      "function_sha256": "5eb79b183a88fb8ae320138ca2cb163432e4c2d04cf3de95bb2ebb28de6e6f75",
+      "decode": "ascii",
+      "stage": "input-before-Qwen",
+      "strip_rewritten_query": false,
+      "source_dataset": "eval/outputs/paper-q1000-seed42-2026-10-10/EduCoQA/dataset.json.gz",
+      "source_dataset_sha256": "015e5646f4fbb77f963f0ddb606a330ac4732a164fada7919a3d2e4ec6794f9c",
+      "source_identity": {
+        "dataset_sha256": "4a629cc37a4f3412ac3aa62343c81d34a143416e4018341290d9df8abff5819e",
+        "corpus_sha256": "93b7873cc968f3c77d532a8a9865bc11a393d2d648f280068c2750b0b470e1ae"
+      },
+      "derived_identity": {
+        "corpus_sha256": "93b7873cc968f3c77d532a8a9865bc11a393d2d648f280068c2750b0b470e1ae",
+        "dataset_sha256": "9a5f69c3b37fb20beec0e9ebf5f66083a1ac5bc8321a49dbc7a2e1551939e6a9"
+      },
+      "qids_qrels_corpus_unchanged": true
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ViHERMES_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "issuing_authority": {
+      "type": "string"
+    },
+    "document_title": {
+      "type": "string"
+    },
+    "administrative_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "directive_title": {
+            "type": "string"
+          },
+          "action_or_decision": {
+            "type": "string"
+          },
+          "identifiers_and_codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "contextualized_text": {
+            "type": "string"
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "directive_title",
+          "action_or_decision",
+          "contextualized_text",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "administrative_units"
+  ]
+}

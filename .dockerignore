@@ -1,0 +1,23 @@
+# Allowlist: data, credentials, git history and generated runs never enter the image.
+**
+!Dockerfile
+!pyproject.toml
+!README.md
+!LICENSE
+!uv.lock
+!src/
+!src/**
+!tests/
+!tests/**
+!eval/
+!eval/scripts/
+!eval/scripts/**
+!eval/configs/
+!eval/configs/**
+!docker/
+!docker/wheels/
+!docker/wheels/.gitkeep
+!docker/wheels/*.whl
+**/__pycache__/
+**/*.pyc
+**/*.pyo

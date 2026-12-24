@@ -1,0 +1,296 @@
+{
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 42
+  },
+  "groups": {
+    "accented": {
+      "p3-e5-openai-aiteamvn-jina-extraction-anchors-reformulated-bm25": {
+        "new_attempt": "eval/outputs/experiments/educoqa-titlectx-2026-11-26/campaigns/educoqa-titlectx-accented-2026-11-26/datasets/EduCoQA/combinations/p3-e5-openai-aiteamvn-jina-extraction-anchors-reformulated-bm25/attempt-0001",
+        "v8_attempt": "eval/outputs/campaigns/retrieval-ablation-paper-q1000-2026-10-16-v15-model-output-quality/datasets/EduCoQA/combinations/p3-e5-openai-aiteamvn-jina-extraction-anchors-reformulated-bm25/attempt-0001",
+        "checks": {
+          "qids_equal": true,
+          "questions_equal": true,
+          "original_questions_equal": true,
+          "original_questions_populated": true,
+          "gold_equal": true,
+          "doc_ids_equal": true,
+          "dataset_identity_equal": true,
+          "query_mode": "reformulated",
+          "query_reformulation_nonempty": true,
+          "query_reformulation_equal": true,
+          "candidate_k": 100,
+          "vector_search_backend": "numpy",
+          "exact": true
+        },
+        "metrics": {
+          "P@1": {
+            "v8": 0.1898238747553816,
+            "titlectx": 0.22504892367906065,
+            "delta": 0.03522504892367906,
+            "ci95": [
+              0.009784735812133072,
+              0.060665362035225046
+            ],
+            "p_two_sided": 0.008
+          },
+          "R@10": {
+            "v8": 0.5772994129158513,
+            "titlectx": 0.598825831702544,
+            "delta": 0.021526418786692758,
+            "ci95": [
+              0.0,
+              0.043052837573385516
+            ],
+            "p_two_sided": 0.0644
+          },
+          "MRR@10": {
+            "v8": 0.3013745224117044,
+            "titlectx": 0.33585795048613054,
+            "delta": 0.03448342807442612,
+            "ci95": [
+              0.017808782188674557,
+              0.05189041484173579
+            ],
+            "p_two_sided": 0.0
+          },
+          "nDCG@10": {
+            "v8": 0.3668034249618714,
+            "titlectx": 0.3984517673968707,
+            "delta": 0.03164834243499935,
+            "ci95": [
+              0.01687300893092453,
+              0.04669355271188348
+            ],
+            "p_two_sided": 0.0
+          },
+          "R@20": {
+            "v8": 0.6692759295499021,
+            "titlectx": 0.6986301369863014,
+            "delta": 0.029354207436399216,
+            "ci95": [
+              0.011741682974559686,
+              0.046966731898238745
+            ],
+            "p_two_sided": 0.0006
+          }
+        }
+      },
+      "p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25": {
+        "new_attempt": "eval/outputs/experiments/educoqa-titlectx-2026-11-26/campaigns/educoqa-titlectx-accented-2026-11-26/datasets/EduCoQA/combinations/p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25/attempt-0001",
+        "v8_attempt": "eval/outputs/campaigns/retrieval-ablation-paper-q1000-2026-10-16-v15-model-output-quality/datasets/EduCoQA/combinations/p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25/attempt-0001",
+        "checks": {
+          "qids_equal": true,
+          "questions_equal": true,
+          "original_questions_equal": true,
+          "original_questions_populated": true,
+          "gold_equal": true,
+          "doc_ids_equal": true,
+          "dataset_identity_equal": true,
+          "query_mode": "reformulated",
+          "query_reformulation_nonempty": true,
+          "query_reformulation_equal": true,
+          "candidate_k": 100,
+          "vector_search_backend": "numpy",
+          "exact": true
+        },
+        "metrics": {
+          "P@1": {
+            "v8": 0.22700587084148727,
+            "titlectx": 0.2465753424657534,
+            "delta": 0.019569471624266144,
+            "ci95": [
+              -0.003913894324853229,
+              0.043052837573385516
+            ],
+            "p_two_sided": 0.1076
+          },
+          "R@10": {
+            "v8": 0.5929549902152642,
+            "titlectx": 0.6007827788649707,
+            "delta": 0.007827788649706457,
+            "ci95": [
+              -0.009784735812133072,
+              0.025440313111545987
+            ],
+            "p_two_sided": 0.4384
+          },
+          "MRR@10": {
+            "v8": 0.3339359488087472,
+            "titlectx": 0.3512044543844935,
+            "delta": 0.01726850557574628,
+            "ci95": [
+              0.0033692495262945374,
+              0.03162807131985214
+            ],
+            "p_two_sided": 0.0158
+          },
+          "nDCG@10": {
+            "v8": 0.395546585860472,
+            "titlectx": 0.41049790936076397,
+            "delta": 0.014951323500291951,
+            "ci95": [
+              0.003166622608213587,
+              0.02697483728105182
+            ],
+            "p_two_sided": 0.0132
+          },
+          "R@20": {
+            "v8": 0.6888454011741683,
+            "titlectx": 0.700587084148728,
+            "delta": 0.011741682974559686,
+            "ci95": [
+              -0.0019569471624266144,
+              0.025440313111545987
+            ],
+            "p_two_sided": 0.1026
+          }
+        }
+      }
+    },
+    "unaccented": {
+      "p3-e5-openai-aiteamvn-jina-extraction-anchors-reformulated-bm25": {
+        "new_attempt": "eval/outputs/experiments/educoqa-titlectx-2026-11-26/campaigns/educoqa-titlectx-unaccented-2026-11-26/datasets/EduCoQA/combinations/p3-e5-openai-aiteamvn-jina-extraction-anchors-reformulated-bm25/attempt-0001",
+        "v8_attempt": "eval/outputs/campaigns/retrieval-ablation-paper-q1000-pyvi-unaccented-kernel-continuation-2026-11-13/datasets/EduCoQA/combinations/p3-e5-openai-aiteamvn-jina-extraction-anchors-reformulated-bm25/attempt-0001",
+        "checks": {
+          "qids_equal": true,
+          "questions_equal": true,
+          "original_questions_equal": true,
+          "original_questions_populated": true,
+          "gold_equal": true,
+          "doc_ids_equal": true,
+          "dataset_identity_equal": true,
+          "query_mode": "reformulated",
+          "query_reformulation_nonempty": true,
+          "query_reformulation_equal": true,
+          "candidate_k": 100,
+          "vector_search_backend": "numpy",
+          "exact": true
+        },
+        "metrics": {
+          "P@1": {
+            "v8": 0.1643835616438356,
+            "titlectx": 0.20156555772994128,
+            "delta": 0.03718199608610567,
+            "ci95": [
+              0.011741682974559686,
+              0.06457925636007827
+            ],
+            "p_two_sided": 0.0062
+          },
+          "R@10": {
+            "v8": 0.5303326810176126,
+            "titlectx": 0.5440313111545988,
+            "delta": 0.0136986301369863,
+            "ci95": [
+              -0.007827788649706457,
+              0.03718199608610567
+            ],
+            "p_two_sided": 0.2692
+          },
+          "MRR@10": {
+            "v8": 0.26548473270586775,
+            "titlectx": 0.29806790296027086,
+            "delta": 0.032583170254403125,
+            "ci95": [
+              0.015472909483428079,
+              0.05036133631534806
+            ],
+            "p_two_sided": 0.0
+          },
+          "nDCG@10": {
+            "v8": 0.32779860493597446,
+            "titlectx": 0.3560833732716371,
+            "delta": 0.02828476833566257,
+            "ci95": [
+              0.013103754467343479,
+              0.04340858038383404
+            ],
+            "p_two_sided": 0.0002
+          },
+          "R@20": {
+            "v8": 0.62426614481409,
+            "titlectx": 0.6516634050880626,
+            "delta": 0.0273972602739726,
+            "ci95": [
+              0.007827788649706457,
+              0.04892367906066536
+            ],
+            "p_two_sided": 0.0126
+          }
+        }
+      },
+      "p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25": {
+        "new_attempt": "eval/outputs/experiments/educoqa-titlectx-2026-11-26/campaigns/educoqa-titlectx-unaccented-2026-11-26/datasets/EduCoQA/combinations/p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25/attempt-0001",
+        "v8_attempt": "eval/outputs/campaigns/retrieval-ablation-paper-q1000-pyvi-unaccented-kernel-continuation-2026-11-13/datasets/EduCoQA/combinations/p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25/attempt-0001",
+        "checks": {
+          "qids_equal": true,
+          "questions_equal": true,
+          "original_questions_equal": true,
+          "original_questions_populated": true,
+          "gold_equal": true,
+          "doc_ids_equal": true,
+          "dataset_identity_equal": true,
+          "query_mode": "reformulated",
+          "query_reformulation_nonempty": true,
+          "query_reformulation_equal": true,
+          "candidate_k": 100,
+          "vector_search_backend": "numpy",
+          "exact": true
+        },
+        "metrics": {
+          "P@1": {
+            "v8": 0.20156555772994128,
+            "titlectx": 0.20939334637964774,
+            "delta": 0.007827788649706457,
+            "ci95": [
+              -0.011741682974559686,
+              0.0273972602739726
+            ],
+            "p_two_sided": 0.506
+          },
+          "R@10": {
+            "v8": 0.5518590998043053,
+            "titlectx": 0.547945205479452,
+            "delta": -0.003913894324853229,
+            "ci95": [
+              -0.023483365949119372,
+              0.015655577299412915
+            ],
+            "p_two_sided": 0.7632
+          },
+          "MRR@10": {
+            "v8": 0.29774407479886933,
+            "titlectx": 0.3067429254806946,
+            "delta": 0.008998850681825243,
+            "ci95": [
+              -0.003268587115211382,
+              0.021534630975677937
+            ],
+            "p_two_sided": 0.1452
+          },
+          "nDCG@10": {
+            "v8": 0.35762971207731964,
+            "titlectx": 0.36392836551373076,
+            "delta": 0.006298653436411122,
+            "ci95": [
+              -0.00472523881844689,
+              0.017416633079533752
+            ],
+            "p_two_sided": 0.2712
+          },
+          "R@20": {
+            "v8": 0.6477495107632094,
+            "titlectx": 0.6594911937377691,
+            "delta": 0.011741682974559686,
+            "ci95": [
+              0.0,
+              0.025440313111545987
+            ],
+            "p_two_sided": 0.1022
+          }
+        }
+      }
+    }
+  }
+}

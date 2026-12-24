@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ALQAC_Legal_Extraction",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "legal_domain": {
+      "type": "string"
+    },
+    "article_title": {
+      "type": "string"
+    },
+    "retrieval_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clause_id": {
+            "type": "string",
+            "description": "e.g. Khoản 1, Điểm a"
+          },
+          "legal_subject": {
+            "type": "string",
+            "description": "Subject governed by rule"
+          },
+          "condition_trigger": {
+            "type": "string",
+            "description": "Specific threshold or situation"
+          },
+          "legal_consequence": {
+            "type": "string",
+            "description": "Penalty, right, duty, or sanction"
+          },
+          "normative_proposition": {
+            "type": "string",
+            "description": "Self-contained complete legal proposition"
+          },
+          "exceptions": {
+            "type": "string",
+            "description": "Exceptions if any, else empty"
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "legal_subject",
+          "condition_trigger",
+          "legal_consequence",
+          "normative_proposition",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "article_title",
+    "retrieval_units"
+  ]
+}

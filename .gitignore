@@ -1,0 +1,18 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.egg-info/
+eval/outputs/
+secrets/
+.venv/
+.cache/
+docker/wheels/*
+!docker/wheels/.gitkeep
+tmp/*
+# Dữ liệu và tệp sinh ra
+eval/datasets/**/*.csv
+eval/datasets/**/*.jsonl
+analysis/Tables/
+.DS_Store

@@ -1,0 +1,53 @@
+{
+  "source_id": "EduCoQA_row_85",
+  "institution_context": "Trường Đại học Bách Khoa - ĐHQG-HCM (HCMUT)",
+  "raw_context": "Các Phòng thí nghiệm/xưởng khác\nTính toán nâng cao (Advanced Computing Lab): phòng 301 B9\nKhoa học Dữ liệu: phòng 601 C6\nĐịa Kỹ thuật: Nhà C2 (bên hông tòa B8)\nThạch học: 202 B8\nTài nguyên Trái Đất và Môi trường: 110 B8\nPTN Bộ môn Hóa Hữu cơ: 401 - 402 B2\nCơ học Ứng dụng: 201 B4\nVật lý Đại cương: 203 B4",
+  "extracted_representation": {
+    "source_id": "EduCoQA_row_85",
+    "institution_context": "Trường Đại học Bách Khoa - ĐHQG-HCM (HCMUT)",
+    "counseling_units": [
+      {
+        "unit_type": "facility_location",
+        "entity_name": "Phòng thí nghiệm Khoa học Dữ liệu (Data Science Lab)",
+        "location_or_details": "Phòng 601, Tòa nhà C6, Trường Đại học Bách Khoa",
+        "contextualized_passage": "Phòng thí nghiệm Khoa học Dữ liệu (Data Science Lab) thuộc Trường Đại học Bách Khoa tọa lạc tại phòng 601, tòa nhà C6.",
+        "anchor_questions": [
+          "Phòng thí nghiệm Khoa học Dữ liệu nằm ở phòng nào tòa nhà nào?",
+          "Tui muốn tìm lab Khoa học Dữ liệu thì lên lầu mấy tòa C6?",
+          "Phòng 601 C6 là phòng thí nghiệm gì của Bách Khoa?"
+        ]
+      },
+      {
+        "unit_type": "facility_location",
+        "entity_name": "Phòng thí nghiệm Tính toán nâng cao (Advanced Computing Lab)",
+        "location_or_details": "Phòng 301, Tòa nhà B9, Trường Đại học Bách Khoa",
+        "contextualized_passage": "Phòng thí nghiệm Tính toán nâng cao (Advanced Computing Lab) thuộc Trường Đại học Bách Khoa tọa lạc tại phòng 301, tòa nhà B9.",
+        "anchor_questions": [
+          "Advanced Computing Lab nằm ở đâu?",
+          "Phòng 301 B9 Bách Khoa là phòng gì?",
+          "Tìm phòng thí nghiệm Tính toán nâng cao ở tòa nhà nào?"
+        ]
+      },
+      {
+        "unit_type": "facility_location",
+        "entity_name": "Phòng thí nghiệm Địa Kỹ thuật",
+        "location_or_details": "Nhà C2 (bên hông tòa B8), Trường Đại học Bách Khoa",
+        "contextualized_passage": "Phòng thí nghiệm Địa Kỹ thuật thuộc Trường Đại học Bách Khoa nằm tại Nhà C2, vị trí ngay bên hông tòa nhà B8.",
+        "anchor_questions": [
+          "Phòng thí nghiệm Địa Kỹ thuật nằm ở đâu?",
+          "Nhà C2 bên hông tòa B8 là phòng thí nghiệm gì?",
+          "Đi đến lab Địa Kỹ thuật Bách Khoa như thế nào?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "Exact room numbers (601 C6, 301 B9, C2 bên hông B8), English lab acronyms, university name.",
+    "what_was_lost": "Fragmented colon syntax ('Khoa học Dữ liệu: phòng 601 C6') converted into fluent prose.",
+    "what_was_hallucinated": "None. HCMUT campus context was formally bound.",
+    "what_became_ambiguous": "None. Every lab now stands as an independent, searchable entity.",
+    "what_became_too_fragmented": "Each facility is distinct, preventing queries about 'Khoa học Dữ liệu' from matching 'Địa kỹ thuật'.",
+    "what_remained_unnecessarily_verbose": "None.",
+    "verdict": "STABLE & TRANSFORMS LISTS INTO INDEXABLE NODES"
+  }
+}

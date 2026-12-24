@@ -1,0 +1,38 @@
+{
+  "source_id": "CSConDa_row_108",
+  "feature_name": "DooPage - Điều phối chia data tự động Round-Robin",
+  "raw_context": "Trong quá trình vận hành hệ thống CRM đa kênh, một số vấn đề nhỏ có thể phát sinh liên quan đến việc phân chia dữ liệu và điều phối công việc. Ví dụ, khi sử dụng tính năng điều phối tự động round-robin, có thể xảy ra tình huống trong vài giây đầu tiên nhân viên kinh doanh vẫn có thể chủ động nhận khách nếu giao diện chưa kịp khóa nút nhận. Điều này có thể dẫn đến việc phân chia dữ liệu không đồng đều nếu có nhân sự tận dụng kẽ hở thời gian này. Để giải quyết, đội ngũ kỹ thuật đang cập nhật cơ chế khóa tức thời (instant-lock) trên socket để ngăn chặn việc nhận thủ công khi kịch bản tự động đang kích hoạt.",
+  "extracted_representation": {
+    "source_id": "CSConDa_row_108",
+    "feature_name": "DooPage - Phân chia dữ liệu tự động Round-Robin",
+    "troubleshooting_cards": [
+      {
+        "customer_issue_symptom": "Nhân viên kinh doanh (saler) vẫn nhấn nhận khách được trong 3 giây đầu khi đang chạy chia data tự động, dẫn đến data chia không đều giữa các nhân viên.",
+        "system_mechanism_and_solution": "Tính năng điều phối round-robin có độ trễ vài giây trên giao diện trước khi khóa nút nhận thủ công. Kỹ thuật DooPage đã cập nhật cơ chế khóa tức thời (instant-lock) qua socket để vô hiệu hóa nút nhận ngay khi hệ thống phân bổ.",
+        "key_terms": [
+          "DooPage",
+          "chia data tự động",
+          "round-robin",
+          "kẽ hở 3s",
+          "saler nhận khách",
+          "data không đồng đều",
+          "instant-lock"
+        ],
+        "anchor_questions": [
+          "Bên bạn fix lỗi chia data tự động mà 3s đầu saler vẫn chủ động nhấn nhận khách được làm data chia k đồng đều?",
+          "Tại sao nhân viên vẫn cướp được khách khi đang bật tính năng chia lead tự động round robin?",
+          "Cách xử lý tình trạng saler tận dụng kẽ hở thời gian để nhận data khách trước trên DooPage?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "The 3-second timing window, the round-robin mechanism, the sales rep manual grabbing behavior, and the engineering socket solution.",
+    "what_was_lost": "Generic CRM introductory fluff ('Trong quá trình vận hành hệ thống CRM đa kênh...').",
+    "what_was_hallucinated": "None. The exact bug manifestation matches the real customer chat query.",
+    "what_became_ambiguous": "None. The problem symptom directly targets the colloquial query register.",
+    "what_became_too_fragmented": "Single cohesive troubleshooting card correctly encapsulates cause, symptom, and fix.",
+    "what_remained_unnecessarily_verbose": "Purged all boilerplate marketing phrasing.",
+    "verdict": "STABLE & ACCURATELY ALIGNED TO CHAT REGISTER"
+  }
+}

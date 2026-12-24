@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CSConDa_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "feature_name": {
+      "type": "string"
+    },
+    "troubleshooting_cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "customer_issue_symptom": {
+            "type": "string",
+            "description": "What problem the customer experiences"
+          },
+          "system_mechanism_and_solution": {
+            "type": "string",
+            "description": "Why it happens and how it works"
+          },
+          "key_terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "customer_issue_symptom",
+          "system_mechanism_and_solution",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "feature_name",
+    "troubleshooting_cards"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "scope": "offline cached-score quality fusion equivalence, not online latency; reference sample uses cProfile overhead",
+  "helper_sha256": "8dbab6672e3b61562785e755ae1f35bb1f0e2d632c6047a4a9ae82147e346278",
+  "results": [
+    {
+      "dataset": "CSConDa",
+      "method": "p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25",
+      "queries": 1000,
+      "artifact_sha256": "9b1b90a498c1a24b6b44f780b527730010538a6707e05a96c1de8dd36221ac15",
+      "sample_queries": 8,
+      "reference_seconds_profiled": 7.2634697440080345,
+      "optimized_seconds": 0.033669858996290714,
+      "profiled_speed_ratio": 215.7261705434592,
+      "all_query_optimized_seconds": 3.9518043730058707,
+      "scores_exact": true,
+      "rankings_exact": true,
+      "all_metrics_exact": true,
+      "profile": "         2253139 function calls in 7.263 seconds\n\n   Ordered by: internal time\n   List reduced from 47 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       40    4.795    0.120    7.244    0.181 eval/outputs/implementations/pyvi-unaccented-kernel-continuation-2026-11-13/src/vietraglab/transformations/retrieval.py:98(combine_parent_channels)\n   288392    0.713    0.000    1.685    0.000 .venv/lib/python3.12/site-packages/numpy/_core/memmap.py:357(__getitem__)\n   288520    0.711    0.000    0.839    0.000 .venv/lib/python3.12/site-packages/numpy/_core/memmap.py:310(__array_finalize__)\n   128424    0.447    0.000    0.447    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n   288216    0.134    0.000    0.134    0.000 {method 'view' of 'numpy.ndarray' objects}\n   128128    0.114    0.000    0.628    0.000 {method 'any' of 'numpy.ndarray' objects}\n   288520    0.075    0.000    0.075    0.000 {built-in method builtins.hasattr}\n   128128    0.069    0.000    0.514    0.000 .venv/lib/python3.12/site-packages/numpy/_core/_methods.py:58(_any)\n\n\n"
+    },
+    {
+      "dataset": "EduCoQA",
+      "method": "p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25",
+      "queries": 511,
+      "artifact_sha256": "280bc4e00fa8a8f202875af546bb96c1364b1b417315b81949d239194a864ef0",
+      "sample_queries": 8,
+      "reference_seconds_profiled": 1.5489856450003572,
+      "optimized_seconds": 0.017212798004038632,
+      "profiled_speed_ratio": 89.99034582506106,
+      "all_query_optimized_seconds": 1.0957422730280086,
+      "scores_exact": true,
+      "rankings_exact": true,
+      "all_metrics_exact": true,
+      "profile": "         589619 function calls in 1.549 seconds\n\n   Ordered by: internal time\n   List reduced from 47 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       40    0.932    0.023    1.542    0.039 eval/outputs/implementations/pyvi-unaccented-kernel-continuation-2026-11-13/src/vietraglab/transformations/retrieval.py:98(combine_parent_channels)\n    75400    0.176    0.000    0.209    0.000 .venv/lib/python3.12/site-packages/numpy/_core/memmap.py:310(__array_finalize__)\n    75272    0.174    0.000    0.416    0.000 .venv/lib/python3.12/site-packages/numpy/_core/memmap.py:357(__getitem__)\n    33704    0.110    0.000    0.110    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n    75096    0.034    0.000    0.034    0.000 {method 'view' of 'numpy.ndarray' objects}\n    33408    0.028    0.000    0.154    0.000 {method 'any' of 'numpy.ndarray' objects}\n    75400    0.019    0.000    0.019    0.000 {built-in method builtins.hasattr}\n    33408    0.018    0.000    0.126    0.000 .venv/lib/python3.12/site-packages/numpy/_core/_methods.py:58(_any)\n\n\n"
+    },
+    {
+      "dataset": "VlogQA",
+      "method": "p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25",
+      "queries": 1000,
+      "artifact_sha256": "7748cc29433dcb29bfcffaf61c73257caeadbb1e5facf6fb153ff2e1cc372fb4",
+      "sample_queries": 8,
+      "reference_seconds_profiled": 7.186431844020262,
+      "optimized_seconds": 0.032939849013928324,
+      "profiled_speed_ratio": 218.16832982390244,
+      "all_query_optimized_seconds": 4.103370778961107,
+      "scores_exact": true,
+      "rankings_exact": true,
+      "all_metrics_exact": true,
+      "profile": "         2196307 function calls in 7.186 seconds\n\n   Ordered by: internal time\n   List reduced from 47 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       40    4.757    0.119    7.167    0.179 eval/outputs/implementations/pyvi-unaccented-kernel-continuation-2026-11-13/src/vietraglab/transformations/retrieval.py:98(combine_parent_channels)\n   279048    0.693    0.000    0.816    0.000 .venv/lib/python3.12/site-packages/numpy/_core/memmap.py:310(__array_finalize__)\n   278920    0.691    0.000    1.638    0.000 .venv/lib/python3.12/site-packages/numpy/_core/memmap.py:357(__getitem__)\n   128424    0.452    0.000    0.452    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n   278744    0.132    0.000    0.132    0.000 {method 'view' of 'numpy.ndarray' objects}\n   128128    0.114    0.000    0.635    0.000 {method 'any' of 'numpy.ndarray' objects}\n   279048    0.073    0.000    0.073    0.000 {built-in method builtins.hasattr}\n   128128    0.071    0.000    0.521    0.000 .venv/lib/python3.12/site-packages/numpy/_core/_methods.py:58(_any)\n\n\n"
+    },
+    {
+      "dataset": "ViRe4MRC",
+      "method": "p3-e5-openai-aiteamvn-jina-raw-extraction-anchors-reformulated-bm25",
+      "queries": 1000,
+      "artifact_sha256": "b6a1c3ccd3879d10487933f1ea25dccc45247ead0a7928bd4ff481d97a010ad8",
+      "sample_queries": 8,
+      "reference_seconds_profiled": 7.086913417966571,
+      "optimized_seconds": 0.03169608599273488,
+      "profiled_speed_ratio": 223.5895441345968,
+      "all_query_optimized_seconds": 4.043501870997716,
+      "scores_exact": true,
+      "rankings_exact": true,
+      "all_metrics_exact": true,
+      "profile": "         2246283 function calls in 7.087 seconds\n\n   Ordered by: internal time\n   List reduced from 47 to 8 due to restriction <8>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       40    4.697    0.117    7.068    0.177 eval/outputs/implementations/pyvi-unaccented-kernel-continuation-2026-11-13/src/vietraglab/transformations/retrieval.py:98(combine_parent_channels)\n   287464    0.690    0.000    0.816    0.000 .venv/lib/python3.12/site-packages/numpy/_core/memmap.py:310(__array_finalize__)\n   287336    0.684    0.000    1.630    0.000 .venv/lib/python3.12/site-packages/numpy/_core/memmap.py:357(__getitem__)\n   128296    0.431    0.000    0.432    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n   287160    0.131    0.000    0.131    0.000 {method 'view' of 'numpy.ndarray' objects}\n   128000    0.109    0.000    0.608    0.000 {method 'any' of 'numpy.ndarray' objects}\n   287464    0.073    0.000    0.073    0.000 {built-in method builtins.hasattr}\n   128000    0.069    0.000    0.499    0.000 .venv/lib/python3.12/site-packages/numpy/_core/_methods.py:58(_any)\n\n\n"
+    }
+  ]
+}

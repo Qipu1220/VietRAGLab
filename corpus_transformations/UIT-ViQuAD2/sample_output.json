@@ -1,0 +1,53 @@
+{
+  "source_id": "ViQuAD2_row_310",
+  "wikipedia_title": "Michael Jackson",
+  "raw_context": "Năm 1995, Jackson sáp nhập cổ phần của mình trong ATV Music với bộ phận xuất bản âm nhạc của Sony để tạo nên Sony/ATV Music Publishing. Jackson giữ được nửa quyền sở hữu của công ty, nhận trước 95 triệu đô-la Mỹ cũng như sở hữu tác quyền nhiều bài hát hơn. Sau đó, ông phát hành album-kép HIStory: Past, Present and Future, Book I. Album đạt vị trí số một trên các bảng xếp hạng và được chứng nhận 7 đĩa Bạch kim ở Mỹ.",
+  "extracted_representation": {
+    "source_id": "ViQuAD2_row_310",
+    "wikipedia_title": "Michael Jackson",
+    "atomic_units": [
+      {
+        "fact_category": "biography_achievement",
+        "titled_proposition": "[Michael Jackson] - Album kép HIStory: Past, Present and Future, Book I phát hành năm 1995 đã đạt vị trí số một trên các bảng xếp hạng và được chứng nhận 7 đĩa Bạch kim tại Mỹ.",
+        "key_entities_and_metrics": [
+          "Michael Jackson",
+          "HIStory: Past, Present and Future, Book I",
+          "năm 1995",
+          "vị trí số 1",
+          "7 đĩa Bạch kim ở Mỹ"
+        ],
+        "anchor_questions": [
+          "HIStory đã mang lại những thành công gì cho Jackson?",
+          "Album HIStory của Michael Jackson được chứng nhận mấy đĩa Bạch kim tại Mỹ?",
+          "Album kép HIStory đạt thứ hạng cao nhất nào trên các bảng xếp hạng?"
+        ]
+      },
+      {
+        "fact_category": "biography_achievement",
+        "titled_proposition": "[Michael Jackson] - Năm 1995, Jackson sáp nhập cổ phần tại ATV Music với Sony để thành lập Sony/ATV Music Publishing, nắm giữ 50% quyền sở hữu và nhận trước 95 triệu đô-la Mỹ.",
+        "key_entities_and_metrics": [
+          "Michael Jackson",
+          "ATV Music",
+          "Sony",
+          "Sony/ATV Music Publishing",
+          "95 triệu đô-la Mỹ",
+          "nửa quyền sở hữu"
+        ],
+        "anchor_questions": [
+          "Jackson nhận được bao nhiêu tiền khi sáp nhập ATV Music với Sony năm 1995?",
+          "Công ty xuất bản âm nhạc do Michael Jackson và Sony cùng thành lập tên là gì?",
+          "Michael Jackson nắm giữ bao nhiêu phần trăm quyền sở hữu tại Sony/ATV Music Publishing?"
+        ]
+      }
+    ]
+  },
+  "audit_report": {
+    "what_was_preserved": "Exact figures (95 triệu USD, 7 đĩa Bạch kim), exact album title, business partners (Sony, ATV Music).",
+    "what_was_lost": "None.",
+    "what_was_hallucinated": "None.",
+    "what_became_ambiguous": "None. Prepending '[Michael Jackson]' to each proposition ensures entity grounding.",
+    "what_became_too_fragmented": "Two clear facets: Commercial Business Deal vs. Music Album Success.",
+    "what_remained_unnecessarily_verbose": "None.",
+    "verdict": "STABLE & PREVENTS TOPIC CONFUSION"
+  }
+}

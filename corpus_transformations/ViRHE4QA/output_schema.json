@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ViRHE4QA_Transformation",
+  "type": "object",
+  "properties": {
+    "source_id": {
+      "type": "string"
+    },
+    "regulation_name": {
+      "type": "string"
+    },
+    "regulatory_units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "article_clause": {
+            "type": "string"
+          },
+          "topic_or_tier": {
+            "type": "string"
+          },
+          "conditions_and_thresholds": {
+            "type": "string"
+          },
+          "substantive_rule": {
+            "type": "string",
+            "description": "Complete self-contained regulatory statement"
+          },
+          "responsible_entity": {
+            "type": "string"
+          },
+          "anchor_questions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        },
+        "required": [
+          "article_clause",
+          "topic_or_tier",
+          "substantive_rule",
+          "anchor_questions"
+        ]
+      }
+    }
+  },
+  "required": [
+    "source_id",
+    "regulatory_units"
+  ]
+}
